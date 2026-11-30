@@ -1,0 +1,47 @@
+{
+  "name": "off-the-bench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && tsx scripts/hub-bake.ts && tsx scripts/pregame-bake.ts && vite build",
+    "hub:fixtures": "node scripts/hub-fixtures.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "tsx scripts/bake.ts",
+    "pregame": "tsx scripts/pregame-bake.ts",
+    "data:nfl-fetch": "node scripts/nfl-fetch.mjs",
+    "backtest:nfl": "tsx scripts/nfl-backtest.ts",
+    "daily": "npm run data && npm run build",
+    "backtest:fetch": "node scripts/backtest/fetch.mjs",
+    "backtest": "node scripts/backtest/go.mjs",
+    "report": "tsx scripts/backtest/report.ts",
+    "shots": "node scripts/screenshots.mjs",
+    "check:nav": "node scripts/nav-shot.mjs",
+    "check:tiles": "node scripts/tiles-shot.mjs",
+    "check:fav": "node scripts/fav-shot.mjs",
+    "formblend:nba": "tsx scripts/formblend.ts nba",
+    "formblend:nfl": "tsx scripts/formblend.ts nfl",
+    "check:xfield": "node scripts/xfield-shot.mjs",
+    "check:pages": "node scripts/pages-shot.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "playwright-core": "^1.64.1",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

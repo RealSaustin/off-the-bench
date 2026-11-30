@@ -1,0 +1,966 @@
+{
+ "note": "Official team, league and insider X accounts (verified on X with get_users_by_usernames, Nov 22 2026). Keyed by ESPN team id. Unverified accounts are left out.",
+ "teams": {
+  "nfl": {
+   "22": {
+    "handle": "AZCardinals",
+    "abbr": "ARI",
+    "name": "Arizona Cardinals",
+    "short": "Cardinals"
+   },
+   "1": {
+    "handle": "AtlantaFalcons",
+    "abbr": "ATL",
+    "name": "Atlanta Falcons",
+    "short": "Falcons"
+   },
+   "33": {
+    "handle": "Ravens",
+    "abbr": "BAL",
+    "name": "Baltimore Ravens",
+    "short": "Ravens"
+   },
+   "2": {
+    "handle": "BuffaloBills",
+    "abbr": "BUF",
+    "name": "Buffalo Bills",
+    "short": "Bills"
+   },
+   "29": {
+    "handle": "Panthers",
+    "abbr": "CAR",
+    "name": "Carolina Panthers",
+    "short": "Panthers"
+   },
+   "3": {
+    "handle": "ChicagoBears",
+    "abbr": "CHI",
+    "name": "Chicago Bears",
+    "short": "Bears"
+   },
+   "4": {
+    "handle": "Bengals",
+    "abbr": "CIN",
+    "name": "Cincinnati Bengals",
+    "short": "Bengals"
+   },
+   "5": {
+    "handle": "Browns",
+    "abbr": "CLE",
+    "name": "Cleveland Browns",
+    "short": "Browns"
+   },
+   "6": {
+    "handle": "dallascowboys",
+    "abbr": "DAL",
+    "name": "Dallas Cowboys",
+    "short": "Cowboys"
+   },
+   "7": {
+    "handle": "Broncos",
+    "abbr": "DEN",
+    "name": "Denver Broncos",
+    "short": "Broncos"
+   },
+   "8": {
+    "handle": "Lions",
+    "abbr": "DET",
+    "name": "Detroit Lions",
+    "short": "Lions"
+   },
+   "9": {
+    "handle": "packers",
+    "abbr": "GB",
+    "name": "Green Bay Packers",
+    "short": "Packers"
+   },
+   "34": {
+    "handle": "HoustonTexans",
+    "abbr": "HOU",
+    "name": "Houston Texans",
+    "short": "Texans"
+   },
+   "11": {
+    "handle": "Colts",
+    "abbr": "IND",
+    "name": "Indianapolis Colts",
+    "short": "Colts"
+   },
+   "30": {
+    "handle": "Jaguars",
+    "abbr": "JAX",
+    "name": "Jacksonville Jaguars",
+    "short": "Jaguars"
+   },
+   "12": {
+    "handle": "Chiefs",
+    "abbr": "KC",
+    "name": "Kansas City Chiefs",
+    "short": "Chiefs"
+   },
+   "13": {
+    "handle": "Raiders",
+    "abbr": "LV",
+    "name": "Las Vegas Raiders",
+    "short": "Raiders"
+   },
+   "24": {
+    "handle": "chargers",
+    "abbr": "LAC",
+    "name": "Los Angeles Chargers",
+    "short": "Chargers"
+   },
+   "14": {
+    "handle": "RamsNFL",
+    "abbr": "LAR",
+    "name": "Los Angeles Rams",
+    "short": "Rams"
+   },
+   "15": {
+    "handle": "MiamiDolphins",
+    "abbr": "MIA",
+    "name": "Miami Dolphins",
+    "short": "Dolphins"
+   },
+   "16": {
+    "handle": "Vikings",
+    "abbr": "MIN",
+    "name": "Minnesota Vikings",
+    "short": "Vikings"
+   },
+   "17": {
+    "handle": "Patriots",
+    "abbr": "NE",
+    "name": "New England Patriots",
+    "short": "Patriots"
+   },
+   "18": {
+    "handle": "Saints",
+    "abbr": "NO",
+    "name": "New Orleans Saints",
+    "short": "Saints"
+   },
+   "19": {
+    "handle": "Giants",
+    "abbr": "NYG",
+    "name": "New York Giants",
+    "short": "Giants"
+   },
+   "20": {
+    "handle": "nyjets",
+    "abbr": "NYJ",
+    "name": "New York Jets",
+    "short": "Jets"
+   },
+   "21": {
+    "handle": "Eagles",
+    "abbr": "PHI",
+    "name": "Philadelphia Eagles",
+    "short": "Eagles"
+   },
+   "23": {
+    "handle": "steelers",
+    "abbr": "PIT",
+    "name": "Pittsburgh Steelers",
+    "short": "Steelers"
+   },
+   "25": {
+    "handle": "49ers",
+    "abbr": "SF",
+    "name": "San Francisco 49ers",
+    "short": "49ers"
+   },
+   "26": {
+    "handle": "Seahawks",
+    "abbr": "SEA",
+    "name": "Seattle Seahawks",
+    "short": "Seahawks"
+   },
+   "27": {
+    "handle": "Buccaneers",
+    "abbr": "TB",
+    "name": "Tampa Bay Buccaneers",
+    "short": "Buccaneers"
+   },
+   "10": {
+    "handle": "Titans",
+    "abbr": "TEN",
+    "name": "Tennessee Titans",
+    "short": "Titans"
+   },
+   "28": {
+    "handle": "Commanders",
+    "abbr": "WSH",
+    "name": "Washington Commanders",
+    "short": "Commanders"
+   }
+  },
+  "nba": {
+   "1": {
+    "handle": "ATLHawks",
+    "abbr": "ATL",
+    "name": "Atlanta Hawks",
+    "short": "Hawks"
+   },
+   "2": {
+    "handle": "celtics",
+    "abbr": "BOS",
+    "name": "Boston Celtics",
+    "short": "Celtics"
+   },
+   "17": {
+    "handle": "BrooklynNets",
+    "abbr": "BKN",
+    "name": "Brooklyn Nets",
+    "short": "Nets"
+   },
+   "30": {
+    "handle": "hornets",
+    "abbr": "CHA",
+    "name": "Charlotte Hornets",
+    "short": "Hornets"
+   },
+   "4": {
+    "handle": "chicagobulls",
+    "abbr": "CHI",
+    "name": "Chicago Bulls",
+    "short": "Bulls"
+   },
+   "5": {
+    "handle": "cavs",
+    "abbr": "CLE",
+    "name": "Cleveland Cavaliers",
+    "short": "Cavaliers"
+   },
+   "6": {
+    "handle": "dallasmavs",
+    "abbr": "DAL",
+    "name": "Dallas Mavericks",
+    "short": "Mavericks"
+   },
+   "7": {
+    "handle": "nuggets",
+    "abbr": "DEN",
+    "name": "Denver Nuggets",
+    "short": "Nuggets"
+   },
+   "8": {
+    "handle": "DetroitPistons",
+    "abbr": "DET",
+    "name": "Detroit Pistons",
+    "short": "Pistons"
+   },
+   "9": {
+    "handle": "warriors",
+    "abbr": "GS",
+    "name": "Golden State Warriors",
+    "short": "Warriors"
+   },
+   "10": {
+    "handle": "HoustonRockets",
+    "abbr": "HOU",
+    "name": "Houston Rockets",
+    "short": "Rockets"
+   },
+   "11": {
+    "handle": "Pacers",
+    "abbr": "IND",
+    "name": "Indiana Pacers",
+    "short": "Pacers"
+   },
+   "12": {
+    "handle": "LAClippers",
+    "abbr": "LAC",
+    "name": "LA Clippers",
+    "short": "Clippers"
+   },
+   "13": {
+    "handle": "Lakers",
+    "abbr": "LAL",
+    "name": "Los Angeles Lakers",
+    "short": "Lakers"
+   },
+   "29": {
+    "handle": "memgrizz",
+    "abbr": "MEM",
+    "name": "Memphis Grizzlies",
+    "short": "Grizzlies"
+   },
+   "14": {
+    "handle": "MiamiHEAT",
+    "abbr": "MIA",
+    "name": "Miami Heat",
+    "short": "Heat"
+   },
+   "15": {
+    "handle": "Bucks",
+    "abbr": "MIL",
+    "name": "Milwaukee Bucks",
+    "short": "Bucks"
+   },
+   "16": {
+    "handle": "Timberwolves",
+    "abbr": "MIN",
+    "name": "Minnesota Timberwolves",
+    "short": "Timberwolves"
+   },
+   "3": {
+    "handle": "PelicansNBA",
+    "abbr": "NO",
+    "name": "New Orleans Pelicans",
+    "short": "Pelicans"
+   },
+   "18": {
+    "handle": "nyknicks",
+    "abbr": "NY",
+    "name": "New York Knicks",
+    "short": "Knicks"
+   },
+   "25": {
+    "handle": "okcthunder",
+    "abbr": "OKC",
+    "name": "Oklahoma City Thunder",
+    "short": "Thunder"
+   },
+   "19": {
+    "handle": "OrlandoMagic",
+    "abbr": "ORL",
+    "name": "Orlando Magic",
+    "short": "Magic"
+   },
+   "20": {
+    "handle": "sixers",
+    "abbr": "PHI",
+    "name": "Philadelphia 76ers",
+    "short": "76ers"
+   },
+   "21": {
+    "handle": "Suns",
+    "abbr": "PHX",
+    "name": "Phoenix Suns",
+    "short": "Suns"
+   },
+   "22": {
+    "handle": "trailblazers",
+    "abbr": "POR",
+    "name": "Portland Trail Blazers",
+    "short": "Trail Blazers"
+   },
+   "23": {
+    "handle": "SacramentoKings",
+    "abbr": "SAC",
+    "name": "Sacramento Kings",
+    "short": "Kings"
+   },
+   "24": {
+    "handle": "spurs",
+    "abbr": "SA",
+    "name": "San Antonio Spurs",
+    "short": "Spurs"
+   },
+   "28": {
+    "handle": "Raptors",
+    "abbr": "TOR",
+    "name": "Toronto Raptors",
+    "short": "Raptors"
+   },
+   "26": {
+    "handle": "utahjazz",
+    "abbr": "UTAH",
+    "name": "Utah Jazz",
+    "short": "Jazz"
+   },
+   "27": {
+    "handle": "WashWizards",
+    "abbr": "WSH",
+    "name": "Washington Wizards",
+    "short": "Wizards"
+   }
+  },
+  "cfb": {
+   "333": {
+    "handle": "AlabamaFTBL",
+    "abbr": "ALA",
+    "name": "Alabama Crimson Tide",
+    "short": "Alabama"
+   },
+   "61": {
+    "handle": "GeorgiaFootball",
+    "abbr": "UGA",
+    "name": "Georgia Bulldogs",
+    "short": "Georgia"
+   },
+   "194": {
+    "handle": "OhioStateFB",
+    "abbr": "OSU",
+    "name": "Ohio State Buckeyes",
+    "short": "Ohio State"
+   },
+   "130": {
+    "handle": "UMichFootball",
+    "abbr": "MICH",
+    "name": "Michigan Wolverines",
+    "short": "Michigan"
+   },
+   "251": {
+    "handle": "TexasFootball",
+    "abbr": "TEX",
+    "name": "Texas Longhorns",
+    "short": "Texas"
+   },
+   "2483": {
+    "handle": "oregonfootball",
+    "abbr": "ORE",
+    "name": "Oregon Ducks",
+    "short": "Oregon"
+   },
+   "213": {
+    "handle": "PennStateFball",
+    "abbr": "PSU",
+    "name": "Penn State Nittany Lions",
+    "short": "Penn State"
+   },
+   "87": {
+    "handle": "NDFootball",
+    "abbr": "ND",
+    "name": "Notre Dame Fighting Irish",
+    "short": "Notre Dame"
+   },
+   "99": {
+    "handle": "LSUfootball",
+    "abbr": "LSU",
+    "name": "LSU Tigers",
+    "short": "LSU"
+   },
+   "2633": {
+    "handle": "Vol_Football",
+    "abbr": "TENN",
+    "name": "Tennessee Volunteers",
+    "short": "Tennessee"
+   },
+   "228": {
+    "handle": "ClemsonFB",
+    "abbr": "CLEM",
+    "name": "Clemson Tigers",
+    "short": "Clemson"
+   },
+   "52": {
+    "handle": "FSUFootball",
+    "abbr": "FSU",
+    "name": "Florida State Seminoles",
+    "short": "Florida St"
+   },
+   "30": {
+    "handle": "uscfb",
+    "abbr": "USC",
+    "name": "USC Trojans",
+    "short": "USC"
+   },
+   "201": {
+    "handle": "OU_Football",
+    "abbr": "OU",
+    "name": "Oklahoma Sooners",
+    "short": "Oklahoma"
+   },
+   "145": {
+    "handle": "OleMissFB",
+    "abbr": "MISS",
+    "name": "Ole Miss Rebels",
+    "short": "Ole Miss"
+   },
+   "2390": {
+    "handle": "CanesFootball",
+    "abbr": "MIA",
+    "name": "Miami Hurricanes",
+    "short": "Miami"
+   },
+   "245": {
+    "handle": "AggieFootball",
+    "abbr": "TA&M",
+    "name": "Texas A&M Aggies",
+    "short": "Texas A&M"
+   },
+   "57": {
+    "handle": "GatorsFB",
+    "abbr": "FLA",
+    "name": "Florida Gators",
+    "short": "Florida"
+   },
+   "2": {
+    "handle": "AuburnFootball",
+    "abbr": "AUB",
+    "name": "Auburn Tigers",
+    "short": "Auburn"
+   },
+   "142": {
+    "handle": "MizzouFootball",
+    "abbr": "MIZ",
+    "name": "Missouri Tigers",
+    "short": "Missouri"
+   },
+   "84": {
+    "handle": "IndianaFootball",
+    "abbr": "IU",
+    "name": "Indiana Hoosiers",
+    "short": "Indiana"
+   },
+   "252": {
+    "handle": "BYUfootball",
+    "abbr": "BYU",
+    "name": "BYU Cougars",
+    "short": "BYU"
+   },
+   "254": {
+    "handle": "Utah_Football",
+    "abbr": "UTAH",
+    "name": "Utah Utes",
+    "short": "Utah"
+   },
+   "2294": {
+    "handle": "HawkeyeFootball",
+    "abbr": "IOWA",
+    "name": "Iowa Hawkeyes",
+    "short": "Iowa"
+   },
+   "275": {
+    "handle": "BadgerFootball",
+    "abbr": "WIS",
+    "name": "Wisconsin Badgers",
+    "short": "Wisconsin"
+   },
+   "158": {
+    "handle": "HuskerFootball",
+    "abbr": "NEB",
+    "name": "Nebraska Cornhuskers",
+    "short": "Nebraska"
+   },
+   "264": {
+    "handle": "UW_Football",
+    "abbr": "WASH",
+    "name": "Washington Huskies",
+    "short": "Washington"
+   },
+   "2306": {
+    "handle": "KStateFB",
+    "abbr": "KSU",
+    "name": "Kansas State Wildcats",
+    "short": "Kansas St"
+   },
+   "2567": {
+    "handle": "SMUFB",
+    "abbr": "SMU",
+    "name": "SMU Mustangs",
+    "short": "SMU"
+   },
+   "97": {
+    "handle": "LouisvilleFB",
+    "abbr": "LOU",
+    "name": "Louisville Cardinals",
+    "short": "Louisville"
+   },
+   "9": {
+    "handle": "ASUFootball",
+    "abbr": "ASU",
+    "name": "Arizona State Sun Devils",
+    "short": "Arizona St"
+   },
+   "38": {
+    "handle": "CUBuffsFootball",
+    "abbr": "COLO",
+    "name": "Colorado Buffaloes",
+    "short": "Colorado"
+   },
+   "66": {
+    "handle": "CycloneFB",
+    "abbr": "ISU",
+    "name": "Iowa State Cyclones",
+    "short": "Iowa State"
+   },
+   "2641": {
+    "handle": "TexasTechFB",
+    "abbr": "TTU",
+    "name": "Texas Tech Red Raiders",
+    "short": "Texas Tech"
+   },
+   "239": {
+    "handle": "BUFootball",
+    "abbr": "BAY",
+    "name": "Baylor Bears",
+    "short": "Baylor"
+   },
+   "2628": {
+    "handle": "TCUFootball",
+    "abbr": "TCU",
+    "name": "TCU Horned Frogs",
+    "short": "TCU"
+   },
+   "26": {
+    "handle": "UCLAFootball",
+    "abbr": "UCLA",
+    "name": "UCLA Bruins",
+    "short": "UCLA"
+   },
+   "96": {
+    "handle": "UKFootball",
+    "abbr": "UK",
+    "name": "Kentucky Wildcats",
+    "short": "Kentucky"
+   },
+   "2579": {
+    "handle": "GamecockFB",
+    "abbr": "SC",
+    "name": "South Carolina Gamecocks",
+    "short": "South Carolina"
+   },
+   "259": {
+    "handle": "HokiesFB",
+    "abbr": "VT",
+    "name": "Virginia Tech Hokies",
+    "short": "Virginia Tech"
+   },
+   "153": {
+    "handle": "UNCFootball",
+    "abbr": "UNC",
+    "name": "North Carolina Tar Heels",
+    "short": "North Carolina"
+   },
+   "150": {
+    "handle": "DukeFOOTBALL",
+    "abbr": "DUKE",
+    "name": "Duke Blue Devils",
+    "short": "Duke"
+   },
+   "68": {
+    "handle": "BroncoSportsFB",
+    "abbr": "BOIS",
+    "name": "Boise State Broncos",
+    "short": "Boise St"
+   },
+   "2305": {
+    "handle": "KU_Football",
+    "abbr": "KU",
+    "name": "Kansas Jayhawks",
+    "short": "Kansas"
+   },
+   "197": {
+    "handle": "CowboyFB",
+    "abbr": "OKST",
+    "name": "Oklahoma State Cowboys",
+    "short": "Oklahoma St"
+   },
+   "8": {
+    "handle": "RazorbackFB",
+    "abbr": "ARK",
+    "name": "Arkansas Razorbacks",
+    "short": "Arkansas"
+   },
+   "344": {
+    "handle": "HailStateFB",
+    "abbr": "MSST",
+    "name": "Mississippi State Bulldogs",
+    "short": "Mississippi St"
+   },
+   "238": {
+    "handle": "VandyFootball",
+    "abbr": "VAN",
+    "name": "Vanderbilt Commodores",
+    "short": "Vanderbilt"
+   },
+   "356": {
+    "handle": "IlliniFootball",
+    "abbr": "ILL",
+    "name": "Illinois Fighting Illini",
+    "short": "Illinois"
+   },
+   "135": {
+    "handle": "GopherFootball",
+    "abbr": "MINN",
+    "name": "Minnesota Golden Gophers",
+    "short": "Minnesota"
+   }
+  },
+  "cbb": {
+   "150": {
+    "handle": "DukeMBB",
+    "abbr": "DUKE",
+    "name": "Duke Blue Devils",
+    "short": "Duke"
+   },
+   "2305": {
+    "handle": "KUHoops",
+    "abbr": "KU",
+    "name": "Kansas Jayhawks",
+    "short": "Kansas"
+   },
+   "96": {
+    "handle": "KentuckyMBB",
+    "abbr": "UK",
+    "name": "Kentucky Wildcats",
+    "short": "Kentucky"
+   },
+   "153": {
+    "handle": "UNC_Basketball",
+    "abbr": "UNC",
+    "name": "North Carolina Tar Heels",
+    "short": "North Carolina"
+   },
+   "41": {
+    "handle": "UConnMBB",
+    "abbr": "CONN",
+    "name": "UConn Huskies",
+    "short": "UConn"
+   },
+   "2509": {
+    "handle": "BoilerBall",
+    "abbr": "PUR",
+    "name": "Purdue Boilermakers",
+    "short": "Purdue"
+   },
+   "12": {
+    "handle": "ArizonaMBB",
+    "abbr": "ARIZ",
+    "name": "Arizona Wildcats",
+    "short": "Arizona"
+   },
+   "2": {
+    "handle": "AuburnMBB",
+    "abbr": "AUB",
+    "name": "Auburn Tigers",
+    "short": "Auburn"
+   },
+   "2633": {
+    "handle": "Vol_Hoops",
+    "abbr": "TENN",
+    "name": "Tennessee Volunteers",
+    "short": "Tennessee"
+   },
+   "57": {
+    "handle": "GatorsMBK",
+    "abbr": "FLA",
+    "name": "Florida Gators",
+    "short": "Florida"
+   },
+   "127": {
+    "handle": "MSU_Basketball",
+    "abbr": "MSU",
+    "name": "Michigan State Spartans",
+    "short": "Michigan St"
+   },
+   "130": {
+    "handle": "umichbball",
+    "abbr": "MICH",
+    "name": "Michigan Wolverines",
+    "short": "Michigan"
+   },
+   "239": {
+    "handle": "BaylorMBB",
+    "abbr": "BAY",
+    "name": "Baylor Bears",
+    "short": "Baylor"
+   },
+   "251": {
+    "handle": "TexasMBB",
+    "abbr": "TEX",
+    "name": "Texas Longhorns",
+    "short": "Texas"
+   },
+   "66": {
+    "handle": "CycloneMBB",
+    "abbr": "ISU",
+    "name": "Iowa State Cyclones",
+    "short": "Iowa State"
+   },
+   "269": {
+    "handle": "MarquetteMBB",
+    "abbr": "MARQ",
+    "name": "Marquette Golden Eagles",
+    "short": "Marquette"
+   },
+   "156": {
+    "handle": "BluejayMBB",
+    "abbr": "CREI",
+    "name": "Creighton Bluejays",
+    "short": "Creighton"
+   },
+   "2599": {
+    "handle": "StJohnsBBall",
+    "abbr": "SJU",
+    "name": "St. John's Red Storm",
+    "short": "St John's"
+   },
+   "222": {
+    "handle": "NovaMBB",
+    "abbr": "VILL",
+    "name": "Villanova Wildcats",
+    "short": "Villanova"
+   },
+   "356": {
+    "handle": "IlliniMBB",
+    "abbr": "ILL",
+    "name": "Illinois Fighting Illini",
+    "short": "Illinois"
+   },
+   "275": {
+    "handle": "BadgerMBB",
+    "abbr": "WIS",
+    "name": "Wisconsin Badgers",
+    "short": "Wisconsin"
+   },
+   "84": {
+    "handle": "IndianaMBB",
+    "abbr": "IU",
+    "name": "Indiana Hoosiers",
+    "short": "Indiana"
+   },
+   "26": {
+    "handle": "UCLAMBB",
+    "abbr": "UCLA",
+    "name": "UCLA Bruins",
+    "short": "UCLA"
+   },
+   "8": {
+    "handle": "RazorbackMBB",
+    "abbr": "ARK",
+    "name": "Arkansas Razorbacks",
+    "short": "Arkansas"
+   },
+   "2306": {
+    "handle": "KStateMBB",
+    "abbr": "KSU",
+    "name": "Kansas State Wildcats",
+    "short": "Kansas St"
+   },
+   "2641": {
+    "handle": "TexasTechMBB",
+    "abbr": "TTU",
+    "name": "Texas Tech Red Raiders",
+    "short": "Texas Tech"
+   },
+   "252": {
+    "handle": "BYUMBB",
+    "abbr": "BYU",
+    "name": "BYU Cougars",
+    "short": "BYU"
+   },
+   "97": {
+    "handle": "LouisvilleMBB",
+    "abbr": "LOU",
+    "name": "Louisville Cardinals",
+    "short": "Louisville"
+   },
+   "2483": {
+    "handle": "OregonMBB",
+    "abbr": "ORE",
+    "name": "Oregon Ducks",
+    "short": "Oregon"
+   },
+   "194": {
+    "handle": "OhioStateHoops",
+    "abbr": "OSU",
+    "name": "Ohio State Buckeyes",
+    "short": "Ohio State"
+   },
+   "258": {
+    "handle": "UVAMensHoops",
+    "abbr": "UVA",
+    "name": "Virginia Cavaliers",
+    "short": "Virginia"
+   },
+   "2752": {
+    "handle": "XavierMBB",
+    "abbr": "XAV",
+    "name": "Xavier Musketeers",
+    "short": "Xavier"
+   },
+   "2132": {
+    "handle": "GoBearcatsMBB",
+    "abbr": "CIN",
+    "name": "Cincinnati Bearcats",
+    "short": "Cincinnati"
+   },
+   "344": {
+    "handle": "HailStateMBK",
+    "abbr": "MSST",
+    "name": "Mississippi State Bulldogs",
+    "short": "Mississippi St"
+   },
+   "145": {
+    "handle": "OleMissMBB",
+    "abbr": "MISS",
+    "name": "Ole Miss Rebels",
+    "short": "Ole Miss"
+   },
+   "99": {
+    "handle": "LSUBasketball",
+    "abbr": "LSU",
+    "name": "LSU Tigers",
+    "short": "LSU"
+   },
+   "142": {
+    "handle": "MizzouHoops",
+    "abbr": "MIZ",
+    "name": "Missouri Tigers",
+    "short": "Missouri"
+   },
+   "245": {
+    "handle": "aggiembk",
+    "abbr": "TA&M",
+    "name": "Texas A&M Aggies",
+    "short": "Texas A&M"
+   },
+   "120": {
+    "handle": "TerrapinHoops",
+    "abbr": "MD",
+    "name": "Maryland Terrapins",
+    "short": "Maryland"
+   },
+   "2294": {
+    "handle": "IowaHoops",
+    "abbr": "IOWA",
+    "name": "Iowa Hawkeyes",
+    "short": "Iowa"
+   },
+   "2168": {
+    "handle": "DaytonMBB",
+    "abbr": "DAY",
+    "name": "Dayton Flyers",
+    "short": "Dayton"
+   },
+   "9": {
+    "handle": "SunDevilHoops",
+    "abbr": "ASU",
+    "name": "Arizona State Sun Devils",
+    "short": "Arizona St"
+   }
+  }
+ },
+ "league": {
+  "nfl": [
+   "NFL"
+  ],
+  "nba": [
+   "NBA"
+  ],
+  "cfb": [
+   "CFBPlayoff"
+  ],
+  "cbb": [
+   "MarchMadnessMBB"
+  ]
+ },
+ "insiders": {
+  "nfl": [
+   "AdamSchefter",
+   "RapSheet"
+  ],
+  "nba": [
+   "ShamsCharania"
+  ],
+  "cfb": [
+   "PeteThamel"
+  ],
+  "cbb": [
+   "GoodmanHoops"
+  ]
+ }
+}

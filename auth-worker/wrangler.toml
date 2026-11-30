@@ -1,0 +1,23 @@
+name = "otb-auth"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now"
+APP_URL = "https://lilac-cipher-r42e.here.now/"
+# Public Google OAuth Web client ID (project off-the-bench-516118). Not a secret.
+# Consent screen is still in Testing. Do not deploy this Worker with the ID set until Privacy and Terms are accepted and the screen is in Production; a live Google button would fail for anyone not on the test-user list.
+GOOGLE_CLIENT_ID = "877038078214-bkrkkbr263lfcsc8evo8lqmdl324n94t.apps.googleusercontent.com"
+# Sender for password reset mail. Needs a domain onboarded to Cloudflare Email Sending (binding EMAIL) or a RESEND_API_KEY secret.
+MAIL_FROM = ""
+PBKDF2_ITER = "100000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "otb-auth"
+database_id = "e769c6d8-b4d3-4dc1-901a-67e4a1cb449d"
+
+# Uncomment once a domain is onboarded to Cloudflare Email Sending:
+# [[send_email]]
+# name = "EMAIL"

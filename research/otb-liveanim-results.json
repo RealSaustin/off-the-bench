@@ -1,0 +1,666 @@
+[
+ {
+  "label": "nfl-run",
+  "arrived": true,
+  "n": 326,
+  "p50": 16,
+  "p95": 17,
+  "max": 29,
+  "over17": 4,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0,
+    "at": 1801,
+    "src": [
+     "#text"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 31,
+  "gaps17": 3,
+  "firstGaps": [
+   9,
+   10,
+   8,
+   8,
+   9,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ],
+  "screencastFrames": 339,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1303,
+  "refTopAfter": 1303,
+  "film": [
+   "/workspace/liveanim/frames/nfl-run-m0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0000ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0100ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0200ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0350ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0500ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-0800ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-1200ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nfl-td",
+  "arrived": true,
+  "n": 324,
+  "p50": 16,
+  "p95": 17,
+  "max": 38,
+  "over17": 16,
+  "over33": 1,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.0006,
+    "at": 2648,
+    "src": [
+     "ghx-score-block"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 32,
+  "gaps17": 5,
+  "firstGaps": [
+   15,
+   14,
+   7,
+   9,
+   18,
+   8,
+   16,
+   8,
+   9,
+   16,
+   8,
+   8
+  ],
+  "screencastFrames": 377,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1303,
+  "refTopAfter": 1462,
+  "film": [
+   "/workspace/liveanim/frames/nfl-td-m0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0000ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0100ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0200ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0350ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0500ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-0800ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-1200ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nfl-scrolled-newplay",
+  "arrived": true,
+  "n": 326,
+  "p50": 16,
+  "p95": 17,
+  "max": 28,
+  "over17": 4,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.1235,
+    "at": 1285,
+    "src": [
+     "min-w-0"
+    ]
+   }
+  ],
+  "scrollMin": 900,
+  "scrollMax": 900,
+  "gapMax": 31,
+  "gaps17": 8,
+  "firstGaps": [
+   9,
+   8,
+   6,
+   7,
+   21,
+   7,
+   1,
+   15,
+   6,
+   14,
+   6,
+   7
+  ],
+  "screencastFrames": 369,
+  "scrollBefore": 900,
+  "scrollAfter": 900,
+  "refTopBefore": 451,
+  "refTopAfter": 562,
+  "film": [
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-m0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0000ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0100ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0200ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0350ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0500ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-0800ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-1200ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nfl-header-scroll",
+  "n": 50,
+  "p50": 16,
+  "p95": 16,
+  "max": 17,
+  "over17": 0,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.0024,
+    "at": 72,
+    "src": [
+     "ud-bar grid lg:hidden ud-compact"
+    ]
+   }
+  ],
+  "scrollMin": 8,
+  "scrollMax": 408
+ },
+ {
+  "label": "nba-three",
+  "arrived": true,
+  "n": 323,
+  "p50": 16,
+  "p95": 17,
+  "max": 34,
+  "over17": 11,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.0048,
+    "at": 2055,
+    "src": [
+     "gf-div"
+    ]
+   }
+  ],
+  "scrollMin": 39,
+  "scrollMax": 39,
+  "gapMax": 22,
+  "gaps17": 1,
+  "firstGaps": [
+   0,
+   10,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   17,
+   8,
+   8,
+   8
+  ],
+  "screencastFrames": 371,
+  "scrollBefore": 39,
+  "scrollAfter": 39,
+  "refTopBefore": 1145,
+  "refTopAfter": 1281,
+  "film": [
+   "/workspace/liveanim/frames/nba-three-m0050ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0000ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0050ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0100ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0200ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0350ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0500ms.jpg",
+   "/workspace/liveanim/frames/nba-three-0800ms.jpg",
+   "/workspace/liveanim/frames/nba-three-1200ms.jpg",
+   "/workspace/liveanim/frames/nba-three-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nba-miss",
+  "arrived": true,
+  "n": 326,
+  "p50": 16,
+  "p95": 17,
+  "max": 24,
+  "over17": 5,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [],
+  "scrollMin": 39,
+  "scrollMax": 39,
+  "gapMax": 39,
+  "gaps17": 5,
+  "firstGaps": [
+   16,
+   7,
+   14,
+   7,
+   9,
+   14,
+   7,
+   15,
+   7,
+   15,
+   7,
+   15
+  ],
+  "screencastFrames": 333,
+  "scrollBefore": 39,
+  "scrollAfter": 39,
+  "refTopBefore": 1168,
+  "refTopAfter": 1168,
+  "film": [
+   "/workspace/liveanim/frames/nba-miss-m0050ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0000ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0050ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0100ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0200ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0350ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0500ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-0800ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-1200ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "scores-tile-score",
+  "arrived": true,
+  "n": 625,
+  "p50": 16,
+  "p95": 16,
+  "max": 30,
+  "over17": 4,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [],
+  "scrollMin": 39,
+  "scrollMax": 39,
+  "gapMax": 30,
+  "gaps17": 10,
+  "firstGaps": [
+   8,
+   12,
+   12,
+   9,
+   11,
+   11,
+   12,
+   12,
+   13,
+   12,
+   16,
+   19
+  ]
+ },
+ {
+  "label": "nfl-run-cpu4",
+  "arrived": true,
+  "n": 322,
+  "p50": 16,
+  "p95": 19,
+  "max": 66,
+  "over17": 38,
+  "over33": 1,
+  "loaf": [
+   {
+    "d": 59,
+    "block": 8,
+    "at": 1907,
+    "scripts": [
+     "MessagePort.onmessage 53ms"
+    ]
+   }
+  ],
+  "shifts": [
+   {
+    "v": 0,
+    "at": 1966,
+    "src": [
+     "#text"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 27,
+  "gaps17": 5,
+  "firstGaps": [
+   18,
+   9,
+   9,
+   8,
+   11,
+   11,
+   11,
+   10,
+   20,
+   10,
+   10,
+   3
+  ],
+  "screencastFrames": 367,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1303,
+  "refTopAfter": 1303,
+  "film": [
+   "/workspace/liveanim/frames/nfl-run-cpu4-m0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0000ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0100ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0200ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0350ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0500ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-0800ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-1200ms.jpg",
+   "/workspace/liveanim/frames/nfl-run-cpu4-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nfl-td-cpu4",
+  "arrived": true,
+  "n": 317,
+  "p50": 16,
+  "p95": 21,
+  "max": 62,
+  "over17": 49,
+  "over33": 2,
+  "loaf": [
+   {
+    "d": 64,
+    "block": 13,
+    "at": 2792,
+    "scripts": [
+     "MessagePort.onmessage 59ms"
+    ]
+   }
+  ],
+  "shifts": [
+   {
+    "v": 0.0006,
+    "at": 2856,
+    "src": [
+     "ghx-score-block"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 254,
+  "gaps17": 3,
+  "firstGaps": [
+   16,
+   16,
+   18,
+   8,
+   17,
+   15,
+   8,
+   10,
+   3,
+   14,
+   11,
+   2
+  ],
+  "screencastFrames": 380,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1303,
+  "refTopAfter": 1462,
+  "film": [
+   "/workspace/liveanim/frames/nfl-td-cpu4-m0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0000ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0100ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0200ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0350ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0500ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-0800ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-1200ms.jpg",
+   "/workspace/liveanim/frames/nfl-td-cpu4-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nfl-scrolled-newplay-cpu4",
+  "arrived": true,
+  "n": 321,
+  "p50": 16,
+  "p95": 21,
+  "max": 54,
+  "over17": 38,
+  "over33": 2,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.1235,
+    "at": 1394,
+    "src": [
+     "min-w-0"
+    ]
+   }
+  ],
+  "scrollMin": 900,
+  "scrollMax": 900,
+  "gapMax": 255,
+  "gaps17": 2,
+  "firstGaps": [
+   10,
+   8,
+   12,
+   17,
+   9,
+   8,
+   9,
+   16,
+   8,
+   8,
+   8,
+   14
+  ],
+  "screencastFrames": 353,
+  "scrollBefore": 900,
+  "scrollAfter": 900,
+  "refTopBefore": 451,
+  "refTopAfter": 562,
+  "film": [
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-m0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0000ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0050ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0100ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0200ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0350ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0500ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-0800ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-1200ms.jpg",
+   "/workspace/liveanim/frames/nfl-scrolled-newplay-cpu4-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nfl-header-scroll-cpu4",
+  "n": 60,
+  "p50": 16,
+  "p95": 20,
+  "max": 20,
+  "over17": 8,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.0024,
+    "at": 153,
+    "src": [
+     "ud-bar grid lg:hidden ud-compact"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 408
+ },
+ {
+  "label": "nba-three-cpu4",
+  "arrived": true,
+  "n": 318,
+  "p50": 16,
+  "p95": 21,
+  "max": 69,
+  "over17": 51,
+  "over33": 3,
+  "loaf": [
+   {
+    "d": 73,
+    "block": 22,
+    "at": 2101,
+    "scripts": [
+     "MessagePort.onmessage 66ms"
+    ]
+   }
+  ],
+  "shifts": [
+   {
+    "v": 0.0536,
+    "at": 2173,
+    "src": [
+     "gf-item ",
+     "gf-div"
+    ]
+   }
+  ],
+  "scrollMin": 39,
+  "scrollMax": 39,
+  "gapMax": 255,
+  "gaps17": 4,
+  "firstGaps": [
+   74,
+   0,
+   19,
+   2,
+   17,
+   1,
+   8,
+   9,
+   8,
+   13,
+   8,
+   8
+  ],
+  "screencastFrames": 378,
+  "scrollBefore": 39,
+  "scrollAfter": 39,
+  "refTopBefore": 1145,
+  "refTopAfter": 1281,
+  "film": [
+   "/workspace/liveanim/frames/nba-three-cpu4-m0050ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0000ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0050ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0100ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0200ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0350ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0500ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-0800ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-1200ms.jpg",
+   "/workspace/liveanim/frames/nba-three-cpu4-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "nba-miss-cpu4",
+  "arrived": true,
+  "n": 324,
+  "p50": 16,
+  "p95": 25,
+  "max": 47,
+  "over17": 57,
+  "over33": 1,
+  "loaf": [],
+  "shifts": [],
+  "scrollMin": 39,
+  "scrollMax": 39,
+  "gapMax": 75,
+  "gaps17": 1,
+  "firstGaps": [
+   16,
+   17,
+   9,
+   7,
+   15,
+   8,
+   8,
+   14,
+   6,
+   15,
+   6,
+   14
+  ],
+  "screencastFrames": 347,
+  "scrollBefore": 39,
+  "scrollAfter": 39,
+  "refTopBefore": 1168,
+  "refTopAfter": 1168,
+  "film": [
+   "/workspace/liveanim/frames/nba-miss-cpu4-m0050ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0000ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0050ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0100ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0200ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0350ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0500ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-0800ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-1200ms.jpg",
+   "/workspace/liveanim/frames/nba-miss-cpu4-1800ms.jpg"
+  ]
+ },
+ {
+  "label": "scores-tile-score-cpu4",
+  "arrived": false,
+  "n": 624,
+  "p50": 16,
+  "p95": 17,
+  "max": 32,
+  "over17": 20,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [],
+  "scrollMin": 39,
+  "scrollMax": 39,
+  "gapMax": 288,
+  "gaps17": 2,
+  "firstGaps": [
+   7,
+   13,
+   6,
+   12,
+   11,
+   11,
+   11,
+   6,
+   11,
+   288,
+   193,
+   7
+  ]
+ }
+]

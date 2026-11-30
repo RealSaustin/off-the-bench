@@ -1,0 +1,661 @@
+{
+  "header": {
+    "id": "401856858",
+    "competitions": [
+      {
+        "id": "401856858",
+        "date": "2026-11-15T00:00Z",
+        "status": {
+          "displayClock": "6:57",
+          "period": 1,
+          "type": {
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
+            "state": "in",
+            "completed": false,
+            "description": "In Progress",
+            "detail": "6:57 - 1st Quarter",
+            "shortDetail": "6:57 - 1st",
+            "statusPrimary": "6:57",
+            "statusSecondary": "1st"
+          },
+          "displayPeriod": "1st"
+        },
+        "competitors": [
+          {
+            "id": "252",
+            "homeAway": "home",
+            "score": "7",
+            "winner": null,
+            "team": {
+              "id": "252",
+              "abbreviation": "BYU",
+              "displayName": "BYU Cougars",
+              "shortDisplayName": null,
+              "name": "Cougars",
+              "color": "0047ba",
+              "alternateColor": "002e5d",
+              "logo": null
+            },
+            "record": [
+              {
+                "type": "total",
+                "summary": "7-2",
+                "displayValue": "7-2"
+              },
+              {
+                "type": "vsconf",
+                "summary": "4-2",
+                "displayValue": "4-2"
+              }
+            ],
+            "linescores": [
+              {
+                "displayValue": "7"
+              }
+            ]
+          },
+          {
+            "id": "239",
+            "homeAway": "away",
+            "score": "0",
+            "winner": null,
+            "team": {
+              "id": "239",
+              "abbreviation": "BAY",
+              "displayName": "Baylor Bears",
+              "shortDisplayName": null,
+              "name": "Bears",
+              "color": "154734",
+              "alternateColor": "ffb81c",
+              "logo": null
+            },
+            "record": [
+              {
+                "type": "total",
+                "summary": "6-3",
+                "displayValue": "6-3"
+              },
+              {
+                "type": "vsconf",
+                "summary": "4-2",
+                "displayValue": "4-2"
+              }
+            ],
+            "linescores": [
+              {
+                "displayValue": "0"
+              }
+            ]
+          }
+        ],
+        "situation": {
+          "downDistanceText": "1st & 10 at BYU 14",
+          "shortDownDistanceText": "1st & 10",
+          "possession": "252",
+          "possessionText": "BYU 14",
+          "yardLine": 14,
+          "isRedZone": false,
+          "lastPlay": {
+            "text": "(07:10) #94 P.Williams punt 42 yards to the BYU14 fair catch by #32 C.DeVries at BYU14"
+          }
+        }
+      }
+    ],
+    "season": {
+      "year": 2026,
+      "current": true,
+      "type": 2
+    },
+    "week": 11,
+    "status": null,
+    "league": {
+      "id": "23",
+      "uid": "s:20~l:23",
+      "name": "NCAA - Football",
+      "abbreviation": "NCAAF",
+      "shortName": "NCAA Football",
+      "midsizeName": "NCAA Football",
+      "slug": "college-football",
+      "isTournament": false,
+      "links": [
+        {
+          "rel": [
+            "index",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "index",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "schedule",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/schedule",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=scores",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "standings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "standings",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "rankings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/rankings",
+          "text": "Rankings"
+        },
+        {
+          "rel": [
+            "rankings",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=rankings",
+          "text": "Rankings"
+        },
+        {
+          "rel": [
+            "scores",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/scoreboard",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "scores",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=scores",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "stats",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "teams",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/teams",
+          "text": "Teams"
+        },
+        {
+          "rel": [
+            "odds",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/college-football/odds",
+          "text": "Odds"
+        },
+        {
+          "rel": [
+            "odds",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:23&section=odds",
+          "text": "Odds"
+        }
+      ],
+      "logos": [
+        {
+          "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_Football.png",
+          "rel": [
+            "full",
+            "default"
+          ]
+        },
+        {
+          "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_Football.png",
+          "rel": [
+            "full",
+            "dark"
+          ]
+        }
+      ]
+    }
+  },
+  "situation": {
+    "downDistanceText": "1st & 10 at BYU 14",
+    "shortDownDistanceText": "1st & 10",
+    "possession": "252",
+    "possessionText": "BYU 14",
+    "yardLine": 14,
+    "isRedZone": false,
+    "lastPlay": {
+      "text": "(07:10) #94 P.Williams punt 42 yards to the BYU14 fair catch by #32 C.DeVries at BYU14"
+    }
+  },
+  "drives": {
+    "current": {
+      "id": "4018568585",
+      "description": "5 plays, 19 yards, 2:10",
+      "team": {
+        "id": "239",
+        "abbreviation": "BAY"
+      },
+      "start": {
+        "yardLine": 75,
+        "text": "BAY 25"
+      },
+      "end": {
+        "yardLine": 56,
+        "text": "BAY 44"
+      },
+      "plays": [
+        {
+          "id": "40185685879",
+          "sequenceNumber": "18",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "9:14"
+          },
+          "type": {
+            "id": "53",
+            "text": "Kickoff",
+            "abbreviation": "K"
+          },
+          "text": "(09:14) #99 B.Laga kickoff 61 yards to the BAY04 fair catch by #30 M.Allen at BAY04",
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 35,
+            "yardsToEndzone": 65,
+            "team": {
+              "id": "252"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 75,
+            "yardsToEndzone": 75,
+            "downDistanceText": "1st & 10 at BAY 25",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "BAY 25",
+            "team": {
+              "id": "239"
+            }
+          },
+          "statYardage": 0,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "40185685883",
+          "sequenceNumber": "19",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "9:05"
+          },
+          "type": {
+            "id": "5",
+            "text": "Rush",
+            "abbreviation": "RUSH"
+          },
+          "text": "(09:13) No Huddle-Shotgun #2 D.Lagway rush middle for 9 yards gain to the BAY34 (#32 C.DeVries)",
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 75,
+            "yardsToEndzone": 75,
+            "downDistanceText": "1st & 10 at BAY 25",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "BAY 25",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 2,
+            "distance": 1,
+            "yardLine": 66,
+            "yardsToEndzone": 66,
+            "downDistanceText": "2nd & 1 at BAY 34",
+            "shortDownDistanceText": "2nd & 1",
+            "possessionText": "BAY 34",
+            "team": {
+              "id": "239"
+            }
+          },
+          "statYardage": 9,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "40185685887",
+          "sequenceNumber": "20",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "8:34"
+          },
+          "type": {
+            "id": "5",
+            "text": "Rush",
+            "abbreviation": "RUSH"
+          },
+          "text": "(08:41) No Huddle-Shotgun #25 R.Morris rush middle for 3 yards gain to the BAY37 (#4 C.Uluave), 1ST DOWN",
+          "start": {
+            "down": 2,
+            "distance": 1,
+            "yardLine": 66,
+            "yardsToEndzone": 66,
+            "downDistanceText": "2nd & 1 at BAY 34",
+            "shortDownDistanceText": "2nd & 1",
+            "possessionText": "BAY 34",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 63,
+            "yardsToEndzone": 63,
+            "downDistanceText": "1st & 10 at BAY 37",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "BAY 37",
+            "team": {
+              "id": "239"
+            }
+          },
+          "statYardage": 3,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "40185685891",
+          "sequenceNumber": "21",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "8:09"
+          },
+          "type": {
+            "id": "24",
+            "text": "Pass Reception",
+            "abbreviation": "REC"
+          },
+          "text": "(08:16) No Huddle-Shotgun #2 D.Lagway pass complete short left to #6 G.Freeman caught at BAY37, for 4 yards to the BAY41 (#11 F.Satuala)",
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 63,
+            "yardsToEndzone": 63,
+            "downDistanceText": "1st & 10 at BAY 37",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "BAY 37",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 2,
+            "distance": 6,
+            "yardLine": 59,
+            "yardsToEndzone": 59,
+            "downDistanceText": "2nd & 6 at BAY 41",
+            "shortDownDistanceText": "2nd & 6",
+            "possessionText": "BAY 41",
+            "team": {
+              "id": "239"
+            }
+          },
+          "statYardage": 4,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "40185685896",
+          "sequenceNumber": "22",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "7:44"
+          },
+          "type": {
+            "id": "5",
+            "text": "Rush",
+            "abbreviation": "RUSH"
+          },
+          "text": "(07:49) No Huddle-Shotgun #2 D.Lagway rush middle for 3 yards gain to the BAY44 (#45 V.Po'uha; #96 J.Kirkland)",
+          "start": {
+            "down": 2,
+            "distance": 6,
+            "yardLine": 59,
+            "yardsToEndzone": 59,
+            "downDistanceText": "2nd & 6 at BAY 41",
+            "shortDownDistanceText": "2nd & 6",
+            "possessionText": "BAY 41",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 3,
+            "distance": 3,
+            "yardLine": 56,
+            "yardsToEndzone": 56,
+            "downDistanceText": "3rd & 3 at BAY 44",
+            "shortDownDistanceText": "3rd & 3",
+            "possessionText": "BAY 44",
+            "team": {
+              "id": "239"
+            }
+          },
+          "statYardage": 3,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "401856858100",
+          "sequenceNumber": "23",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "7:11"
+          },
+          "type": {
+            "id": "3",
+            "text": "Pass Incompletion",
+            "abbreviation": null
+          },
+          "text": "(07:15) No Huddle-Shotgun #2 D.Lagway pass incomplete short left to #4 L.Brown IV thrown to BYU40 broken up by #1 T.Alexander",
+          "start": {
+            "down": 3,
+            "distance": 3,
+            "yardLine": 56,
+            "yardsToEndzone": 56,
+            "downDistanceText": "3rd & 3 at BAY 44",
+            "shortDownDistanceText": "3rd & 3",
+            "possessionText": "BAY 44",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 4,
+            "distance": 3,
+            "yardLine": 56,
+            "yardsToEndzone": 56,
+            "downDistanceText": "4th & 3 at BAY 44",
+            "shortDownDistanceText": "4th & 3",
+            "possessionText": "BAY 44",
+            "team": {
+              "id": "239"
+            }
+          },
+          "statYardage": 0,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "401856858103",
+          "sequenceNumber": "24",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "7:04"
+          },
+          "type": {
+            "id": "52",
+            "text": "Punt",
+            "abbreviation": "PUNT"
+          },
+          "text": "(07:10) #94 P.Williams punt 42 yards to the BYU14 fair catch by #32 C.DeVries at BYU14",
+          "start": {
+            "down": 4,
+            "distance": 3,
+            "yardLine": 56,
+            "yardsToEndzone": 56,
+            "downDistanceText": "4th & 3 at BAY 44",
+            "shortDownDistanceText": "4th & 3",
+            "possessionText": "BAY 44",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 14,
+            "yardsToEndzone": 86,
+            "downDistanceText": "1st & 10 at BYU 14",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "BYU 14",
+            "team": {
+              "id": "252"
+            }
+          },
+          "statYardage": 0,
+          "scoringPlay": false,
+          "team": null
+        },
+        {
+          "id": "401856858109",
+          "sequenceNumber": "24",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "7:04"
+          },
+          "type": {
+            "id": "21",
+            "text": "Timeout",
+            "abbreviation": "TO"
+          },
+          "text": "Timeout Baylor, clock 07:04",
+          "start": {
+            "down": 4,
+            "distance": 3,
+            "yardLine": 56,
+            "yardsToEndzone": 56,
+            "downDistanceText": "4th & 3 at BAY 44",
+            "shortDownDistanceText": "4th & 3",
+            "possessionText": "BAY 44",
+            "team": {
+              "id": "239"
+            }
+          },
+          "end": {
+            "down": 0,
+            "distance": 3,
+            "yardLine": 56,
+            "yardsToEndzone": 56,
+            "team": {
+              "id": "252"
+            }
+          },
+          "statYardage": 0,
+          "scoringPlay": false,
+          "team": null
+        }
+      ]
+    },
+    "previous": []
+  },
+  "boxscore": {
+    "teams": [],
+    "players": []
+  },
+  "winprobability": [],
+  "meta": {
+    "note": "BAY@BYU 2026-11-14, snapshot after P.Williams 42-yd punt to BYU 14 (1st qtr). Situation injected as on Austin's phone."
+  }
+}

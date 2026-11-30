@@ -1,0 +1,19 @@
+name = "otb-push"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+VAPID_PUBLIC = "BGOH6m_d8rCbazTl0ZdG_QKhoc25gRjjpoGXXYqo9127DWjtKes8R9VKeY9ouP55cL4Zn-gpoRREUpoxNiLuEFA"
+VAPID_SUBJECT = "https://lilac-cipher-r42e.here.now"
+ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now"
+# VAPID_PRIVATE is a secret: wrangler secret put VAPID_PRIVATE
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "otb-push"
+database_id = "7c5ae669-cd47-49a5-abaf-78412252f3c5"

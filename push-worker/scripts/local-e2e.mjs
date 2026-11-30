@@ -1,0 +1,22 @@
+// Local end-to-end check against `wrangler dev` + scripts/mock-push.py. Prints statuses only (no keys).
+import { readFileSync } from 'node:fs'
+const API = process.env.API || 'http://127.0.0.1:8852', ORIGIN = 'http://127.0.0.1:8839'
+const subs = JSON.parse(readFileSync('/tmp/otbpush/subs.json', 'utf8'))
+const post = (path, body, origin = ORIGIN) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}) }, body: JSON.stringify(body) })
+const out = (label, r, extra = '') => console.log(`${label.padEnd(44)} ${r.status} ${r.headers.get('access-control-allow-origin') ?? '-'} ${extra}`)
+const dev = crypto.randomUUID(), gone = crypto.randomUUID()
+const prefs = JSON.parse(process.env.PREFS || '{"alerts":{"start":true,"score":"close","big":true,"final":true},"tz":"America/Los_Angeles","teams":[],"games":[]}')
+out('OPTIONS preflight, allowed origin', await fetch(API + '/subscribe', { method: 'OPTIONS', headers: { Origin: ORIGIN, 'Access-Control-Request-Method': 'POST' } }))
+out('OPTIONS preflight, other origin', await fetch(API + '/subscribe', { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } }))
+out('subscribe from other origin', await post('/subscribe', { deviceId: dev, subscription: subs.ok, prefs }, 'https://evil.example'))
+out('subscribe without Origin', await post('/subscribe', { deviceId: dev, subscription: subs.ok, prefs }, null))
+out('subscribe bad device id', await post('/subscribe', { deviceId: 'abc', subscription: subs.ok, prefs }))
+out('subscribe bad keys', await post('/subscribe', { deviceId: dev, subscription: { ...subs.ok, keys: { p256dh: 'x', auth: 'y' } }, prefs }))
+let r = await post('/subscribe', { deviceId: dev, subscription: subs.ok, prefs }); out('subscribe ok', r, await r.text())
+r = await post('/prefs', { deviceId: dev, prefs: { ...prefs, quiet: { on: false, from: '23:00', to: '08:00' } } }); out('prefs update', r, await r.text())
+r = await post('/test', { deviceId: dev }); out('test push', r, await r.text())
+r = await post('/test', { deviceId: dev }); out('test push again (rate limited)', r, await r.text())
+r = await post('/subscribe', { deviceId: gone, subscription: subs.gone, prefs }); out('subscribe (endpoint that will 410)', r, await r.text())
+r = await post('/test', { deviceId: gone }); out('test push to 410 endpoint', r, await r.text())
+r = await post('/prefs', { deviceId: gone, prefs }); out('prefs after 410 (device removed)', r, await r.text())
+console.log('DEVICE', dev)

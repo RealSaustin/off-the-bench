@@ -1,0 +1,2993 @@
+{
+  "header": {
+    "id": "401873077",
+    "uid": "s:20~l:28~e:401873077",
+    "season": {
+      "year": 2026,
+      "current": true,
+      "type": 2
+    },
+    "timeValid": true,
+    "competitions": [
+      {
+        "id": "401873077",
+        "uid": "s:20~l:28~e:401873077~c:401873077",
+        "date": "2026-11-23T01:20Z",
+        "neutralSite": true,
+        "conferenceCompetition": false,
+        "boxscoreAvailable": true,
+        "commentaryAvailable": false,
+        "liveAvailable": true,
+        "onWatchESPN": false,
+        "recent": true,
+        "wallclockAvailable": true,
+        "boxscoreSource": "full",
+        "playByPlaySource": "full",
+        "competitors": [
+          {
+            "id": "25",
+            "uid": "s:20~l:28~t:25",
+            "order": 0,
+            "homeAway": "home",
+            "team": {
+              "id": "25",
+              "guid": "985a261f-296c-c95c-32a5-addc4df75001",
+              "uid": "s:20~l:28~t:25",
+              "location": "San Francisco",
+              "name": "49ers",
+              "nickname": "49ers",
+              "abbreviation": "SF",
+              "displayName": "San Francisco 49ers",
+              "color": "aa0000",
+              "alternateColor": "b3995d",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/sf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T18:56Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sf.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:57Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/grayscale.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "grayscale"
+                  ],
+                  "lastUpdated": "2026-03-31T12:54Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                }
+              ],
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/nfl/team/_/name/sf/san-francisco-49ers",
+                  "text": "Clubhouse"
+                }
+              ]
+            },
+            "score": "7",
+            "linescores": [
+              {
+                "displayValue": "7"
+              }
+            ],
+            "record": [
+              {
+                "type": "total",
+                "summary": "8-1",
+                "displayValue": "8-1"
+              },
+              {
+                "type": "home",
+                "summary": "5-0",
+                "displayValue": "5-0"
+              },
+              {
+                "type": "vsconf",
+                "summary": "5-1",
+                "displayValue": "5-1"
+              }
+            ],
+            "timeoutsUsed": 0,
+            "possession": true
+          },
+          {
+            "id": "16",
+            "uid": "s:20~l:28~t:16",
+            "order": 1,
+            "homeAway": "away",
+            "team": {
+              "id": "16",
+              "guid": "3db556c9-ed76-a7a5-4ccb-a92fc6db4334",
+              "uid": "s:20~l:28~t:16",
+              "location": "Minnesota",
+              "name": "Vikings",
+              "nickname": "Vikings",
+              "abbreviation": "MIN",
+              "displayName": "Minnesota Vikings",
+              "color": "4f2683",
+              "alternateColor": "ffc62f",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2023-08-24T19:26Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/min.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:53Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2023-08-24T19:27Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/min.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T18:53Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/grayscale.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "grayscale"
+                  ],
+                  "lastUpdated": "2026-03-31T12:53Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/primary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/primary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/primary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/primary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/primary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/primary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/secondary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/secondary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/secondary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/secondary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/secondary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/3db556c9-ed76-a7a5-4ccb-a92fc6db4334/logos/secondary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:30Z"
+                }
+              ],
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/nfl/team/_/name/min/minnesota-vikings",
+                  "text": "Clubhouse"
+                }
+              ]
+            },
+            "score": "0",
+            "linescores": [
+              {
+                "displayValue": "0"
+              }
+            ],
+            "record": [
+              {
+                "type": "total",
+                "summary": "7-2",
+                "displayValue": "7-2"
+              },
+              {
+                "type": "road",
+                "summary": "4-1",
+                "displayValue": "4-1"
+              },
+              {
+                "type": "vsconf",
+                "summary": "5-1",
+                "displayValue": "5-1"
+              }
+            ],
+            "timeoutsUsed": 0,
+            "possession": false
+          }
+        ],
+        "status": {
+          "displayClock": "11:16",
+          "period": 1,
+          "type": {
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
+            "state": "in",
+            "completed": false,
+            "description": "In Progress",
+            "detail": "11:16 - 1st Quarter",
+            "shortDetail": "11:16 - 1st",
+            "statusPrimary": "11:16",
+            "statusSecondary": "1st"
+          },
+          "isTBDFlex": false,
+          "displayPeriod": "1st"
+        },
+        "odds": [
+          {
+            "awayTeamOdds": {
+              "favorite": false,
+              "underdog": true,
+              "moneyLine": 166,
+              "spreadOdds": -104.0,
+              "open": {
+                "favorite": false,
+                "pointSpread": {
+                  "alternateDisplayValue": "+3.5",
+                  "american": "+3.5"
+                },
+                "spread": {
+                  "value": 1.9,
+                  "displayValue": "10/11",
+                  "alternateDisplayValue": "-110",
+                  "decimal": 1.9,
+                  "fraction": "10/11",
+                  "american": "-110"
+                },
+                "moneyLine": {
+                  "value": 2.7,
+                  "displayValue": "17/10",
+                  "alternateDisplayValue": "+170",
+                  "decimal": 2.7,
+                  "fraction": "17/10",
+                  "american": "+170"
+                }
+              },
+              "current": {
+                "pointSpread": {
+                  "alternateDisplayValue": "+3.5",
+                  "american": "+3.5"
+                },
+                "spread": {
+                  "value": 1.96,
+                  "displayValue": "25/26",
+                  "alternateDisplayValue": "-104",
+                  "decimal": 1.96,
+                  "fraction": "25/26",
+                  "american": "-104"
+                },
+                "moneyLine": {
+                  "value": 2.66,
+                  "displayValue": "83/50",
+                  "alternateDisplayValue": "+166",
+                  "decimal": 2.66,
+                  "fraction": "83/50",
+                  "american": "+166"
+                }
+              },
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              }
+            },
+            "homeTeamOdds": {
+              "favorite": true,
+              "underdog": false,
+              "moneyLine": -198,
+              "spreadOdds": -115.0,
+              "open": {
+                "favorite": true,
+                "pointSpread": {
+                  "alternateDisplayValue": "-3.5",
+                  "american": "-3.5"
+                },
+                "spread": {
+                  "value": 1.9,
+                  "displayValue": "10/11",
+                  "alternateDisplayValue": "-110",
+                  "decimal": 1.9,
+                  "fraction": "10/11",
+                  "american": "-110"
+                },
+                "moneyLine": {
+                  "value": 1.48,
+                  "displayValue": "20/41",
+                  "alternateDisplayValue": "-205",
+                  "decimal": 1.48,
+                  "fraction": "20/41",
+                  "american": "-205"
+                }
+              },
+              "current": {
+                "pointSpread": {
+                  "alternateDisplayValue": "-3.5",
+                  "american": "-3.5"
+                },
+                "spread": {
+                  "value": 1.86,
+                  "displayValue": "20/23",
+                  "alternateDisplayValue": "-115",
+                  "decimal": 1.86,
+                  "fraction": "20/23",
+                  "american": "-115"
+                },
+                "moneyLine": {
+                  "value": 1.5,
+                  "displayValue": "50/99",
+                  "alternateDisplayValue": "-198",
+                  "decimal": 1.5,
+                  "fraction": "50/99",
+                  "american": "-198"
+                }
+              },
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              }
+            },
+            "current": {
+              "over": {
+                "value": 1.96,
+                "displayValue": "25/26",
+                "alternateDisplayValue": "-104",
+                "decimal": 1.96,
+                "fraction": "25/26",
+                "american": "-104"
+              },
+              "under": {
+                "value": 1.86,
+                "displayValue": "20/23",
+                "alternateDisplayValue": "-115",
+                "decimal": 1.86,
+                "fraction": "20/23",
+                "american": "-115"
+              },
+              "total": {
+                "alternateDisplayValue": "45.5",
+                "american": "45.5"
+              }
+            },
+            "propBets": [
+              {
+                "type": {
+                  "id": "8",
+                  "name": "Total Passing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "8",
+                  "name": "Total Passing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "8",
+                  "name": "Total Passing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "8",
+                  "name": "Total Passing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "9",
+                  "name": "Total Pass Completions (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "9",
+                  "name": "Total Pass Completions (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "9",
+                  "name": "Total Pass Completions (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "9",
+                  "name": "Total Pass Completions (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "10",
+                  "name": "Total Passing Touchdowns (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "10",
+                  "name": "Total Passing Touchdowns (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "10",
+                  "name": "Total Passing Touchdowns (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "10",
+                  "name": "Total Passing Touchdowns (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "11",
+                  "name": "Total Carries (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "12",
+                  "name": "Total Rushing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "12",
+                  "name": "Total Rushing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "12",
+                  "name": "Total Rushing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "12",
+                  "name": "Total Rushing Yards (incl. overtime)"
+                }
+              },
+              {
+                "type": {
+                  "id": "12",
+                  "name": "Total Rushing Yards (incl. overtime)"
+                }
+              }
+            ]
+          }
+        ],
+        "broadcasts": [
+          {
+            "type": {
+              "id": "1",
+              "shortName": "TV"
+            },
+            "market": {
+              "id": "1",
+              "type": "National"
+            },
+            "media": {
+              "shortName": "NBC"
+            },
+            "lang": "en",
+            "region": "us",
+            "isNational": true
+          }
+        ],
+        "boxscoreMinutes": true
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "live",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nfl/game?gameId=401873077",
+        "text": "Gamecast",
+        "shortText": "Gamecast",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "boxscore",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nfl/boxscore/_/gameId/401873077",
+        "text": "Box Score",
+        "shortText": "Box Score",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "pbp",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nfl/playbyplay/_/gameId/401873077",
+        "text": "Play-by-Play",
+        "shortText": "Play-by-Play",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "teamstats",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nfl/matchup?gameId=401873077",
+        "text": "Team Stats",
+        "shortText": "Team Stats",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "odds",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nfl/odds/_/gameId/401873077",
+        "text": "Odds",
+        "shortText": "Odds",
+        "isExternal": false,
+        "isPremium": false
+      }
+    ],
+    "week": 11,
+    "league": {
+      "id": "28",
+      "uid": "s:20~l:28",
+      "name": "National Football League",
+      "abbreviation": "NFL",
+      "shortName": "NFL",
+      "slug": "nfl",
+      "isTournament": false,
+      "links": [
+        {
+          "rel": [
+            "index",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "index",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "schedule",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/schedule",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=scores",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "standings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "standings",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "rankings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/powerrankings",
+          "text": "Power Rankings"
+        },
+        {
+          "rel": [
+            "scores",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/scoreboard",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "scores",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=scores",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "stats",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "teams",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/teams",
+          "text": "Teams"
+        },
+        {
+          "rel": [
+            "athletes",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/players",
+          "text": "Players"
+        },
+        {
+          "rel": [
+            "injuries",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/injuries",
+          "text": "Injuries"
+        },
+        {
+          "rel": [
+            "odds",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/odds",
+          "text": "Odds"
+        },
+        {
+          "rel": [
+            "odds",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=odds",
+          "text": "Odds"
+        },
+        {
+          "rel": [
+            "playoff-bracket",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nfl/playoff-bracket",
+          "text": "Bracket"
+        },
+        {
+          "rel": [
+            "playoff-bracket",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:20~l:28&section=bracket",
+          "text": "Bracket"
+        },
+        {
+          "rel": [
+            "freeagency",
+            "desktop",
+            "league"
+          ],
+          "href": "https://insider.espn.com/nfl/freeagency/",
+          "text": "Freeagency"
+        }
+      ],
+      "logos": [
+        {
+          "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
+          "rel": [
+            "full",
+            "default"
+          ]
+        },
+        {
+          "href": "https://a.espncdn.com/i/teamlogos/leagues/500-dark/nfl.png",
+          "rel": [
+            "full",
+            "dark"
+          ]
+        }
+      ]
+    },
+    "gameNote": "NFL Mexico City Game"
+  },
+  "drives": {
+    "previous": [
+      {
+        "id": "4018730771",
+        "description": "7 plays, 72 yards, 3:44",
+        "team": {
+          "id": "25",
+          "name": "49ers",
+          "abbreviation": "SF",
+          "displayName": "San Francisco 49ers",
+          "shortDisplayName": "49ers",
+          "logos": [
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "default"
+              ],
+              "lastUpdated": "2024-06-25T18:56Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/sf.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "dark"
+              ],
+              "lastUpdated": "2024-06-25T18:56Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "scoreboard"
+              ],
+              "lastUpdated": "2024-06-25T18:56Z"
+            },
+            {
+              "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sf.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "scoreboard",
+                "dark"
+              ],
+              "lastUpdated": "2024-06-25T18:57Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/grayscale.png",
+              "width": 500,
+              "height": 500,
+              "alt": "",
+              "rel": [
+                "full",
+                "grayscale"
+              ],
+              "lastUpdated": "2026-03-31T12:54Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_white_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "primary_logo_on_white_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_black_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "primary_logo_on_black_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_primary_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "primary_logo_on_primary_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_secondary_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "primary_logo_on_secondary_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_black.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "primary_logo_black"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_white.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "primary_logo_white"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_white_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "secondary_logo_on_white_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_black_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "secondary_logo_on_black_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_primary_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "secondary_logo_on_primary_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_secondary_color.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "secondary_logo_on_secondary_color"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_black.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "secondary_logo_black"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            },
+            {
+              "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_white.png",
+              "width": 4096,
+              "height": 4096,
+              "alt": "",
+              "rel": [
+                "full",
+                "secondary_logo_white"
+              ],
+              "lastUpdated": "2026-07-22T20:30Z"
+            }
+          ]
+        },
+        "start": {
+          "period": {
+            "type": "quarter",
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "15:00"
+          },
+          "yardLine": 28,
+          "text": "SF 28"
+        },
+        "end": {
+          "period": {
+            "type": "quarter",
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "11:16"
+          },
+          "yardLine": 100,
+          "text": "MIN 0"
+        },
+        "timeElapsed": {
+          "displayValue": "3:44"
+        },
+        "yards": 72,
+        "isScore": true,
+        "offensivePlays": 7,
+        "result": "TD",
+        "shortDisplayResult": "TD",
+        "displayResult": "Touchdown",
+        "plays": [
+          {
+            "id": "40187307739",
+            "sequenceNumber": "3900",
+            "type": {
+              "id": "53",
+              "text": "Kickoff",
+              "abbreviation": "K"
+            },
+            "text": "W.Reichard kicks 61 yards from MIN 35 to SF 4. D.Samuel to SF 28 for 24 yards (J.Jones).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "15:00"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:28Z",
+            "wallclock": "2026-11-23T01:24:46Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 24,
+            "start": {
+              "down": 0,
+              "distance": 0,
+              "yardLine": 65,
+              "yardsToEndzone": 65,
+              "team": {
+                "id": "16"
+              }
+            },
+            "end": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 28,
+              "yardsToEndzone": 72,
+              "downDistanceText": "1st & 10 at SF 28",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "SF 28",
+              "team": {
+                "id": "25"
+              }
+            },
+            "isTurnover": false
+          },
+          {
+            "id": "40187307762",
+            "sequenceNumber": "6200",
+            "type": {
+              "id": "5",
+              "text": "Rush",
+              "abbreviation": "RUSH"
+            },
+            "text": "C.McCaffrey right guard to SF 31 for 3 yards (J.Metellus; J.Pierre).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "14:55"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:29Z",
+            "wallclock": "2026-11-23T01:25:25Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 3,
+            "start": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 28,
+              "yardsToEndzone": 72,
+              "downDistanceText": "1st & 10 at SF 28",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "SF 28",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": 2,
+              "distance": 7,
+              "yardLine": 31,
+              "yardsToEndzone": 69,
+              "downDistanceText": "2nd & 7 at SF 31",
+              "shortDownDistanceText": "2nd & 7",
+              "possessionText": "SF 31",
+              "team": {
+                "id": "25"
+              }
+            },
+            "isTurnover": false
+          },
+          {
+            "id": "40187307784",
+            "sequenceNumber": "8400",
+            "type": {
+              "id": "24",
+              "text": "Pass Reception",
+              "abbreviation": "REC"
+            },
+            "text": "B.Purdy pass short right to K.Juszczyk to SF 37 for 6 yards (A.Van Ginkel).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "14:24"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:29Z",
+            "wallclock": "2026-11-23T01:25:56Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 6,
+            "start": {
+              "down": 2,
+              "distance": 7,
+              "yardLine": 31,
+              "yardsToEndzone": 69,
+              "downDistanceText": "2nd & 7 at SF 31",
+              "shortDownDistanceText": "2nd & 7",
+              "possessionText": "SF 31",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": 3,
+              "distance": 1,
+              "yardLine": 37,
+              "yardsToEndzone": 63,
+              "downDistanceText": "3rd & 1 at SF 37",
+              "shortDownDistanceText": "3rd & 1",
+              "possessionText": "SF 37",
+              "team": {
+                "id": "25"
+              }
+            },
+            "yardsAfterCatch": 2,
+            "isTurnover": false
+          },
+          {
+            "id": "401873077109",
+            "sequenceNumber": "10900",
+            "type": {
+              "id": "24",
+              "text": "Pass Reception",
+              "abbreviation": "REC"
+            },
+            "text": "(Shotgun) B.Purdy pass short left to M.Evans to MIN 49 for 14 yards (B.Murphy).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "13:45"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:29Z",
+            "wallclock": "2026-11-23T01:26:36Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 14,
+            "start": {
+              "down": 3,
+              "distance": 1,
+              "yardLine": 37,
+              "yardsToEndzone": 63,
+              "downDistanceText": "3rd & 1 at SF 37",
+              "shortDownDistanceText": "3rd & 1",
+              "possessionText": "SF 37",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 51,
+              "yardsToEndzone": 49,
+              "downDistanceText": "1st & 10 at MIN 49",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "MIN 49",
+              "team": {
+                "id": "25"
+              }
+            },
+            "yardsAfterCatch": 2,
+            "isTurnover": false
+          },
+          {
+            "id": "401873077134",
+            "sequenceNumber": "13400",
+            "type": {
+              "id": "5",
+              "text": "Rush",
+              "abbreviation": "RUSH"
+            },
+            "text": "(Shotgun) C.McCaffrey right tackle to MIN 42 for 7 yards (J.Redmond).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "13:07"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:29Z",
+            "wallclock": "2026-11-23T01:27:14Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 7,
+            "start": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 51,
+              "yardsToEndzone": 49,
+              "downDistanceText": "1st & 10 at MIN 49",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "MIN 49",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": 2,
+              "distance": 3,
+              "yardLine": 58,
+              "yardsToEndzone": 42,
+              "downDistanceText": "2nd & 3 at MIN 42",
+              "shortDownDistanceText": "2nd & 3",
+              "possessionText": "MIN 42",
+              "team": {
+                "id": "25"
+              }
+            },
+            "isTurnover": false
+          },
+          {
+            "id": "401873077156",
+            "sequenceNumber": "15600",
+            "type": {
+              "id": "5",
+              "text": "Rush",
+              "abbreviation": "RUSH"
+            },
+            "text": "(Shotgun) D.Samuel up the middle to MIN 35 for 7 yards (A.Van Ginkel).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "12:29"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:29Z",
+            "wallclock": "2026-11-23T01:27:51Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 7,
+            "start": {
+              "down": 2,
+              "distance": 3,
+              "yardLine": 58,
+              "yardsToEndzone": 42,
+              "downDistanceText": "2nd & 3 at MIN 42",
+              "shortDownDistanceText": "2nd & 3",
+              "possessionText": "MIN 42",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 65,
+              "yardsToEndzone": 35,
+              "downDistanceText": "1st & 10 at MIN 35",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "MIN 35",
+              "team": {
+                "id": "25"
+              }
+            },
+            "isTurnover": false
+          },
+          {
+            "id": "401873077178",
+            "sequenceNumber": "17800",
+            "type": {
+              "id": "24",
+              "text": "Pass Reception",
+              "abbreviation": "REC"
+            },
+            "text": "(Shotgun) B.Purdy pass short left to D.Samuel pushed ob at MIN 17 for 18 yards (J.Pierre).",
+            "awayScore": 0,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "11:55"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:30Z",
+            "wallclock": "2026-11-23T01:28:26Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 18,
+            "start": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 65,
+              "yardsToEndzone": 35,
+              "downDistanceText": "1st & 10 at MIN 35",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "MIN 35",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 83,
+              "yardsToEndzone": 17,
+              "downDistanceText": "1st & 10 at MIN 17",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "MIN 17",
+              "team": {
+                "id": "25"
+              }
+            },
+            "yardsAfterCatch": 17,
+            "isTurnover": false
+          },
+          {
+            "id": "401873077208",
+            "sequenceNumber": "20800",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) B.Purdy pass short middle to G.Kittle for 17 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 0,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "11:16"
+            },
+            "scoringPlay": true,
+            "priority": false,
+            "modified": "2026-11-23T01:30Z",
+            "wallclock": "2026-11-23T01:29:08Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/25/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/25/statistics/0?lang=en&region=us"
+                },
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "statistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/16/statistics/1?lang=en&region=us"
+                },
+                "playStatistics": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/16/statistics/0?lang=en&region=us"
+                },
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 17,
+            "start": {
+              "down": 1,
+              "distance": 10,
+              "yardLine": 83,
+              "yardsToEndzone": 17,
+              "downDistanceText": "1st & 10 at MIN 17",
+              "shortDownDistanceText": "1st & 10",
+              "possessionText": "MIN 17",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": -1,
+              "distance": 10,
+              "yardLine": 100,
+              "yardsToEndzone": 0,
+              "team": {
+                "id": "25"
+              }
+            },
+            "scoringType": {
+              "name": "touchdown",
+              "displayName": "Touchdown",
+              "abbreviation": "TD"
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            },
+            "yardsAfterCatch": 11,
+            "isTurnover": false
+          },
+          {
+            "id": "401873077242",
+            "sequenceNumber": "24200",
+            "type": {
+              "id": "74",
+              "text": "Official Timeout",
+              "abbreviation": "Off TO"
+            },
+            "text": "Official Timeout at 11:16.",
+            "awayScore": 0,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "11:16"
+            },
+            "scoringPlay": false,
+            "priority": false,
+            "modified": "2026-11-23T01:30Z",
+            "wallclock": "2026-11-23T01:30:03Z",
+            "teamParticipants": [
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+                },
+                "id": "25",
+                "order": 1,
+                "type": "offense"
+              },
+              {
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+                },
+                "id": "16",
+                "order": 2,
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 0,
+            "start": {
+              "down": -1,
+              "distance": 0,
+              "yardLine": 35,
+              "yardsToEndzone": 0,
+              "downDistanceText": " & Goal at SF 35",
+              "shortDownDistanceText": " & Goal",
+              "possessionText": "SF 35",
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "down": -1,
+              "distance": 0,
+              "yardLine": 35,
+              "yardsToEndzone": 0,
+              "team": {
+                "id": "25"
+              }
+            },
+            "isTurnover": false
+          }
+        ]
+      }
+    ],
+    "current": {
+      "id": "4018730771",
+      "description": "7 plays, 72 yards, 3:44",
+      "team": {
+        "id": "25",
+        "name": "49ers",
+        "abbreviation": "SF",
+        "displayName": "San Francisco 49ers",
+        "shortDisplayName": "49ers",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2024-06-25T18:56Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/sf.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2024-06-25T18:56Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "scoreboard"
+            ],
+            "lastUpdated": "2024-06-25T18:56Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/sf.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "scoreboard",
+              "dark"
+            ],
+            "lastUpdated": "2024-06-25T18:57Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/grayscale.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "grayscale"
+            ],
+            "lastUpdated": "2026-03-31T12:54Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_white_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "primary_logo_on_white_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_black_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "primary_logo_on_black_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_primary_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "primary_logo_on_primary_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_on_secondary_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "primary_logo_on_secondary_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_black.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "primary_logo_black"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/primary_logo_white.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "primary_logo_white"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_white_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "secondary_logo_on_white_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_black_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "secondary_logo_on_black_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_primary_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "secondary_logo_on_primary_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_on_secondary_color.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "secondary_logo_on_secondary_color"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_black.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "secondary_logo_black"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          },
+          {
+            "href": "https://a.espncdn.com/guid/985a261f-296c-c95c-32a5-addc4df75001/logos/secondary_logo_white.png",
+            "width": 4096,
+            "height": 4096,
+            "alt": "",
+            "rel": [
+              "full",
+              "secondary_logo_white"
+            ],
+            "lastUpdated": "2026-07-22T20:30Z"
+          }
+        ]
+      },
+      "start": {
+        "period": {
+          "type": "quarter",
+          "number": 1
+        },
+        "clock": {
+          "displayValue": "15:00"
+        },
+        "yardLine": 28,
+        "text": "SF 28"
+      },
+      "end": {
+        "period": {
+          "type": "quarter",
+          "number": 1
+        },
+        "clock": {
+          "displayValue": "11:16"
+        },
+        "yardLine": 100,
+        "text": "MIN 0"
+      },
+      "timeElapsed": {
+        "displayValue": "3:44"
+      },
+      "yards": 72,
+      "isScore": true,
+      "offensivePlays": 7,
+      "result": "TD",
+      "shortDisplayResult": "TD",
+      "displayResult": "Touchdown",
+      "plays": [
+        {
+          "id": "40187307739",
+          "sequenceNumber": "3900",
+          "type": {
+            "id": "53",
+            "text": "Kickoff",
+            "abbreviation": "K"
+          },
+          "text": "W.Reichard kicks 61 yards from MIN 35 to SF 4. D.Samuel to SF 28 for 24 yards (J.Jones).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "15:00"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:28Z",
+          "wallclock": "2026-11-23T01:24:46Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307739/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 24,
+          "start": {
+            "down": 0,
+            "distance": 0,
+            "yardLine": 65,
+            "yardsToEndzone": 65,
+            "team": {
+              "id": "16"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 28,
+            "yardsToEndzone": 72,
+            "downDistanceText": "1st & 10 at SF 28",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "SF 28",
+            "team": {
+              "id": "25"
+            }
+          },
+          "isTurnover": false
+        },
+        {
+          "id": "40187307762",
+          "sequenceNumber": "6200",
+          "type": {
+            "id": "5",
+            "text": "Rush",
+            "abbreviation": "RUSH"
+          },
+          "text": "C.McCaffrey right guard to SF 31 for 3 yards (J.Metellus; J.Pierre).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "14:55"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:29Z",
+          "wallclock": "2026-11-23T01:25:25Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307762/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 3,
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 28,
+            "yardsToEndzone": 72,
+            "downDistanceText": "1st & 10 at SF 28",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "SF 28",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": 2,
+            "distance": 7,
+            "yardLine": 31,
+            "yardsToEndzone": 69,
+            "downDistanceText": "2nd & 7 at SF 31",
+            "shortDownDistanceText": "2nd & 7",
+            "possessionText": "SF 31",
+            "team": {
+              "id": "25"
+            }
+          },
+          "isTurnover": false
+        },
+        {
+          "id": "40187307784",
+          "sequenceNumber": "8400",
+          "type": {
+            "id": "24",
+            "text": "Pass Reception",
+            "abbreviation": "REC"
+          },
+          "text": "B.Purdy pass short right to K.Juszczyk to SF 37 for 6 yards (A.Van Ginkel).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "14:24"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:29Z",
+          "wallclock": "2026-11-23T01:25:56Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/40187307784/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 6,
+          "start": {
+            "down": 2,
+            "distance": 7,
+            "yardLine": 31,
+            "yardsToEndzone": 69,
+            "downDistanceText": "2nd & 7 at SF 31",
+            "shortDownDistanceText": "2nd & 7",
+            "possessionText": "SF 31",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": 3,
+            "distance": 1,
+            "yardLine": 37,
+            "yardsToEndzone": 63,
+            "downDistanceText": "3rd & 1 at SF 37",
+            "shortDownDistanceText": "3rd & 1",
+            "possessionText": "SF 37",
+            "team": {
+              "id": "25"
+            }
+          },
+          "yardsAfterCatch": 2,
+          "isTurnover": false
+        },
+        {
+          "id": "401873077109",
+          "sequenceNumber": "10900",
+          "type": {
+            "id": "24",
+            "text": "Pass Reception",
+            "abbreviation": "REC"
+          },
+          "text": "(Shotgun) B.Purdy pass short left to M.Evans to MIN 49 for 14 yards (B.Murphy).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "13:45"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:29Z",
+          "wallclock": "2026-11-23T01:26:36Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077109/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 14,
+          "start": {
+            "down": 3,
+            "distance": 1,
+            "yardLine": 37,
+            "yardsToEndzone": 63,
+            "downDistanceText": "3rd & 1 at SF 37",
+            "shortDownDistanceText": "3rd & 1",
+            "possessionText": "SF 37",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 51,
+            "yardsToEndzone": 49,
+            "downDistanceText": "1st & 10 at MIN 49",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "MIN 49",
+            "team": {
+              "id": "25"
+            }
+          },
+          "yardsAfterCatch": 2,
+          "isTurnover": false
+        },
+        {
+          "id": "401873077134",
+          "sequenceNumber": "13400",
+          "type": {
+            "id": "5",
+            "text": "Rush",
+            "abbreviation": "RUSH"
+          },
+          "text": "(Shotgun) C.McCaffrey right tackle to MIN 42 for 7 yards (J.Redmond).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "13:07"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:29Z",
+          "wallclock": "2026-11-23T01:27:14Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077134/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 7,
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 51,
+            "yardsToEndzone": 49,
+            "downDistanceText": "1st & 10 at MIN 49",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "MIN 49",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": 2,
+            "distance": 3,
+            "yardLine": 58,
+            "yardsToEndzone": 42,
+            "downDistanceText": "2nd & 3 at MIN 42",
+            "shortDownDistanceText": "2nd & 3",
+            "possessionText": "MIN 42",
+            "team": {
+              "id": "25"
+            }
+          },
+          "isTurnover": false
+        },
+        {
+          "id": "401873077156",
+          "sequenceNumber": "15600",
+          "type": {
+            "id": "5",
+            "text": "Rush",
+            "abbreviation": "RUSH"
+          },
+          "text": "(Shotgun) D.Samuel up the middle to MIN 35 for 7 yards (A.Van Ginkel).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "12:29"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:29Z",
+          "wallclock": "2026-11-23T01:27:51Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077156/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 7,
+          "start": {
+            "down": 2,
+            "distance": 3,
+            "yardLine": 58,
+            "yardsToEndzone": 42,
+            "downDistanceText": "2nd & 3 at MIN 42",
+            "shortDownDistanceText": "2nd & 3",
+            "possessionText": "MIN 42",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 65,
+            "yardsToEndzone": 35,
+            "downDistanceText": "1st & 10 at MIN 35",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "MIN 35",
+            "team": {
+              "id": "25"
+            }
+          },
+          "isTurnover": false
+        },
+        {
+          "id": "401873077178",
+          "sequenceNumber": "17800",
+          "type": {
+            "id": "24",
+            "text": "Pass Reception",
+            "abbreviation": "REC"
+          },
+          "text": "(Shotgun) B.Purdy pass short left to D.Samuel pushed ob at MIN 17 for 18 yards (J.Pierre).",
+          "awayScore": 0,
+          "homeScore": 0,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "11:55"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "modified": "2026-11-23T01:30Z",
+          "wallclock": "2026-11-23T01:28:26Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077178/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 18,
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 65,
+            "yardsToEndzone": 35,
+            "downDistanceText": "1st & 10 at MIN 35",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "MIN 35",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 83,
+            "yardsToEndzone": 17,
+            "downDistanceText": "1st & 10 at MIN 17",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "MIN 17",
+            "team": {
+              "id": "25"
+            }
+          },
+          "yardsAfterCatch": 17,
+          "isTurnover": false
+        },
+        {
+          "id": "401873077208",
+          "sequenceNumber": "20800",
+          "type": {
+            "id": "67",
+            "text": "Passing Touchdown",
+            "abbreviation": "TD"
+          },
+          "text": "(Shotgun) B.Purdy pass short middle to G.Kittle for 17 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+          "awayScore": 0,
+          "homeScore": 7,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "11:16"
+          },
+          "scoringPlay": true,
+          "priority": false,
+          "modified": "2026-11-23T01:30Z",
+          "wallclock": "2026-11-23T01:29:08Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/25/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/25/statistics/0?lang=en&region=us"
+              },
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "statistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/16/statistics/1?lang=en&region=us"
+              },
+              "playStatistics": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/events/401873077/competitions/401873077/plays/401873077208/teams/16/statistics/0?lang=en&region=us"
+              },
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 17,
+          "start": {
+            "down": 1,
+            "distance": 10,
+            "yardLine": 83,
+            "yardsToEndzone": 17,
+            "downDistanceText": "1st & 10 at MIN 17",
+            "shortDownDistanceText": "1st & 10",
+            "possessionText": "MIN 17",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": -1,
+            "distance": 10,
+            "yardLine": 100,
+            "yardsToEndzone": 0,
+            "team": {
+              "id": "25"
+            }
+          },
+          "scoringType": {
+            "name": "touchdown",
+            "displayName": "Touchdown",
+            "abbreviation": "TD"
+          },
+          "pointAfterAttempt": {
+            "id": 61,
+            "text": "Extra Point Good",
+            "abbreviation": "Extra Point Good",
+            "value": 1
+          },
+          "yardsAfterCatch": 11,
+          "isTurnover": false
+        },
+        {
+          "id": "401873077242",
+          "sequenceNumber": "24200",
+          "type": {
+            "id": "74",
+            "text": "Official Timeout",
+            "abbreviation": "Off TO"
+          },
+          "text": "Official Timeout at 11:16.",
+          "awayScore": 0,
+          "homeScore": 7,
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "displayValue": "11:16"
+          },
+          "scoringPlay": false,
+          "priority": false,
+          "scoreValue": 0,
+          "modified": "2026-11-23T01:30Z",
+          "wallclock": "2026-11-23T01:30:03Z",
+          "teamParticipants": [
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/25?lang=en&region=us"
+              },
+              "id": "25",
+              "order": 1,
+              "type": "offense"
+            },
+            {
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/football/leagues/nfl/seasons/2026/teams/16?lang=en&region=us"
+              },
+              "id": "16",
+              "order": 2,
+              "type": "defense"
+            }
+          ],
+          "isPenalty": false,
+          "statYardage": 0,
+          "start": {
+            "down": -1,
+            "distance": 0,
+            "yardLine": 35,
+            "yardsToEndzone": 0,
+            "downDistanceText": " & Goal at SF 35",
+            "shortDownDistanceText": " & Goal",
+            "possessionText": "SF 35",
+            "team": {
+              "id": "25"
+            }
+          },
+          "end": {
+            "down": -1,
+            "distance": 0,
+            "yardLine": 35,
+            "yardsToEndzone": 0,
+            "team": {
+              "id": "25"
+            }
+          },
+          "isTurnover": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,581 @@
+{
+ "sport": "nfl",
+ "builtAt": 1793320976076,
+ "games": 416,
+ "seasons": [
+  {
+   "season": 2024,
+   "name": "2024",
+   "n": 208
+  },
+  {
+   "season": 2025,
+   "name": "2025",
+   "n": 208
+  }
+ ],
+ "method": [
+  "Every game is replayed from information that existed before it, then scored against the closing line. Games without a spread, total and moneyline are left out.",
+  "Recent form is the last 5 games average margin minus the season average margin (this season only), added to the sim as an efficiency adjustment through the same lever as home field.",
+  "The form weight and the blend weights are always fitted on the other seasons and scored on the held out season. Folds are seasons.",
+  "The blend moves the closing line toward the sim by a weight between 0 and 1 (margin, total) and pools the log odds of the win probability the same way. A weight of 0 is the line itself.",
+  "A feature ships only if the pooled held out gain has a 95% range entirely on the better side and every season with 100 or more games agrees."
+ ],
+ "grid": [
+  {
+   "w": 0,
+   "bySeason": [
+    {
+     "season": 2024,
+     "n": 208,
+     "marginMae": 10.077956730769232,
+     "totalMae": 10.288663461538459,
+     "brier": 0.21212609014423073,
+     "logloss": 0.6144884411007681
+    },
+    {
+     "season": 2025,
+     "n": 208,
+     "marginMae": 10.604332932692309,
+     "totalMae": 10.493373798076922,
+     "brier": 0.23179935216346145,
+     "logloss": 0.653967143356891
+    }
+   ],
+   "all": {
+    "n": 416,
+    "marginMae": 10.341144831730766,
+    "totalMae": 10.39101862980769,
+    "brier": 0.22196272115384638,
+    "logloss": 0.6342277922288295
+   }
+  },
+  {
+   "w": 0.1,
+   "bySeason": [
+    {
+     "season": 2024,
+     "n": 208,
+     "marginMae": 10.124842548076916,
+     "totalMae": 10.23194350961538,
+     "brier": 0.21364669981971157,
+     "logloss": 0.617587977757994
+    },
+    {
+     "season": 2025,
+     "n": 208,
+     "marginMae": 10.484822115384615,
+     "totalMae": 10.537163461538462,
+     "brier": 0.2273785033052884,
+     "logloss": 0.6450824977979207
+    }
+   ],
+   "all": {
+    "n": 416,
+    "marginMae": 10.304832331730763,
+    "totalMae": 10.384553485576921,
+    "brier": 0.22051260156250008,
+    "logloss": 0.6313352377779569
+   }
+  },
+  {
+   "w": 0.2,
+   "bySeason": [
+    {
+     "season": 2024,
+     "n": 208,
+     "marginMae": 10.21326802884615,
+     "totalMae": 10.240671875,
+     "brier": 0.21669208653846145,
+     "logloss": 0.6243145254778505
+    },
+    {
+     "season": 2025,
+     "n": 208,
+     "marginMae": 10.410079326923071,
+     "totalMae": 10.522574519230764,
+     "brier": 0.2248380970552884,
+     "logloss": 0.63996779681576
+    }
+   ],
+   "all": {
+    "n": 416,
+    "marginMae": 10.311673677884617,
+    "totalMae": 10.381623197115392,
+    "brier": 0.22076509179687503,
+    "logloss": 0.6321411611468046
+   }
+  },
+  {
+   "w": 0.35,
+   "bySeason": [
+    {
+     "season": 2024,
+     "n": 208,
+     "marginMae": 10.34634615384616,
+     "totalMae": 10.273858173076924,
+     "brier": 0.22026748527644224,
+     "logloss": 0.6324693803258106
+    },
+    {
+     "season": 2025,
+     "n": 208,
+     "marginMae": 10.38685096153846,
+     "totalMae": 10.595175480769237,
+     "brier": 0.22111670402644232,
+     "logloss": 0.632410909313609
+    }
+   ],
+   "all": {
+    "n": 416,
+    "marginMae": 10.366598557692319,
+    "totalMae": 10.43451682692308,
+    "brier": 0.22069209465144224,
+    "logloss": 0.6324401448197097
+   }
+  }
+ ],
+ "chosenForm": [
+  {
+   "season": 2024,
+   "name": "2024",
+   "w": 0.35
+  },
+  {
+   "season": 2025,
+   "name": "2025",
+   "w": 0
+  }
+ ],
+ "formFold": [
+  {
+   "season": 2024,
+   "name": "2024",
+   "n": 208,
+   "chosenW": 0.35,
+   "margin": 0.26838942307692304,
+   "total": -0.014805288461538647,
+   "brier": 0.008141395132211552,
+   "logloss": 0.01798093922504301
+  },
+  {
+   "season": 2025,
+   "name": "2025",
+   "n": 208,
+   "chosenW": 0,
+   "margin": 0,
+   "total": 0,
+   "brier": 0,
+   "logloss": 0
+  }
+ ],
+ "formPooled": {
+  "margin": {
+   "n": 416,
+   "mean": 0.13419471153846152,
+   "lo": -0.00873140023641128,
+   "hi": 0.2771208233133343
+  },
+  "total": {
+   "n": 416,
+   "mean": -0.007402644230769324,
+   "lo": -0.1395985020464001,
+   "hi": 0.12479321358486144
+  },
+  "brier": {
+   "n": 416,
+   "mean": 0.004070697566105776,
+   "lo": -0.0004712034943369836,
+   "hi": 0.008612598626548534
+  },
+  "logloss": {
+   "n": 416,
+   "mean": 0.008990469612521505,
+   "lo": -0.001142150329243214,
+   "hi": 0.019123089554286224
+  }
+ },
+ "formShips": false,
+ "finalFormW": 0,
+ "bestGridW": 0.1,
+ "folds": [
+  {
+   "season": 2024,
+   "name": "2024",
+   "trainGames": 208,
+   "weights": {
+    "m": 0,
+    "t": 0.019,
+    "p": 0.03
+   },
+   "metrics": {
+    "n": 208,
+    "marginMae": {
+     "sim": 10.077956730769232,
+     "market": 9.288461538461538,
+     "blend": 9.288461538461538
+    },
+    "totalMae": {
+     "sim": 10.288663461538459,
+     "market": 9.783653846153847,
+     "blend": 9.78934978125
+    },
+    "brier": {
+     "sim": 0.21212609014423073,
+     "market": 0.1830568236749487,
+     "blend": 0.18348103411281136
+    },
+    "logloss": {
+     "sim": 0.6144884411007681,
+     "market": 0.549775518443952,
+     "blend": 0.5508524968830988
+    }
+   }
+  },
+  {
+   "season": 2025,
+   "name": "2025",
+   "trainGames": 208,
+   "weights": {
+    "m": 0,
+    "t": 0,
+    "p": 0
+   },
+   "metrics": {
+    "n": 208,
+    "marginMae": {
+     "sim": 10.604332932692309,
+     "market": 9.992788461538462,
+     "blend": 9.992788461538462
+    },
+    "totalMae": {
+     "sim": 10.493373798076922,
+     "market": 10.08173076923077,
+     "blend": 10.08173076923077
+    },
+    "brier": {
+     "sim": 0.23179935216346145,
+     "market": 0.217277657010954,
+     "blend": 0.217277657010954
+    },
+    "logloss": {
+     "sim": 0.653967143356891,
+     "market": 0.6199442178424935,
+     "blend": 0.6199442178424935
+    }
+   }
+  }
+ ],
+ "pooled": {
+  "n": 416,
+  "marginMae": {
+   "sim": 10.341144831730766,
+   "market": 9.640625,
+   "blend": 9.640625
+  },
+  "totalMae": {
+   "sim": 10.39101862980769,
+   "market": 9.932692307692308,
+   "blend": 9.935540275240385
+  },
+  "brier": {
+   "sim": 0.22196272115384638,
+   "market": 0.20016724034295155,
+   "blend": 0.20037934556188286
+  },
+  "logloss": {
+   "sim": 0.6342277922288295,
+   "market": 0.5848598681432227,
+   "blend": 0.5853983573627961
+  },
+  "diffVsMarket": {
+   "marginMae": {
+    "n": 416,
+    "mean": 0,
+    "lo": 0,
+    "hi": 0
+   },
+   "totalMae": {
+    "n": 416,
+    "mean": 0.0028479675480769496,
+    "lo": -0.0008896134885909308,
+    "hi": 0.00658554858474483
+   },
+   "brier": {
+    "n": 416,
+    "mean": 0.0002121052189312625,
+    "lo": 0.00003038332137906454,
+    "hi": 0.0003938271164834605
+   },
+   "logloss": {
+    "n": 416,
+    "mean": 0.0005384892195735025,
+    "lo": 0.0001218609379462852,
+    "hi": 0.0009551175012007197
+   }
+  },
+  "diffSimVsMarket": {
+   "marginMae": {
+    "n": 416,
+    "mean": 0.700519831730769,
+    "lo": 0.3564819550668311,
+    "hi": 1.044557708394707
+   },
+   "totalMae": {
+    "n": 416,
+    "mean": 0.4583263221153845,
+    "lo": 0.19794996389824743,
+    "hi": 0.7187026803325216
+   },
+   "logloss": {
+    "n": 416,
+    "mean": 0.04936792408560691,
+    "lo": 0.02733777730648346,
+    "hi": 0.07139807086473036
+   }
+  }
+ },
+ "ships": {
+  "margin": false,
+  "total": false,
+  "win": false
+ },
+ "finalWeights": {
+  "m": 0,
+  "t": 0,
+  "p": 0
+ },
+ "finalRaw": {
+  "m": -0.401,
+  "t": -0.193
+ },
+ "picks": {
+  "side": [
+   {
+    "threshold": 0,
+    "n": 412,
+    "wins": 203,
+    "rate": 0.49271844660194175,
+    "lo": 0.44473316046508715,
+    "hi": 0.5408382686560013
+   },
+   {
+    "threshold": 1,
+    "n": 326,
+    "wins": 156,
+    "rate": 0.4785276073619632,
+    "lo": 0.42486671665095416,
+    "hi": 0.5326886675092004
+   },
+   {
+    "threshold": 2,
+    "n": 240,
+    "wins": 117,
+    "rate": 0.4875,
+    "lo": 0.42495779188055793,
+    "hi": 0.5504360703644404
+   },
+   {
+    "threshold": 3,
+    "n": 176,
+    "wins": 82,
+    "rate": 0.4659090909090909,
+    "lo": 0.3937266792334007,
+    "hi": 0.5395479357611276
+   }
+  ],
+  "total": [
+   {
+    "threshold": 0,
+    "n": 413,
+    "wins": 188,
+    "rate": 0.4552058111380145,
+    "lo": 0.4078099404541512,
+    "hi": 0.5034273256920299
+   },
+   {
+    "threshold": 1,
+    "n": 305,
+    "wins": 133,
+    "rate": 0.4360655737704918,
+    "lo": 0.3815483394809112,
+    "hi": 0.4921733353193747
+   },
+   {
+    "threshold": 2,
+    "n": 204,
+    "wins": 90,
+    "rate": 0.4411764705882353,
+    "lo": 0.3747503721119791,
+    "hi": 0.5097770757136726
+   },
+   {
+    "threshold": 3,
+    "n": 121,
+    "wins": 57,
+    "rate": 0.47107438016528924,
+    "lo": 0.3843973889692793,
+    "hi": 0.5595315577920565
+   }
+  ]
+ },
+ "picksBySeason": [
+  {
+   "season": 2024,
+   "name": "2024",
+   "side": [
+    {
+     "threshold": 0,
+     "n": 205,
+     "wins": 98,
+     "rate": 0.47804878048780486,
+     "lo": 0.4107030297951667,
+     "hi": 0.5462021078785535
+    },
+    {
+     "threshold": 2,
+     "n": 124,
+     "wins": 56,
+     "rate": 0.45161290322580644,
+     "lo": 0.3667872580411546,
+     "hi": 0.5393465825866222
+    }
+   ],
+   "total": [
+    {
+     "threshold": 0,
+     "n": 205,
+     "wins": 90,
+     "rate": 0.43902439024390244,
+     "lo": 0.37282911456143236,
+     "hi": 0.5074629345322349
+    },
+    {
+     "threshold": 2,
+     "n": 96,
+     "wins": 40,
+     "rate": 0.4166666666666667,
+     "lo": 0.3231140125768063,
+     "hi": 0.5166321453373299
+    }
+   ]
+  },
+  {
+   "season": 2025,
+   "name": "2025",
+   "side": [
+    {
+     "threshold": 0,
+     "n": 207,
+     "wins": 105,
+     "rate": 0.5072463768115942,
+     "lo": 0.43962998441412354,
+     "hi": 0.5745987066980669
+    },
+    {
+     "threshold": 2,
+     "n": 116,
+     "wins": 61,
+     "rate": 0.5258620689655172,
+     "lo": 0.435628576899866,
+     "hi": 0.6144375103352844
+    }
+   ],
+   "total": [
+    {
+     "threshold": 0,
+     "n": 208,
+     "wins": 98,
+     "rate": 0.47115384615384615,
+     "lo": 0.4044552276276144,
+     "hi": 0.5388986745332456
+    },
+    {
+     "threshold": 2,
+     "n": 108,
+     "wins": 50,
+     "rate": 0.46296296296296297,
+     "lo": 0.3718141084236022,
+     "hi": 0.5566561566655953
+    }
+   ]
+  }
+ ],
+ "picksNoForm": {
+  "side": [
+   {
+    "threshold": 0,
+    "n": 412,
+    "wins": 203,
+    "rate": 0.49271844660194175,
+    "lo": 0.44473316046508715,
+    "hi": 0.5408382686560013
+   },
+   {
+    "threshold": 1,
+    "n": 326,
+    "wins": 156,
+    "rate": 0.4785276073619632,
+    "lo": 0.42486671665095416,
+    "hi": 0.5326886675092004
+   },
+   {
+    "threshold": 2,
+    "n": 240,
+    "wins": 117,
+    "rate": 0.4875,
+    "lo": 0.42495779188055793,
+    "hi": 0.5504360703644404
+   },
+   {
+    "threshold": 3,
+    "n": 176,
+    "wins": 82,
+    "rate": 0.4659090909090909,
+    "lo": 0.3937266792334007,
+    "hi": 0.5395479357611276
+   }
+  ],
+  "total": [
+   {
+    "threshold": 0,
+    "n": 413,
+    "wins": 188,
+    "rate": 0.4552058111380145,
+    "lo": 0.4078099404541512,
+    "hi": 0.5034273256920299
+   },
+   {
+    "threshold": 1,
+    "n": 305,
+    "wins": 133,
+    "rate": 0.4360655737704918,
+    "lo": 0.3815483394809112,
+    "hi": 0.4921733353193747
+   },
+   {
+    "threshold": 2,
+    "n": 204,
+    "wins": 90,
+    "rate": 0.4411764705882353,
+    "lo": 0.3747503721119791,
+    "hi": 0.5097770757136726
+   },
+   {
+    "threshold": 3,
+    "n": 121,
+    "wins": 57,
+    "rate": 0.47107438016528924,
+    "lo": 0.3843973889692793,
+    "hi": 0.5595315577920565
+   }
+  ]
+ },
+ "breakeven": 0.5238,
+ "verdict": [
+  "Recent form did not measurably help out of sample, so it is off. Pooled held out margin error changed by 0.134 points (95% range -0.009 to 0.277) and win log loss by 0.0090 (-0.0011 to 0.0191).",
+  "Market blend, held out: margin error 9.641 against 9.641 for the line alone (0.000, range 0.000 to 0.000); win log loss 0.5854 against 0.5849 (0.0005, range 0.0001 to 0.0010).",
+  "The blend did not measurably beat the closing line on margin, total or win probability, so it is not shown in the app.",
+  "Against the spread and totals no threshold had a 95% range above the 52.4% break even, so there is no evidence of a betting edge."
+ ]
+}

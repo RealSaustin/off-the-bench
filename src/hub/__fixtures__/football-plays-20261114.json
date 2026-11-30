@@ -1,0 +1,3321 @@
+[
+  {
+    "id": "401858522",
+    "name": "NU@OSU",
+    "sport": "cfb",
+    "home": {
+      "id": "194",
+      "abbr": "OSU",
+      "short": null
+    },
+    "away": {
+      "id": "77",
+      "abbr": "NU",
+      "short": null
+    },
+    "plays": [
+      {
+        "label": "rush-gain",
+        "id": "40185852233",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "Shotgun #25 B.Jackson rush middle for 19 yards gain to the N'west26 (#9 B.Turner), out of bounds, 1ST DOWN",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 19,
+        "start": {
+          "possessionText": "NU 45",
+          "yardsToEndzone": 45,
+          "yardLine": 55,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NU 26",
+          "yardsToEndzone": 26,
+          "yardLine": 74,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "rush-gain",
+        "id": "401858522118",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "Shotgun #32 I.West rush middle for 10 yards gain to the OhioSt35 (#6 R.Fitzgerald; #9 B.Turner), 1ST DOWN",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 10,
+        "start": {
+          "possessionText": "OSU 25",
+          "yardsToEndzone": 75,
+          "yardLine": 25,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "OSU 35",
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185852265",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "Shotgun #4 N.Marchiol pass complete short middle to #86 A.Honig caught at N'west42, for 12 yards to the N'west42 (#8 J.McClain), 1ST DOWN",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 12,
+        "start": {
+          "possessionText": "NU 30",
+          "yardsToEndzone": 70,
+          "yardLine": 70,
+          "team": {
+            "id": "77"
+          },
+          "down": 3,
+          "distance": 8
+        },
+        "end": {
+          "possessionText": "NU 42",
+          "yardsToEndzone": 58,
+          "yardLine": 58,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185852281",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "Shotgun #4 N.Marchiol pass complete deep left to #6 J.Himon II caught at OhioSt36, for 20 yards to the OhioSt36 (#8 J.McClain), out of bounds, 1ST DOWN",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 20,
+        "start": {
+          "possessionText": "NU 44",
+          "yardsToEndzone": 56,
+          "yardLine": 56,
+          "team": {
+            "id": "77"
+          },
+          "down": 3,
+          "distance": 8
+        },
+        "end": {
+          "possessionText": "OSU 36",
+          "yardsToEndzone": 36,
+          "yardLine": 36,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185852224",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "Shotgun #4 N.Marchiol pass incomplete short right to #84 L.Dehnicke thrown to N'west28",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "NU 26",
+          "yardsToEndzone": 74,
+          "yardLine": 74,
+          "team": {
+            "id": "77"
+          },
+          "down": 3,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": "NU 26",
+          "yardsToEndzone": 74,
+          "yardLine": 74,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 9
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185852252",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "#4 N.Marchiol pass incomplete short middle to #86 A.Honig thrown to N'west30 QB hurried by #9 Z.Grady",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "NU 28",
+          "yardsToEndzone": 72,
+          "yardLine": 72,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NU 28",
+          "yardsToEndzone": 72,
+          "yardLine": 72,
+          "team": {
+            "id": "77"
+          },
+          "down": 2,
+          "distance": 10
+        }
+      },
+      {
+        "label": "td",
+        "id": "401858522170",
+        "type": {
+          "text": "Passing Touchdown"
+        },
+        "text": "Shotgun #13 L.Fahey pass complete short right to #32 I.West caught at NU 00, for 4 yards to the NU 00 TOUCHDOWN, clock 14:15, 1ST DOWN #96 C.Hawkins kick attempt good (H: #42 J.McG",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 4,
+        "start": {
+          "possessionText": "NU 4",
+          "yardsToEndzone": 4,
+          "yardLine": 96,
+          "team": {
+            "id": "194"
+          },
+          "down": 3,
+          "distance": 3
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 100,
+          "team": {
+            "id": "194"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "td",
+        "id": "401858522285",
+        "type": {
+          "text": "Rushing Touchdown"
+        },
+        "text": "Shotgun #25 B.Jackson rush middle for 2 yards gain to the NU 00 TOUCHDOWN, clock 02:51 #96 C.Hawkins kick attempt good (H: #42 J.McGuire, LS: #55 D.Riggs)",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 2,
+        "start": {
+          "possessionText": "NU 2",
+          "yardsToEndzone": 2,
+          "yardLine": 98,
+          "team": {
+            "id": "194"
+          },
+          "down": 2,
+          "distance": 2
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 100,
+          "team": {
+            "id": "194"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "401858522111",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "#90 J.Kleather field goal attempt from 44 yards GOOD (H: #94 H.Helms, LS: #60 E.Boutorwick), clock 04:53",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": true,
+        "statYardage": 44,
+        "start": {
+          "possessionText": "OSU 26",
+          "yardsToEndzone": 26,
+          "yardLine": 26,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 13
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "77"
+          },
+          "down": -1,
+          "distance": -1
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "401858522220",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "#90 J.Kleather field goal attempt from 46 yards GOOD (H: #94 H.Helms, LS: #60 E.Boutorwick), clock 09:20",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 46,
+        "start": {
+          "possessionText": "OSU 28",
+          "yardsToEndzone": 28,
+          "yardLine": 28,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 11
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "77"
+          },
+          "down": -1,
+          "distance": -1
+        }
+      },
+      {
+        "label": "punt",
+        "id": "40185852227",
+        "type": {
+          "text": "Punt Return"
+        },
+        "text": "#92 N.Dugandzic punt 36 yards to the OhioSt38 #0 B.Inniss return 17 yards to the N'west45 (#45 J.Sadowsky V)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 17,
+        "start": {
+          "possessionText": "NU 26",
+          "yardsToEndzone": 74,
+          "yardLine": 74,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": "NU 45",
+          "yardsToEndzone": 45,
+          "yardLine": 55,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "401858522334",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "#92 N.Dugandzic punt 31 yards to the OhioSt10 fair catch by #0 B.Inniss at OhioSt10",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "OSU 41",
+          "yardsToEndzone": 41,
+          "yardLine": 41,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 5
+        },
+        "end": {
+          "possessionText": "OSU 10",
+          "yardsToEndzone": 90,
+          "yardLine": 10,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "4018585223",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "#49 M.Diomede kickoff 65 yards to the N'west00, Touchback",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 35,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NU 25",
+          "yardsToEndzone": 0,
+          "yardLine": 75,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "401858522114",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "#94 H.Helms kickoff 48 yards to the OhioSt17 fair catch by #5 K.Parker at OhioSt17",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 65,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "OSU 25",
+          "yardsToEndzone": 0,
+          "yardLine": 25,
+          "team": {
+            "id": "194"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "int",
+        "id": "40185852254",
+        "type": {
+          "text": "Pass Interception Return"
+        },
+        "text": "Shotgun #13 L.Fahey pass intercepted by #9 B.Turner at NU 09 #9 B.Turner return 19 yards to the NU 28 (#15 C.Henry Jr.) PENALTY OhioSt Illegal Formation declined",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 19,
+        "start": {
+          "possessionText": "NU 20",
+          "yardsToEndzone": 20,
+          "yardLine": 80,
+          "team": {
+            "id": "194"
+          },
+          "down": 3,
+          "distance": 4
+        },
+        "end": {
+          "possessionText": "NU 9",
+          "yardsToEndzone": 91,
+          "yardLine": 91,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fumble-opp",
+        "id": "401858522691",
+        "type": {
+          "text": "Fumble Recovery (Opponent)"
+        },
+        "text": "Shotgun #32 I.West rush middle for 8 yards loss to the NU 16 fumbled by #32 I.West at NU 09 forced by #24 J.Johnson recovered by NU  #9 B.Turner at NU 16, End Of Play",
+        "period": {
+          "number": 4
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "NU 8",
+          "yardsToEndzone": 8,
+          "yardLine": 92,
+          "team": {
+            "id": "194"
+          },
+          "down": 3,
+          "distance": 6
+        },
+        "end": {
+          "possessionText": "NU 9",
+          "yardsToEndzone": 91,
+          "yardLine": 91,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 10
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "40185852213",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "PENALTY N'west Delay Of Game  5 yards from N'west25 to N'west20. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "NU 25",
+          "yardsToEndzone": 75,
+          "yardLine": 75,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NU 20",
+          "yardsToEndzone": 80,
+          "yardLine": 80,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 15
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "40185852270",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "PENALTY N'west False Start (#84 L.Dehnicke) 5 yards from N'west42 to N'west37. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "NU 42",
+          "yardsToEndzone": 58,
+          "yardLine": 58,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NU 37",
+          "yardsToEndzone": 63,
+          "yardLine": 63,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 15
+        }
+      },
+      {
+        "label": "sack",
+        "id": "401858522107",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "Shotgun #4 N.Marchiol sacked for loss of 7 yards to the OhioSt26 (#53 W.Smith Jr.)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "OSU 19",
+          "yardsToEndzone": 19,
+          "yardLine": 19,
+          "team": {
+            "id": "77"
+          },
+          "down": 3,
+          "distance": 6
+        },
+        "end": {
+          "possessionText": "OSU 26",
+          "yardsToEndzone": 26,
+          "yardLine": 26,
+          "team": {
+            "id": "77"
+          },
+          "down": 4,
+          "distance": 13
+        }
+      },
+      {
+        "label": "sack",
+        "id": "401858522207",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "#4 N.Marchiol sacked for loss of 6 yards to the OhioSt33 (#2 K.Jackson Jr.)",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": -6,
+        "start": {
+          "possessionText": "OSU 27",
+          "yardsToEndzone": 27,
+          "yardLine": 27,
+          "team": {
+            "id": "77"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "OSU 33",
+          "yardsToEndzone": 33,
+          "yardLine": 33,
+          "team": {
+            "id": "77"
+          },
+          "down": 2,
+          "distance": 16
+        }
+      }
+    ]
+  },
+  {
+    "id": "401858296",
+    "name": "DUKE@MIA",
+    "sport": "cfb",
+    "home": {
+      "id": "2390",
+      "abbr": "MIA",
+      "short": null
+    },
+    "away": {
+      "id": "150",
+      "abbr": "DUKE",
+      "short": null
+    },
+    "plays": [
+      {
+        "label": "rush-gain",
+        "id": "40185829627",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(13:40) Shotgun #20 N.Sheppard rush middle for 5 yards gain to the DUK44 (#18 A.Blount)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "DUKE 39",
+          "yardsToEndzone": 61,
+          "yardLine": 61,
+          "team": {
+            "id": "150"
+          },
+          "down": 2,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "DUKE 44",
+          "yardsToEndzone": 56,
+          "yardLine": 56,
+          "team": {
+            "id": "150"
+          },
+          "down": 3,
+          "distance": 5
+        }
+      },
+      {
+        "label": "rush-gain",
+        "id": "40185829647",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(12:07) Shotgun #4 M.Fletcher Jr. rush right for 11 yards gain (8) to the CANES26 (#35 A.Pellicciotta) PENALTY CANES Holding (#18 A.Blount) 10 yards from CANES23 to CANES13",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 8,
+        "start": {
+          "possessionText": "MIA 15",
+          "yardsToEndzone": 85,
+          "yardLine": 15,
+          "team": {
+            "id": "2390"
+          },
+          "down": 2,
+          "distance": 15
+        },
+        "end": {
+          "possessionText": "MIA 13",
+          "yardsToEndzone": 13,
+          "yardLine": 13,
+          "team": {
+            "id": "2390"
+          },
+          "down": 3,
+          "distance": 17
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185829653",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(11:46) Shotgun #10 D.Mensah pass complete short left to #8 V.Jacobs caught at CANES18, for 9 yards to the CANES22 (#4 E.Smith; #0 D.Flowers)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 9,
+        "start": {
+          "possessionText": "MIA 13",
+          "yardsToEndzone": 87,
+          "yardLine": 13,
+          "team": {
+            "id": "2390"
+          },
+          "down": 2,
+          "distance": 17
+        },
+        "end": {
+          "possessionText": "MIA 22",
+          "yardsToEndzone": 78,
+          "yardLine": 22,
+          "team": {
+            "id": "2390"
+          },
+          "down": 3,
+          "distance": 8
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "401858296102",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(08:05) No Huddle-Shotgun #10 D.Mensah pass complete short middle to #9 E.Lofton caught at CANES25, for 9 yards to the CANES30 (#35 A.Pellicciotta)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 9,
+        "start": {
+          "possessionText": "MIA 21",
+          "yardsToEndzone": 79,
+          "yardLine": 21,
+          "team": {
+            "id": "2390"
+          },
+          "down": 2,
+          "distance": 14
+        },
+        "end": {
+          "possessionText": "MIA 30",
+          "yardsToEndzone": 70,
+          "yardLine": 30,
+          "team": {
+            "id": "2390"
+          },
+          "down": 3,
+          "distance": 5
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185829624",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(13:45) Shotgun #2 W.Eget pass incomplete deep right to #18 B.Keefe thrown to CANES40",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "DUKE 39",
+          "yardsToEndzone": 61,
+          "yardLine": 61,
+          "team": {
+            "id": "150"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "DUKE 39",
+          "yardsToEndzone": 61,
+          "yardLine": 61,
+          "team": {
+            "id": "150"
+          },
+          "down": 2,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185829631",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(12:58) No Huddle-Shotgun #2 W.Eget pass incomplete short left to #4 J.Solomon thrown to DUK50 broken up by #6 X.Lucas",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "DUKE 44",
+          "yardsToEndzone": 56,
+          "yardLine": 56,
+          "team": {
+            "id": "150"
+          },
+          "down": 3,
+          "distance": 5
+        },
+        "end": {
+          "possessionText": "DUKE 44",
+          "yardsToEndzone": 56,
+          "yardLine": 56,
+          "team": {
+            "id": "150"
+          },
+          "down": 4,
+          "distance": 5
+        }
+      },
+      {
+        "label": "td",
+        "id": "401858296311",
+        "type": {
+          "text": "Rushing Touchdown"
+        },
+        "text": "(05:48) Shotgun #4 M.Fletcher Jr. rush middle for 4 yards gain to the DUK00 TOUCHDOWN, clock 05:47 #22 J.Weinberg kick attempt good (H: #94 D.Joyce, LS: #46 A.Booker)",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 4,
+        "start": {
+          "possessionText": "DUKE 4",
+          "yardsToEndzone": 4,
+          "yardLine": 96,
+          "team": {
+            "id": "2390"
+          },
+          "down": 2,
+          "distance": 4
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 100,
+          "team": {
+            "id": "2390"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "td",
+        "id": "401858296339",
+        "type": {
+          "text": "Rushing Touchdown"
+        },
+        "text": "(03:23) No Huddle-Shotgun #20 N.Sheppard rush middle for 47 yards gain to the CANES00 TOUCHDOWN, clock 03:17, 1ST DOWN #25 G.Strange kick attempt good (H: #41 K.Reynoldson, LS: #52",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 47,
+        "start": {
+          "possessionText": "MIA 47",
+          "yardsToEndzone": 47,
+          "yardLine": 47,
+          "team": {
+            "id": "150"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "150"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "401858296199",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "(14:45) #22 J.Weinberg field goal attempt from 39 yards GOOD (H: #94 D.Joyce, LS: #46 A.Booker), clock 14:43",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 39,
+        "start": {
+          "possessionText": "DUKE 21",
+          "yardsToEndzone": 21,
+          "yardLine": 79,
+          "team": {
+            "id": "2390"
+          },
+          "down": 4,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "2390"
+          },
+          "down": -1,
+          "distance": -1
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "401858296263",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "(09:27) #25 G.Strange field goal attempt from 37 yards GOOD (H: #41 K.Reynoldson, LS: #52 J.Fitzgerald), clock 09:27",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 37,
+        "start": {
+          "possessionText": "MIA 20",
+          "yardsToEndzone": 20,
+          "yardLine": 20,
+          "team": {
+            "id": "150"
+          },
+          "down": 4,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "150"
+          },
+          "down": -1,
+          "distance": -1
+        }
+      },
+      {
+        "label": "punt",
+        "id": "40185829634",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "(12:54) #41 K.Reynoldson punt 56 yards to the CANES00, Touchback",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "DUKE 44",
+          "yardsToEndzone": 56,
+          "yardLine": 56,
+          "team": {
+            "id": "150"
+          },
+          "down": 4,
+          "distance": 5
+        },
+        "end": {
+          "possessionText": "MIA 20",
+          "yardsToEndzone": 80,
+          "yardLine": 20,
+          "team": {
+            "id": "2390"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "40185829665",
+        "type": {
+          "text": "Punt Return"
+        },
+        "text": "(10:33) #94 D.Joyce punt 44 yards to the DUK29 #21 K.Cotton return 6 yards to the DUK35 (#1 M.Toure)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 6,
+        "start": {
+          "possessionText": "MIA 27",
+          "yardsToEndzone": 73,
+          "yardLine": 27,
+          "team": {
+            "id": "2390"
+          },
+          "down": 4,
+          "distance": 3
+        },
+        "end": {
+          "possessionText": "DUKE 35",
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "150"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "4018582963",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "(15:00) #22 J.Weinberg kickoff 65 yards to the DUK00, Touchback",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "2390"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "DUKE 25",
+          "yardsToEndzone": 75,
+          "yardLine": 75,
+          "team": {
+            "id": "150"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "401858296202",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "(14:43) #22 J.Weinberg kickoff 65 yards to the DUK00, Touchback",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "2390"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "DUKE 25",
+          "yardsToEndzone": 75,
+          "yardLine": 75,
+          "team": {
+            "id": "150"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "int",
+        "id": "401858296683",
+        "type": {
+          "text": "Pass Interception Return"
+        },
+        "text": "(06:57) Shotgun #2 W.Eget pass intercepted by #6 X.Lucas at CANES31 #6 X.Lucas return for loss of 2 yards to the CANES29 (#18 B.Keefe)",
+        "period": {
+          "number": 4
+        },
+        "scoringPlay": false,
+        "statYardage": -2,
+        "start": {
+          "possessionText": "DUKE 46",
+          "yardsToEndzone": 54,
+          "yardLine": 54,
+          "team": {
+            "id": "150"
+          },
+          "down": 2,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": "MIA 31",
+          "yardsToEndzone": 69,
+          "yardLine": 31,
+          "team": {
+            "id": "2390"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "40185829621",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "PENALTY CANES Offside (#5 J.Scott) 5 yards from DUK34 to DUK39, 1ST DOWN. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "DUKE 34",
+          "yardsToEndzone": 66,
+          "yardLine": 66,
+          "team": {
+            "id": "150"
+          },
+          "down": 3,
+          "distance": 1
+        },
+        "end": {
+          "possessionText": "DUKE 39",
+          "yardsToEndzone": 61,
+          "yardLine": 61,
+          "team": {
+            "id": "150"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "40185829638",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "(12:45) Shotgun #10 D.Mensah pass incomplete short left to #18 C.Barkate thrown to CANES30 PENALTY CANES Holding (#65 S.Alofaituli) 10 yards from CANES20 to CANES10. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 10,
+        "start": {
+          "possessionText": "MIA 20",
+          "yardsToEndzone": 80,
+          "yardLine": 20,
+          "team": {
+            "id": "2390"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "MIA 10",
+          "yardsToEndzone": 90,
+          "yardLine": 10,
+          "team": {
+            "id": "2390"
+          },
+          "down": 1,
+          "distance": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "401858301",
+    "name": "WAKE@SMU",
+    "sport": "cfb",
+    "home": {
+      "id": "2567",
+      "abbr": "SMU",
+      "short": null
+    },
+    "away": {
+      "id": "154",
+      "abbr": "WAKE",
+      "short": null
+    },
+    "plays": [
+      {
+        "label": "rush-gain",
+        "id": "40185830193",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(09:09) No Huddle-Shotgun #6 K.Raphael rush left for 6 yards gain to the WF32 (#23 V.Firenze; #8 B.Johnson)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 6,
+        "start": {
+          "possessionText": "WAKE 38",
+          "yardsToEndzone": 38,
+          "yardLine": 62,
+          "team": {
+            "id": "2567"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "WAKE 32",
+          "yardsToEndzone": 32,
+          "yardLine": 68,
+          "team": {
+            "id": "2567"
+          },
+          "down": 2,
+          "distance": 4
+        }
+      },
+      {
+        "label": "rush-gain",
+        "id": "401858301146",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(06:18) No Huddle-Shotgun #7 K.Jennings rush middle for 6 yards gain to the SMU26 (#21 A.Hall). The previous play is under automatic review - \"Short of the line to gain\". CALL UPHE",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 6,
+        "start": {
+          "possessionText": "SMU 20",
+          "yardsToEndzone": 80,
+          "yardLine": 20,
+          "team": {
+            "id": "2567"
+          },
+          "down": 3,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "SMU 26",
+          "yardsToEndzone": 74,
+          "yardLine": 26,
+          "team": {
+            "id": "2567"
+          },
+          "down": 4,
+          "distance": 1
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185830136",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(13:26) No Huddle-Shotgun #3 G.Lopez pass complete short left to #14 A.Meeks caught at SMU49, for 13 yards to the SMU40 (#58 A.Washington), 1ST DOWN",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 13,
+        "start": {
+          "possessionText": "WAKE 47",
+          "yardsToEndzone": 53,
+          "yardLine": 53,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 40",
+          "yardsToEndzone": 40,
+          "yardLine": 40,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185830141",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(13:05) No Huddle-Shotgun #3 G.Lopez pass complete short left to #8 C.Hernandez caught at SMU39, for 8 yards to the SMU32 (#21 J.Wyrick)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 8,
+        "start": {
+          "possessionText": "SMU 40",
+          "yardsToEndzone": 40,
+          "yardLine": 40,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 32",
+          "yardsToEndzone": 32,
+          "yardLine": 32,
+          "team": {
+            "id": "154"
+          },
+          "down": 2,
+          "distance": 2
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185830121",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(14:57) No Huddle-Shotgun #7 K.Jennings pass incomplete short right to #8 Y.Knight thrown to SMU35",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "SMU 35",
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "2567"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 35",
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "2567"
+          },
+          "down": 2,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185830155",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(11:17) No Huddle-Shotgun #3 G.Lopez pass incomplete short left to #10 J.Foley thrown to SMU10",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "SMU 27",
+          "yardsToEndzone": 27,
+          "yardLine": 27,
+          "team": {
+            "id": "154"
+          },
+          "down": 2,
+          "distance": 18
+        },
+        "end": {
+          "possessionText": "SMU 27",
+          "yardsToEndzone": 27,
+          "yardLine": 27,
+          "team": {
+            "id": "154"
+          },
+          "down": 3,
+          "distance": 18
+        }
+      },
+      {
+        "label": "td",
+        "id": "40185830158",
+        "type": {
+          "text": "Rushing Touchdown"
+        },
+        "text": "(11:11) No Huddle-Shotgun #4 T.Clark rush middle for 27 yards gain to the SMU00 TOUCHDOWN, clock 11:04, 1ST DOWN #90 C.Calvert kick attempt good (H: #96 J.Ploszay, LS: #49 E.Gilmou",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": true,
+        "statYardage": 27,
+        "start": {
+          "possessionText": "SMU 27",
+          "yardsToEndzone": 27,
+          "yardLine": 27,
+          "team": {
+            "id": "154"
+          },
+          "down": 3,
+          "distance": 18
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "154"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "td",
+        "id": "401858301173",
+        "type": {
+          "text": "Rushing Touchdown"
+        },
+        "text": "(03:29) No Huddle-Shotgun #29 J.Searcy rush middle for 6 yards gain to the SMU00 TOUCHDOWN, clock 03:26 #90 C.Calvert kick attempt good (H: #96 J.Ploszay, LS: #49 E.Gilmour)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": true,
+        "statYardage": 6,
+        "start": {
+          "possessionText": "SMU 6",
+          "yardsToEndzone": 6,
+          "yardLine": 6,
+          "team": {
+            "id": "154"
+          },
+          "down": 3,
+          "distance": 6
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "154"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "punt",
+        "id": "40185830132",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "(13:38) #43 W.McSparron punt 36 yards to the WF47",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "SMU 17",
+          "yardsToEndzone": 83,
+          "yardLine": 17,
+          "team": {
+            "id": "2567"
+          },
+          "down": 4,
+          "distance": 28
+        },
+        "end": {
+          "possessionText": "WAKE 47",
+          "yardsToEndzone": 53,
+          "yardLine": 53,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "401858301131",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "(06:56) #45 E.Hyams punt 46 yards to the SMU17 fair catch by #8 Y.Knight at SMU17",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WAKE 37",
+          "yardsToEndzone": 63,
+          "yardLine": 63,
+          "team": {
+            "id": "154"
+          },
+          "down": 4,
+          "distance": 11
+        },
+        "end": {
+          "possessionText": "SMU 17",
+          "yardsToEndzone": 83,
+          "yardLine": 17,
+          "team": {
+            "id": "2567"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "401858301137",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "(15:00) #97 C.Carlson kickoff 64 yards to the SMU01, out of bounds at SMU01",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 1",
+          "yardsToEndzone": 99,
+          "yardLine": 1,
+          "team": {
+            "id": "2567"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "40185830169",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "(11:05) #97 C.Carlson kickoff 60 yards to the SMU05 #21 C.Rhodes return 25 yards to the SMU30 (#21 A.Hall)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 25,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 30",
+          "yardsToEndzone": 70,
+          "yardLine": 30,
+          "team": {
+            "id": "2567"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "int",
+        "id": "401858301101",
+        "type": {
+          "text": "Pass Interception Return"
+        },
+        "text": "(07:48) Shotgun #7 K.Jennings pass intercepted by #21 A.Hall at WF36 #21 A.Hall return 2 yards to the WF38, End Of Play",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 2,
+        "start": {
+          "possessionText": "WAKE 35",
+          "yardsToEndzone": 35,
+          "yardLine": 65,
+          "team": {
+            "id": "2567"
+          },
+          "down": 3,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "WAKE 38",
+          "yardsToEndzone": 62,
+          "yardLine": 62,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fumble-opp",
+        "id": "401858301270",
+        "type": {
+          "text": "Fumble Recovery (Opponent)"
+        },
+        "text": "(11:28) Shotgun #7 K.Jennings pass complete short left to #21 C.Rhodes caught at SMU21, for 5 yards to the SMU21 fumbled by #21 C.Rhodes at SMU21 forced by #43 F.Cusano recovered b",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "SMU 16",
+          "yardsToEndzone": 84,
+          "yardLine": 16,
+          "team": {
+            "id": "2567"
+          },
+          "down": 2,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": "SMU 21",
+          "yardsToEndzone": 21,
+          "yardLine": 21,
+          "team": {
+            "id": "154"
+          },
+          "down": 3,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fumble-opp",
+        "id": "401858301568",
+        "type": {
+          "text": "Fumble Recovery (Opponent)"
+        },
+        "text": "(07:15) No Huddle-Shotgun #3 G.Lopez pass complete short left to #10 J.Foley caught at WF48, for 13 yards to the WF50 fumbled by #10 J.Foley at WF48 forced by #7 A.Moses recovered ",
+        "period": {
+          "number": 3
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WAKE 37",
+          "yardsToEndzone": 63,
+          "yardLine": 63,
+          "team": {
+            "id": "154"
+          },
+          "down": 2,
+          "distance": 21
+        },
+        "end": {
+          "possessionText": "WAKE 48",
+          "yardsToEndzone": 50,
+          "yardLine": 52,
+          "team": {
+            "id": "2567"
+          },
+          "down": 3,
+          "distance": 10
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "401858301111",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "(07:49) PENALTY WF False Start (#65 C.Richard) 5 yards from WF38 to WF33. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "WAKE 38",
+          "yardsToEndzone": 62,
+          "yardLine": 62,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "WAKE 33",
+          "yardsToEndzone": 67,
+          "yardLine": 67,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 15
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "401858301290",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "(09:50) No Huddle-Shotgun #3 G.Lopez pass incomplete short left thrown to SMU00 PENALTY SMU Offside (#58 A.Washington) 5 yards from SMU10 to SMU05. NO PLAY",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "SMU 10",
+          "yardsToEndzone": 10,
+          "yardLine": 10,
+          "team": {
+            "id": "154"
+          },
+          "down": 2,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 5",
+          "yardsToEndzone": 5,
+          "yardLine": 5,
+          "team": {
+            "id": "154"
+          },
+          "down": 2,
+          "distance": 5
+        }
+      },
+      {
+        "label": "sack",
+        "id": "40185830128",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "(14:11) Shotgun #7 K.Jennings sacked for loss of 20 yards to the SMU17 (#10 G.Kirschke)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": -20,
+        "start": {
+          "possessionText": "SMU 37",
+          "yardsToEndzone": 63,
+          "yardLine": 37,
+          "team": {
+            "id": "2567"
+          },
+          "down": 3,
+          "distance": 8
+        },
+        "end": {
+          "possessionText": "SMU 17",
+          "yardsToEndzone": 83,
+          "yardLine": 17,
+          "team": {
+            "id": "2567"
+          },
+          "down": 4,
+          "distance": 28
+        }
+      },
+      {
+        "label": "sack",
+        "id": "40185830151",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "(11:58) No Huddle-Shotgun #3 G.Lopez sacked for loss of 8 yards to the SMU27 (#16 M.White)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": -8,
+        "start": {
+          "possessionText": "SMU 19",
+          "yardsToEndzone": 19,
+          "yardLine": 19,
+          "team": {
+            "id": "154"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "SMU 27",
+          "yardsToEndzone": 27,
+          "yardLine": 27,
+          "team": {
+            "id": "154"
+          },
+          "down": 2,
+          "distance": 18
+        }
+      }
+    ]
+  },
+  {
+    "id": "401856889",
+    "name": "ALA@VAN",
+    "sport": "cfb",
+    "home": {
+      "id": "238",
+      "abbr": "VAN",
+      "short": null
+    },
+    "away": {
+      "id": "333",
+      "abbr": "ALA",
+      "short": null
+    },
+    "plays": [
+      {
+        "label": "rush-gain",
+        "id": "40185688912",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(14:58) Shotgun #28 S.Alexander rush middle for 8 yards gain to the VU33 (#1 D.Thompkins)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 8,
+        "start": {
+          "possessionText": "VAN 25",
+          "yardsToEndzone": 75,
+          "yardLine": 25,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "VAN 33",
+          "yardsToEndzone": 67,
+          "yardLine": 33,
+          "team": {
+            "id": "238"
+          },
+          "down": 2,
+          "distance": 2
+        }
+      },
+      {
+        "label": "rush-gain",
+        "id": "40185688916",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(14:18) Shotgun #28 S.Alexander rush middle for 5 yards gain to the VU38 (#2 Z.Brown; #18 B.Hubbard), 1ST DOWN",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "VAN 33",
+          "yardsToEndzone": 67,
+          "yardLine": 33,
+          "team": {
+            "id": "238"
+          },
+          "down": 2,
+          "distance": 2
+        },
+        "end": {
+          "possessionText": "VAN 38",
+          "yardsToEndzone": 62,
+          "yardLine": 38,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185688920",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(13:43) Shotgun #2 J.Curtis pass complete short right to #5 T.Brown caught at VU42, for 8 yards to the VU46 (#6 R.Morgan; #7 C.Woodson)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 8,
+        "start": {
+          "possessionText": "VAN 38",
+          "yardsToEndzone": 62,
+          "yardLine": 38,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "VAN 46",
+          "yardsToEndzone": 54,
+          "yardLine": 46,
+          "team": {
+            "id": "238"
+          },
+          "down": 2,
+          "distance": 2
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "40185688976",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(07:32) Shotgun #12 K.Russell pass complete short right to #3 L.Brooks caught at UA10, for 9 yards to the UA14 (#24 N.Rinaldi; #21 D.Chandler)",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 9,
+        "start": {
+          "possessionText": "ALA 5",
+          "yardsToEndzone": 95,
+          "yardLine": 95,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "ALA 14",
+          "yardsToEndzone": 86,
+          "yardLine": 86,
+          "team": {
+            "id": "333"
+          },
+          "down": 2,
+          "distance": 1
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185688938",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(11:09) Shotgun #2 J.Curtis pass incomplete short right to #5 T.Brown thrown to UA40",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "ALA 46",
+          "yardsToEndzone": 46,
+          "yardLine": 54,
+          "team": {
+            "id": "238"
+          },
+          "down": 3,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "ALA 46",
+          "yardsToEndzone": 46,
+          "yardLine": 54,
+          "team": {
+            "id": "238"
+          },
+          "down": 4,
+          "distance": 7
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "40185688962",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(08:44) Shotgun #2 J.Curtis pass incomplete short right to #0 J.Sherrill thrown to VU45",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "VAN 33",
+          "yardsToEndzone": 67,
+          "yardLine": 33,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "VAN 33",
+          "yardsToEndzone": 67,
+          "yardLine": 33,
+          "team": {
+            "id": "238"
+          },
+          "down": 2,
+          "distance": 10
+        }
+      },
+      {
+        "label": "td",
+        "id": "401856889353",
+        "type": {
+          "text": "Passing Touchdown"
+        },
+        "text": "(00:05) No Huddle-Shotgun #12 K.Russell pass complete short left to #9 M.Pritchett caught at VU00, for 9 yards to the VU00 TOUCHDOWN, clock 00:06 PENALTY VU Holding declined #31 C.",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 9,
+        "start": {
+          "possessionText": "VAN 9",
+          "yardsToEndzone": 9,
+          "yardLine": 9,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "333"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "td",
+        "id": "401856889403",
+        "type": {
+          "text": "Passing Touchdown"
+        },
+        "text": "(12:22) Shotgun #12 K.Russell pass complete deep right to #3 L.Brooks caught at VU15, for 39 yards to the VU00 TOUCHDOWN, clock 12:18, 1ST DOWN #31 C.Talty kick attempt good (H: #3",
+        "period": {
+          "number": 3
+        },
+        "scoringPlay": true,
+        "statYardage": 39,
+        "start": {
+          "possessionText": "VAN 39",
+          "yardsToEndzone": 39,
+          "yardLine": 39,
+          "team": {
+            "id": "333"
+          },
+          "down": 3,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "333"
+          },
+          "down": -1,
+          "distance": 0
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "401856889298",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "(04:11) #88 B.Taylor field goal attempt from 52 yards GOOD (H: #37 T.Ebel, LS: #53 S.Owens), clock 04:13",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 52,
+        "start": {
+          "possessionText": "ALA 34",
+          "yardsToEndzone": 34,
+          "yardLine": 66,
+          "team": {
+            "id": "238"
+          },
+          "down": 4,
+          "distance": 27
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "238"
+          },
+          "down": -1,
+          "distance": -1
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "401856889452",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "(08:28) #88 B.Taylor field goal attempt from 57 yards GOOD (H: #37 T.Ebel, LS: #53 S.Owens), clock 08:30",
+        "period": {
+          "number": 3
+        },
+        "scoringPlay": true,
+        "statYardage": 57,
+        "start": {
+          "possessionText": "ALA 39",
+          "yardsToEndzone": 39,
+          "yardLine": 61,
+          "team": {
+            "id": "238"
+          },
+          "down": 4,
+          "distance": 11
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "238"
+          },
+          "down": -1,
+          "distance": -1
+        }
+      },
+      {
+        "label": "fg-miss",
+        "id": "401856889625",
+        "type": {
+          "text": "Field Goal Missed"
+        },
+        "text": "(10:51) #88 B.Taylor field goal attempt from 50 yards NO GOOD (H: #37 T.Ebel, LS: #53 S.Owens), clock 10:51, End Of Play",
+        "period": {
+          "number": 4
+        },
+        "scoringPlay": false,
+        "statYardage": 50,
+        "start": {
+          "possessionText": "ALA 31",
+          "yardsToEndzone": 31,
+          "yardLine": 69,
+          "team": {
+            "id": "238"
+          },
+          "down": 4,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": "ALA 31",
+          "yardsToEndzone": 69,
+          "yardLine": 69,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "40185688941",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "(11:01) #37 T.Ebel punt 32 yards to the UA14",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "ALA 46",
+          "yardsToEndzone": 46,
+          "yardLine": 54,
+          "team": {
+            "id": "238"
+          },
+          "down": 4,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "ALA 14",
+          "yardsToEndzone": 86,
+          "yardLine": 86,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "40185688958",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "(08:50) #32 A.Asparuhov punt 44 yards to the VU33 fair catch by #4 M.Hight at VU33",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "ALA 23",
+          "yardsToEndzone": 77,
+          "yardLine": 77,
+          "team": {
+            "id": "333"
+          },
+          "down": 4,
+          "distance": 1
+        },
+        "end": {
+          "possessionText": "VAN 33",
+          "yardsToEndzone": 67,
+          "yardLine": 33,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "4018568893",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "(15:00) #90 L.Quinn kickoff 65 yards to the VU00, Touchback",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "VAN 25",
+          "yardsToEndzone": 75,
+          "yardLine": 25,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "401856889301",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "(04:13) #88 B.Taylor kickoff 65 yards to the UA00, Touchback",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "ALA 25",
+          "yardsToEndzone": 75,
+          "yardLine": 75,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "int",
+        "id": "401856889277",
+        "type": {
+          "text": "Pass Interception Return"
+        },
+        "text": "(06:26) Shotgun #12 K.Russell pass intercepted by #1 D.Carter at UA20 broken up by #1 D.Carter QB hurried by #32 M.Carter #1 D.Carter return 3 yards to the UA17 (#54 J.James)",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 3,
+        "start": {
+          "possessionText": "ALA 26",
+          "yardsToEndzone": 74,
+          "yardLine": 74,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "ALA 17",
+          "yardsToEndzone": 17,
+          "yardLine": 83,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fumble-opp",
+        "id": "401856889665",
+        "type": {
+          "text": "Fumble Recovery (Opponent)"
+        },
+        "text": "(07:04) No Huddle-Shotgun #12 K.Russell sacked for loss of 0 yards to the VU37 (#29 M.Capers), fumble by #12 K.Russell recovered by VU #99 T.Carter at VU37 #99 T.Carter return 21 y",
+        "period": {
+          "number": 4
+        },
+        "scoringPlay": false,
+        "statYardage": 21,
+        "start": {
+          "possessionText": "VAN 37",
+          "yardsToEndzone": 37,
+          "yardLine": 37,
+          "team": {
+            "id": "333"
+          },
+          "down": 3,
+          "distance": 14
+        },
+        "end": {
+          "possessionText": "ALA 42",
+          "yardsToEndzone": 42,
+          "yardLine": 58,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "401856889103",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "PENALTY VU False Start (#51 C.Azubuike) 5 yards from VU35 to VU30. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "VAN 35",
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "VAN 30",
+          "yardsToEndzone": 70,
+          "yardLine": 30,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 15
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "401856889145",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "PENALTY UA Delay Of Game (#12 K.Russell) 5 yards from VU42 to VU47. NO PLAY",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 5,
+        "start": {
+          "possessionText": "VAN 42",
+          "yardsToEndzone": 42,
+          "yardLine": 42,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "VAN 47",
+          "yardsToEndzone": 47,
+          "yardLine": 47,
+          "team": {
+            "id": "333"
+          },
+          "down": 1,
+          "distance": 15
+        }
+      },
+      {
+        "label": "sack",
+        "id": "401856889232",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "(09:28) No Huddle-Shotgun #12 K.Russell sacked for loss of 13 yards to the UA46 (#25 M.Lewis), TURNOVER ON DOWNS",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": -13,
+        "start": {
+          "possessionText": "VAN 41",
+          "yardsToEndzone": 41,
+          "yardLine": 41,
+          "team": {
+            "id": "333"
+          },
+          "down": 4,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "ALA 46",
+          "yardsToEndzone": 46,
+          "yardLine": 54,
+          "team": {
+            "id": "238"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "sack",
+        "id": "401856889294",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "(04:54) No Huddle-Shotgun #2 J.Curtis sacked for loss of 5 yards to the UA34 (#0 Y.Pierre)",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": -5,
+        "start": {
+          "possessionText": "ALA 29",
+          "yardsToEndzone": 29,
+          "yardLine": 71,
+          "team": {
+            "id": "238"
+          },
+          "down": 3,
+          "distance": 22
+        },
+        "end": {
+          "possessionText": "ALA 34",
+          "yardsToEndzone": 34,
+          "yardLine": 66,
+          "team": {
+            "id": "238"
+          },
+          "down": 4,
+          "distance": 27
+        }
+      }
+    ]
+  },
+  {
+    "id": "401873052",
+    "name": "WSH@NYG",
+    "sport": "nfl",
+    "home": {
+      "id": "19",
+      "abbr": "NYG",
+      "short": null
+    },
+    "away": {
+      "id": "28",
+      "abbr": "WSH",
+      "short": null
+    },
+    "plays": [
+      {
+        "label": "rush-gain",
+        "id": "40187305288",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(Shotgun) C.Skattebo right guard to NYG 37 for 9 yards (S.Styles; F.Luvu).",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 9,
+        "start": {
+          "possessionText": "NYG 28",
+          "yardsToEndzone": 72,
+          "yardLine": 28,
+          "team": {
+            "id": "19"
+          },
+          "down": 2,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "NYG 37",
+          "yardsToEndzone": 63,
+          "yardLine": 37,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "rush-gain",
+        "id": "401873052135",
+        "type": {
+          "text": "Rush"
+        },
+        "text": "(Shotgun) C.Skattebo left guard to WAS 40 for 14 yards (N.Cross).",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 14,
+        "start": {
+          "possessionText": "NYG 46",
+          "yardsToEndzone": 54,
+          "yardLine": 46,
+          "team": {
+            "id": "19"
+          },
+          "down": 2,
+          "distance": 1
+        },
+        "end": {
+          "possessionText": "WSH 40",
+          "yardsToEndzone": 40,
+          "yardLine": 60,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "401873052110",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(Shotgun) J.McCarthy pass short middle to I.Likely to NYG 46 for 9 yards (S.Styles; J.Reaves).",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 9,
+        "start": {
+          "possessionText": "NYG 37",
+          "yardsToEndzone": 63,
+          "yardLine": 37,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NYG 46",
+          "yardsToEndzone": 54,
+          "yardLine": 46,
+          "team": {
+            "id": "19"
+          },
+          "down": 2,
+          "distance": 1
+        }
+      },
+      {
+        "label": "pass-gain",
+        "id": "401873052543",
+        "type": {
+          "text": "Pass Reception"
+        },
+        "text": "(Shotgun) J.McCarthy pass short left to C.Skattebo pushed ob at WAS 21 for 34 yards (Q.Martin) [D.Armstrong].",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 34,
+        "start": {
+          "possessionText": "NYG 45",
+          "yardsToEndzone": 55,
+          "yardLine": 45,
+          "team": {
+            "id": "19"
+          },
+          "down": 3,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "WSH 21",
+          "yardsToEndzone": 21,
+          "yardLine": 79,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "401873052179",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(Shotgun) J.McCarthy pass incomplete short left [C.Omenihu].",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WSH 37",
+          "yardsToEndzone": 37,
+          "yardLine": 63,
+          "team": {
+            "id": "19"
+          },
+          "down": 2,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "WSH 37",
+          "yardsToEndzone": 37,
+          "yardLine": 63,
+          "team": {
+            "id": "19"
+          },
+          "down": 3,
+          "distance": 7
+        }
+      },
+      {
+        "label": "pass-inc",
+        "id": "401873052202",
+        "type": {
+          "text": "Pass Incompletion"
+        },
+        "text": "(Shotgun) J.McCarthy pass incomplete short right to I.Likely.",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WSH 37",
+          "yardsToEndzone": 37,
+          "yardLine": 63,
+          "team": {
+            "id": "19"
+          },
+          "down": 3,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "WSH 37",
+          "yardsToEndzone": 37,
+          "yardLine": 63,
+          "team": {
+            "id": "19"
+          },
+          "down": 4,
+          "distance": 7
+        }
+      },
+      {
+        "label": "td",
+        "id": "4018730521686",
+        "type": {
+          "text": "Rushing Touchdown"
+        },
+        "text": "A.Stinnie reported in as eligible.  C.Skattebo right guard for 1 yard, TOUCHDOWN. D.Zvada extra point is GOOD, Center-B.Mann, Holder-J.Stout.",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 1,
+        "start": {
+          "possessionText": "WSH 1",
+          "yardsToEndzone": 1,
+          "yardLine": 99,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 1
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 100,
+          "team": {
+            "id": "19"
+          },
+          "down": -1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "td",
+        "id": "4018730522023",
+        "type": {
+          "text": "Passing Touchdown"
+        },
+        "text": "(Shotgun) J.Daniels pass short middle to B.Sinnott for 1 yard, TOUCHDOWN [A.Carter]. D.Stevens extra point is GOOD, Center-T.Ott, Holder-T.Way.",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 1,
+        "start": {
+          "possessionText": "NYG 1",
+          "yardsToEndzone": 1,
+          "yardLine": 1,
+          "team": {
+            "id": "28"
+          },
+          "down": 3,
+          "distance": 1
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "28"
+          },
+          "down": -1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fg-good",
+        "id": "4018730521007",
+        "type": {
+          "text": "Field Goal Good"
+        },
+        "text": "D.Stevens 46 yard field goal is GOOD, Center-T.Ott, Holder-T.Way.",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": true,
+        "statYardage": 46,
+        "start": {
+          "possessionText": "NYG 28",
+          "yardsToEndzone": 28,
+          "yardLine": 28,
+          "team": {
+            "id": "28"
+          },
+          "down": 4,
+          "distance": 5
+        },
+        "end": {
+          "possessionText": null,
+          "yardsToEndzone": 0,
+          "yardLine": 0,
+          "team": {
+            "id": "28"
+          },
+          "down": -1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fg-miss",
+        "id": "401873052643",
+        "type": {
+          "text": "Field Goal Missed"
+        },
+        "text": "D.Zvada 33 yard field goal is No Good, Wide Left, Center-B.Mann, Holder-J.Stout.",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 33,
+        "start": {
+          "possessionText": "WSH 15",
+          "yardsToEndzone": 15,
+          "yardLine": 85,
+          "team": {
+            "id": "19"
+          },
+          "down": 4,
+          "distance": 4
+        },
+        "end": {
+          "possessionText": "WSH 15",
+          "yardsToEndzone": 85,
+          "yardLine": 85,
+          "team": {
+            "id": "28"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "401873052261",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "J.Stout punts 34 yards to WAS 8, Center-B.Mann, downed by NYG-E.Campbell.",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WSH 42",
+          "yardsToEndzone": 58,
+          "yardLine": 58,
+          "team": {
+            "id": "19"
+          },
+          "down": 4,
+          "distance": 12
+        },
+        "end": {
+          "possessionText": "WSH 8",
+          "yardsToEndzone": 92,
+          "yardLine": 92,
+          "team": {
+            "id": "28"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "punt",
+        "id": "401873052456",
+        "type": {
+          "text": "Punt"
+        },
+        "text": "T.Way punts 40 yards to NYG 40, Center-T.Ott. C.Jones to NYG 42 for 2 yards (T.Owens).",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 2,
+        "start": {
+          "possessionText": "WSH 20",
+          "yardsToEndzone": 80,
+          "yardLine": 80,
+          "team": {
+            "id": "28"
+          },
+          "down": 4,
+          "distance": 8
+        },
+        "end": {
+          "possessionText": "NYG 42",
+          "yardsToEndzone": 58,
+          "yardLine": 42,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "40187305240",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "D.Stevens kicks 64 yards from WAS 35 to NYG 1. G.Desrosiers to NYG 25 for 24 yards (K.Medrano; A.Kaho).",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": 24,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "28"
+          },
+          "down": 0,
+          "distance": 0
+        },
+        "end": {
+          "possessionText": "NYG 25",
+          "yardsToEndzone": 75,
+          "yardLine": 25,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "kickoff",
+        "id": "4018730521027",
+        "type": {
+          "text": "Kickoff"
+        },
+        "text": "D.Stevens kicks 65 yards from WAS 35 to NYG 0. D.Singletary to NYG 22 for 22 yards (P.Butler).",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": 22,
+        "start": {
+          "possessionText": null,
+          "yardsToEndzone": 65,
+          "yardLine": 65,
+          "team": {
+            "id": "28"
+          },
+          "down": 0,
+          "distance": 0
+        },
+        "end": {
+          "possessionText": "NYG 22",
+          "yardsToEndzone": 78,
+          "yardLine": 22,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "int",
+        "id": "4018730523744",
+        "type": {
+          "text": "Pass Interception Return"
+        },
+        "text": "(Shotgun) J.Daniels pass deep left intended for C.Okonkwo INTERCEPTED by J.Holland at NYG 0. Touchback.The Replay Official reviewed the touchback ruling, and the play was REVERSED.",
+        "period": {
+          "number": 4
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "NYG 24",
+          "yardsToEndzone": 24,
+          "yardLine": 24,
+          "team": {
+            "id": "28"
+          },
+          "down": 1,
+          "distance": 10
+        },
+        "end": {
+          "possessionText": "NYG 2",
+          "yardsToEndzone": 98,
+          "yardLine": 2,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "int",
+        "id": "4018730524040",
+        "type": {
+          "text": "Pass Interception Return"
+        },
+        "text": "(No Huddle, Shotgun) J.Daniels pass short left intended for C.Okonkwo INTERCEPTED by A.Washington at WAS 46. A.Washington to WAS 46 for no gain.",
+        "period": {
+          "number": 4
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WSH 45",
+          "yardsToEndzone": 55,
+          "yardLine": 55,
+          "team": {
+            "id": "28"
+          },
+          "down": 4,
+          "distance": 2
+        },
+        "end": {
+          "possessionText": "WSH 46",
+          "yardsToEndzone": 46,
+          "yardLine": 54,
+          "team": {
+            "id": "19"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "fumble-opp",
+        "id": "4018730522749",
+        "type": {
+          "text": "Fumble Recovery (Opponent)"
+        },
+        "text": "(Shotgun) J.McCarthy pass short right to M.Nabers to WAS 16 for 3 yards (F.Luvu). FUMBLES (F.Luvu), RECOVERED by WAS-J.Reaves at WAS 20.",
+        "period": {
+          "number": 3
+        },
+        "scoringPlay": false,
+        "statYardage": 0,
+        "start": {
+          "possessionText": "WSH 19",
+          "yardsToEndzone": 19,
+          "yardLine": 81,
+          "team": {
+            "id": "19"
+          },
+          "down": 2,
+          "distance": 12
+        },
+        "end": {
+          "possessionText": "WSH 20",
+          "yardsToEndzone": 80,
+          "yardLine": 80,
+          "team": {
+            "id": "28"
+          },
+          "down": 1,
+          "distance": 10
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "401873052237",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "(Shotgun) PENALTY on NYG, Delay of Game, 5 yards, enforced at WAS 37 - No Play.",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": -5,
+        "start": {
+          "possessionText": "WSH 37",
+          "yardsToEndzone": 37,
+          "yardLine": 63,
+          "team": {
+            "id": "19"
+          },
+          "down": 4,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "WSH 42",
+          "yardsToEndzone": 42,
+          "yardLine": 58,
+          "team": {
+            "id": "19"
+          },
+          "down": 4,
+          "distance": 12
+        }
+      },
+      {
+        "label": "penalty",
+        "id": "401873052384",
+        "type": {
+          "text": "Penalty"
+        },
+        "text": "(Shotgun) PENALTY on WAS-B.Coleman, False Start, 5 yards, enforced at WAS 21 - No Play.",
+        "period": {
+          "number": 1
+        },
+        "scoringPlay": false,
+        "statYardage": -5,
+        "start": {
+          "possessionText": "WSH 21",
+          "yardsToEndzone": 79,
+          "yardLine": 79,
+          "team": {
+            "id": "28"
+          },
+          "down": 2,
+          "distance": 7
+        },
+        "end": {
+          "possessionText": "WSH 16",
+          "yardsToEndzone": 84,
+          "yardLine": 84,
+          "team": {
+            "id": "28"
+          },
+          "down": 2,
+          "distance": 12
+        }
+      },
+      {
+        "label": "sack",
+        "id": "4018730521124",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "(Shotgun) J.McCarthy sacked at NYG 25 for -10 yards (O.Oweh).",
+        "period": {
+          "number": 2
+        },
+        "scoringPlay": false,
+        "statYardage": -10,
+        "start": {
+          "possessionText": "NYG 35",
+          "yardsToEndzone": 65,
+          "yardLine": 35,
+          "team": {
+            "id": "19"
+          },
+          "down": 3,
+          "distance": 9
+        },
+        "end": {
+          "possessionText": "NYG 25",
+          "yardsToEndzone": 75,
+          "yardLine": 25,
+          "team": {
+            "id": "19"
+          },
+          "down": 4,
+          "distance": 19
+        }
+      },
+      {
+        "label": "sack",
+        "id": "4018730522173",
+        "type": {
+          "text": "Sack"
+        },
+        "text": "(Shotgun) J.Daniels sacked at WAS 6 for -14 yards (S.Harris). ** Injury Update: WAS-C.Okonkwo has returned to the game.",
+        "period": {
+          "number": 3
+        },
+        "scoringPlay": false,
+        "statYardage": -14,
+        "start": {
+          "possessionText": "WSH 20",
+          "yardsToEndzone": 80,
+          "yardLine": 80,
+          "team": {
+            "id": "28"
+          },
+          "down": 2,
+          "distance": 11
+        },
+        "end": {
+          "possessionText": "WSH 6",
+          "yardsToEndzone": 94,
+          "yardLine": 94,
+          "team": {
+            "id": "28"
+          },
+          "down": 3,
+          "distance": 25
+        }
+      }
+    ]
+  }
+]

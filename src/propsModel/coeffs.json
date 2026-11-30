@@ -1,0 +1,138 @@
+{
+  "kind": "shrink-gauss-laplace",
+  "features_note": "Empirical-Bayes mean of L5/L10/season, Gaussian P(stat>line), blended with Laplace L10 hit rate. Context: venue, H2H, opponent defense, minutes trend, back-to-back. Zero sim inputs.",
+  "laplace": 1.0,
+  "eps": 0.5,
+  "sports": {
+    "NBA": {
+      "ship": true,
+      "curSeason": 2027,
+      "params": {
+        "k_prior": 12,
+        "w5": 0.0,
+        "a_venue": 0.2,
+        "a_h2h": 0.25,
+        "a_opp": 0.08,
+        "a_min": 0.2,
+        "a_b2b": -0.03,
+        "k_sig": 6.0,
+        "w_dist": 0.7,
+        "cap_lo": 0.06,
+        "cap_hi": 0.94,
+        "use_t": false
+      },
+      "n": 1075759,
+      "mode": "shrink",
+      "context": {
+        "a_allow": 1.0,
+        "b_emp": 0.35
+      }
+    },
+    "CBB": {
+      "ship": true,
+      "curSeason": 2027,
+      "params": {
+        "k_prior": 12,
+        "w5": 0.25,
+        "a_venue": 0.2,
+        "a_h2h": 0.25,
+        "a_opp": 0.08,
+        "a_min": 0.2,
+        "a_b2b": -0.03,
+        "k_sig": 6.0,
+        "w_dist": 0.7,
+        "cap_lo": 0.06,
+        "cap_hi": 0.94,
+        "use_t": false
+      },
+      "n": 555894,
+      "mode": "gauss",
+      "shipNote": "The shrink blend did not beat a plain L10 Gaussian on current-season L10-median log loss (0.6638 vs 0.6582) or Brier. CBB therefore uses the Gaussian itself, which was the best held-out model and the best pick-side hit rate at fair-ish lines (57.4% of all leans, 61.8% when at least 55% sure, n=10,365, base rate near 50/50).",
+      "context": {
+        "a_out": 0.2,
+        "b_emp": 0.2
+      }
+    },
+    "NFL": {
+      "ship": true,
+      "curSeason": 2026,
+      "params": {
+        "k_prior": 12,
+        "w5": 0.4,
+        "a_venue": 0.2,
+        "a_h2h": 0.25,
+        "a_opp": 0.08,
+        "a_min": 0.2,
+        "a_b2b": -0.03,
+        "k_sig": 6.0,
+        "w_dist": 0.5,
+        "cap_lo": 0.06,
+        "cap_hi": 0.94,
+        "use_t": false
+      },
+      "n": 220553,
+      "mode": "shrink",
+      "context": {
+        "a_allow": 0.25,
+        "a_pace": 0.25,
+        "b_emp": 0.1
+      }
+    },
+    "CFB": {
+      "ship": true,
+      "curSeason": 2026,
+      "params": {
+        "k_prior": 12,
+        "w5": 0.4,
+        "a_venue": 0.2,
+        "a_h2h": 0.25,
+        "a_opp": 0.08,
+        "a_min": 0.2,
+        "a_b2b": -0.03,
+        "k_sig": 6.0,
+        "w_dist": 0.5,
+        "cap_lo": 0.06,
+        "cap_hi": 0.94,
+        "use_t": false
+      },
+      "n": 493057,
+      "mode": "shrink",
+      "context": {}
+    }
+  },
+  "pickHits": {
+    "note": "Held-out current season. Fair line = among L10-median \u00b1 2 steps, the line whose L10 Gaussian P(over) is closest to 50%. -110 break-even is 52.4%. NFL and CFB fair lines still have a high under base because of 0.5 counting-stat lines; CBB fair lines are near 50/50.",
+    "fair": {
+      "NBA": {
+        "all": 0.57,
+        "n": 32902,
+        "p55": 0.608,
+        "n55": 18149,
+        "underBase": 0.582
+      },
+      "CBB": {
+        "all": 0.574,
+        "n": 10365,
+        "p55": 0.618,
+        "n55": 4957,
+        "underBase": 0.495,
+        "model": "gauss"
+      },
+      "NFL": {
+        "all": 0.65,
+        "n": 22694,
+        "p55": 0.712,
+        "n55": 15304,
+        "underBase": 0.649
+      },
+      "CFB": {
+        "all": 0.624,
+        "n": 62883,
+        "p55": 0.684,
+        "n55": 38685,
+        "underBase": 0.611
+      }
+    }
+  },
+  "contextNote": "Team level opponent (allowed and pace) and teammates-out adjustments, fit on the previous season and kept only where they beat the shipped model on held-out current-season games (log loss and Brier at all lines and the L10 median, and 55%+ pick hit rate at fair proxy lines within one standard error). See audits/props-2026-11-25/validation-context.json and scripts/props-hit-model/eval_context.py."
+}

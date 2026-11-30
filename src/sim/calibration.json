@@ -1,0 +1,58 @@
+{
+ "win": {
+  "a": 0.9298,
+  "b": 0.0092,
+  "n": 2442
+ },
+ "margin": {
+  "a": -0.0929,
+  "b": 0.9085,
+  "n": 2442
+ },
+ "total": {
+  "a": 46.0931,
+  "b": 0.7977,
+  "n": 2442
+ },
+ "first": {
+  "g": 1,
+  "lam": 0.7,
+  "d": 2,
+  "eps": 0.08,
+  "sb": 1,
+  "n": 2442
+ },
+ "props": {
+  "note": "Logit slope a: shown chance = sigmoid(a * logit(sim chance)). Fit at the analyzer line (median of the last 10 games, 8 for NFL) and checked out of sample. Stats not listed pass through unchanged.",
+  "NBA": {
+   "PTS": 0.474,
+   "REB": 0.484,
+   "AST": 0.617,
+   "3PM": 0.895,
+   "PRA": 0.376,
+   "RA": 0.376,
+   "PA": 0.376,
+   "PR": 0.376
+  },
+  "CBB": {
+   "PTS": 0.558,
+   "REB": 0.74,
+   "AST": 0.822,
+   "PRA": 0.505,
+   "RA": 0.505,
+   "PA": 0.505,
+   "PR": 0.505
+  },
+  "NFL": {
+   "pyds": 0.662,
+   "cmp": 0.546,
+   "att": 0.578,
+   "ryds": 0.374,
+   "ratt": 0.464,
+   "rec": 0.797,
+   "ryd": 0.651,
+   "lrec": 0.905,
+   "scrim": 0.51
+  }
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "note": "Fan search words per team (espn id): extra names fans use and well-known game hashtags. Missing teams just use their nickname or school.",
+ "nfl": {
+  "27": [
+   "Bucs",
+   "#GoBucs"
+  ],
+  "8": [
+   "#OnePride"
+  ],
+  "16": [
+   "#Skol"
+  ],
+  "25": [
+   "Niners",
+   "#FTTB"
+  ],
+  "13": [
+   "#RaiderNation"
+  ],
+  "7": [
+   "#BroncosCountry"
+  ],
+  "30": [
+   "Jags",
+   "#DUUUVAL"
+  ],
+  "19": [
+   "#TogetherBlue"
+  ],
+  "20": [
+   "#TakeFlight"
+  ],
+  "24": [
+   "Bolts",
+   "#BoltUp"
+  ],
+  "15": [
+   "Fins",
+   "#FinsUp"
+  ],
+  "2": [
+   "#BillsMafia"
+  ],
+  "6": [
+   "#DallasCowboys"
+  ],
+  "21": [
+   "#FlyEaglesFly"
+  ],
+  "12": [
+   "#ChiefsKingdom"
+  ],
+  "23": [
+   "#HereWeGo"
+  ],
+  "33": [
+   "#RavensFlock"
+  ],
+  "29": [
+   "#KeepPounding"
+  ],
+  "3": [
+   "#DaBears"
+  ],
+  "18": [
+   "#WhoDat"
+  ],
+  "9": [
+   "Pack",
+   "#GoPackGo"
+  ],
+  "26": [
+   "#GoHawks"
+  ],
+  "14": [
+   "#RamsHouse"
+  ],
+  "1": [
+   "#RiseUp"
+  ],
+  "4": [
+   "#RuleTheJungle"
+  ],
+  "5": [
+   "#DawgPound"
+  ],
+  "11": [
+   "#ForTheShoe"
+  ],
+  "28": [
+   "#HTTC"
+  ],
+  "17": [
+   "Pats"
+  ]
+ },
+ "nba": {
+  "6": [
+   "Mavs",
+   "#MFFL"
+  ],
+  "26": [
+   "#TakeNote"
+  ],
+  "2": [
+   "Celts",
+   "#DifferentHere"
+  ],
+  "9": [
+   "Dubs",
+   "#DubNation"
+  ],
+  "18": [
+   "#NewYorkForever"
+  ],
+  "7": [
+   "Nuggs",
+   "#MileHighBasketball"
+  ],
+  "4": [
+   "#BullsNation"
+  ],
+  "25": [
+   "#ThunderUp"
+  ],
+  "14": [
+   "#HEATCulture"
+  ],
+  "13": [
+   "#LakeShow"
+  ],
+  "20": [
+   "Sixers",
+   "#PhilaUnite"
+  ],
+  "1": [
+   "#TrueToAtlanta"
+  ],
+  "23": [
+   "#PorVida"
+  ],
+  "15": [
+   "Bucks",
+   "#FearTheDeer"
+  ],
+  "22": [
+   "#RipCity"
+  ],
+  "5": [
+   "Cavs",
+   "#LetEmKnow"
+  ],
+  "16": [
+   "Wolves"
+  ],
+  "29": [
+   "Grizz"
+  ],
+  "11": [
+   "#BoomBaby"
+  ]
+ },
+ "cfb": {
+  "252": [
+   "#GoCougs"
+  ],
+  "2305": [
+   "#RockChalk"
+  ],
+  "61": [
+   "#GoDawgs"
+  ],
+  "254": [
+   "#GoUtes"
+  ],
+  "2628": [
+   "#GoFrogs"
+  ],
+  "194": [
+   "#GoBucks"
+  ],
+  "130": [
+   "#GoBlue"
+  ],
+  "333": [
+   "#RollTide"
+  ],
+  "251": [
+   "#HookEm"
+  ],
+  "9": [
+   "#ForksUp"
+  ],
+  "197": [
+   "#GoPokes"
+  ]
+ },
+ "cbb": {
+  "252": [
+   "#GoCougs"
+  ],
+  "2305": [
+   "#RockChalk"
+  ],
+  "26": [
+   "#GoBruins"
+  ],
+  "251": [
+   "#HookEm"
+  ],
+  "2132": [
+   "#Bearcats"
+  ],
+  "2168": [
+   "#GoFlyers"
+  ]
+ },
+ "note_generic": "Generic nicknames (shared with other teams or ordinary words): in fan searches they only count next to the opponent's name, abbreviation or hashtag, e.g. (Jets (Chargers OR #BoltUp)), and a post must name this game after the search.",
+ "generic": {
+  "nfl": [
+   "Giants",
+   "Jets",
+   "Cardinals",
+   "Panthers",
+   "Bills",
+   "Chargers",
+   "Titans",
+   "Saints",
+   "Eagles",
+   "Chiefs",
+   "Rams",
+   "Bears",
+   "Lions",
+   "Colts",
+   "Texans",
+   "Patriots",
+   "Commanders",
+   "Broncos",
+   "Falcons",
+   "Cowboys",
+   "Pack",
+   "Bolts",
+   "Birds",
+   "Pats",
+   "Fins"
+  ],
+  "nba": [
+   "Heat",
+   "Thunder",
+   "Kings",
+   "Magic",
+   "Jazz",
+   "Suns",
+   "Nets",
+   "Rockets",
+   "Spurs",
+   "Hawks",
+   "Bulls",
+   "Warriors",
+   "Wizards",
+   "Hornets",
+   "Bucks",
+   "Wolves",
+   "Dubs",
+   "Cavs",
+   "Nuggs"
+  ],
+  "cfb": [
+   "Kansas",
+   "Washington",
+   "Miami",
+   "Texas",
+   "Florida",
+   "Georgia",
+   "Arizona",
+   "Utah",
+   "Indiana",
+   "Iowa",
+   "Michigan",
+   "Kentucky",
+   "Virginia",
+   "Colorado",
+   "Oklahoma",
+   "Missouri",
+   "Tennessee",
+   "Alabama",
+   "Illinois",
+   "Minnesota",
+   "Wisconsin",
+   "Maryland",
+   "Nebraska",
+   "Arkansas",
+   "Pittsburgh",
+   "Louisville",
+   "Cincinnati",
+   "Oregon",
+   "Auburn",
+   "Houston",
+   "Memphis",
+   "Buffalo",
+   "Toledo",
+   "Dayton",
+   "Delaware",
+   "Army",
+   "Navy",
+   "Purdue"
+  ],
+  "cbb": [
+   "Kansas",
+   "Washington",
+   "Miami",
+   "Texas",
+   "Florida",
+   "Georgia",
+   "Arizona",
+   "Utah",
+   "Indiana",
+   "Iowa",
+   "Michigan",
+   "Kentucky",
+   "Virginia",
+   "Colorado",
+   "Oklahoma",
+   "Missouri",
+   "Tennessee",
+   "Alabama",
+   "Illinois",
+   "Minnesota",
+   "Wisconsin",
+   "Maryland",
+   "Nebraska",
+   "Arkansas",
+   "Pittsburgh",
+   "Louisville",
+   "Cincinnati",
+   "Oregon",
+   "Auburn",
+   "Houston",
+   "Memphis",
+   "Buffalo",
+   "Toledo",
+   "Dayton",
+   "Delaware",
+   "Army",
+   "Navy",
+   "Purdue"
+  ]
+ }
+}

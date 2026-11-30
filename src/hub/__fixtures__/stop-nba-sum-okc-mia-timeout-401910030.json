@@ -1,0 +1,3103 @@
+{
+  "header": {
+    "id": "401910030",
+    "uid": "s:40~l:46~e:401910030",
+    "season": {
+      "year": 2027,
+      "current": true,
+      "type": 2
+    },
+    "timeValid": true,
+    "competitions": [
+      {
+        "id": "401910030",
+        "uid": "s:40~l:46~e:401910030~c:401910030",
+        "date": "2026-11-22T23:00Z",
+        "neutralSite": false,
+        "conferenceCompetition": false,
+        "boxscoreAvailable": true,
+        "commentaryAvailable": false,
+        "liveAvailable": true,
+        "shotChartAvailable": true,
+        "timeoutsAvailable": true,
+        "possessionArrowAvailable": false,
+        "onWatchESPN": false,
+        "recent": true,
+        "wallclockAvailable": true,
+        "boxscoreSource": "full",
+        "playByPlaySource": "full",
+        "competitors": [
+          {
+            "id": "14",
+            "uid": "s:40~l:46~t:14",
+            "order": 0,
+            "homeAway": "home",
+            "team": {
+              "id": "14",
+              "guid": "81e3212c-30ef-9b1b-5edb-453b13ff265a",
+              "uid": "s:40~l:46~t:14",
+              "location": "Miami",
+              "name": "Heat",
+              "abbreviation": "MIA",
+              "displayName": "Miami Heat",
+              "color": "98002e",
+              "alternateColor": "000000",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T21:17Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T21:13Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T21:18Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mia.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T21:14Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/primary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/primary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/primary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/primary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/primary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/primary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/secondary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/secondary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/secondary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/secondary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/secondary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/81e3212c-30ef-9b1b-5edb-453b13ff265a/logos/secondary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                }
+              ],
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/nba/team/_/name/mia/miami-heat",
+                  "text": "Clubhouse"
+                }
+              ]
+            },
+            "score": "109",
+            "linescores": [
+              {
+                "displayValue": "36"
+              },
+              {
+                "displayValue": "31"
+              },
+              {
+                "displayValue": "28"
+              },
+              {
+                "displayValue": "14"
+              }
+            ],
+            "record": [
+              {
+                "type": "total",
+                "summary": "9-6",
+                "displayValue": "9-6"
+              },
+              {
+                "type": "home",
+                "summary": "5-3",
+                "displayValue": "5-3"
+              },
+              {
+                "type": "vsconf",
+                "summary": "5-2",
+                "displayValue": "5-2"
+              }
+            ],
+            "timeoutsUsed": 1,
+            "timeoutsRemaining": 3,
+            "fouls": {
+              "teamFouls": 15,
+              "teamFoulsCurrent": 2,
+              "foulsToGive": 2,
+              "bonusState": "NONE"
+            },
+            "possession": false
+          },
+          {
+            "id": "25",
+            "uid": "s:40~l:46~t:25",
+            "order": 1,
+            "homeAway": "away",
+            "team": {
+              "id": "25",
+              "guid": "bd458c44-2d33-47eb-cebc-35d3d4ac595c",
+              "uid": "s:40~l:46~t:25",
+              "location": "Oklahoma City",
+              "name": "Thunder",
+              "abbreviation": "OKC",
+              "displayName": "Oklahoma City Thunder",
+              "color": "007ac1",
+              "alternateColor": "ef3b24",
+              "logos": [
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "default"
+                  ],
+                  "lastUpdated": "2024-06-25T21:17Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/okc.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T21:13Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard"
+                  ],
+                  "lastUpdated": "2024-06-25T21:18Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/okc.png",
+                  "width": 500,
+                  "height": 500,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "scoreboard",
+                    "dark"
+                  ],
+                  "lastUpdated": "2024-06-25T21:14Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/primary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/primary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/primary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/primary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/primary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/primary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "primary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/secondary_logo_on_white_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_white_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/secondary_logo_on_black_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_black_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/secondary_logo_on_primary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_primary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/secondary_logo_on_secondary_color.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_on_secondary_color"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/secondary_logo_black.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_black"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                },
+                {
+                  "href": "https://a.espncdn.com/guid/bd458c44-2d33-47eb-cebc-35d3d4ac595c/logos/secondary_logo_white.png",
+                  "width": 4096,
+                  "height": 4096,
+                  "alt": "",
+                  "rel": [
+                    "full",
+                    "secondary_logo_white"
+                  ],
+                  "lastUpdated": "2026-07-22T20:23Z"
+                }
+              ],
+              "links": [
+                {
+                  "rel": [
+                    "clubhouse",
+                    "desktop",
+                    "team"
+                  ],
+                  "href": "https://www.espn.com/nba/team/_/name/okc/oklahoma-city-thunder",
+                  "text": "Clubhouse"
+                }
+              ]
+            },
+            "score": "93",
+            "linescores": [
+              {
+                "displayValue": "24"
+              },
+              {
+                "displayValue": "30"
+              },
+              {
+                "displayValue": "26"
+              },
+              {
+                "displayValue": "13"
+              }
+            ],
+            "record": [
+              {
+                "type": "total",
+                "summary": "10-6",
+                "displayValue": "10-6"
+              },
+              {
+                "type": "road",
+                "summary": "4-5",
+                "displayValue": "4-5"
+              },
+              {
+                "type": "vsconf",
+                "summary": "7-5",
+                "displayValue": "7-5"
+              }
+            ],
+            "timeoutsUsed": 1,
+            "timeoutsRemaining": 2,
+            "fouls": {
+              "teamFouls": 16,
+              "teamFoulsCurrent": 2,
+              "foulsToGive": 2,
+              "bonusState": "NONE"
+            },
+            "possession": false
+          }
+        ],
+        "status": {
+          "displayClock": "6:52",
+          "period": 4,
+          "type": {
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
+            "state": "in",
+            "completed": false,
+            "description": "In Progress",
+            "detail": "6:52 - 4th Quarter",
+            "shortDetail": "6:52 - 4th",
+            "statusPrimary": "6:52",
+            "statusSecondary": "4th"
+          },
+          "displayPeriod": "4th"
+        },
+        "odds": [
+          {
+            "awayTeamOdds": {
+              "favorite": false,
+              "underdog": true,
+              "moneyLine": 154,
+              "spreadOdds": -106.0,
+              "open": {
+                "favorite": false,
+                "pointSpread": {
+                  "alternateDisplayValue": "+2.5",
+                  "american": "+2.5"
+                },
+                "spread": {
+                  "value": 1.86,
+                  "displayValue": "20/23",
+                  "alternateDisplayValue": "-115",
+                  "decimal": 1.86,
+                  "fraction": "20/23",
+                  "american": "-115"
+                },
+                "moneyLine": {
+                  "value": 2.17,
+                  "displayValue": "117/100",
+                  "alternateDisplayValue": "+117",
+                  "decimal": 2.17,
+                  "fraction": "117/100",
+                  "american": "+117"
+                }
+              },
+              "close": {
+                "pointSpread": {
+                  "alternateDisplayValue": "+4.5",
+                  "american": "+4.5"
+                },
+                "spread": {
+                  "value": 1.94,
+                  "displayValue": "50/53",
+                  "alternateDisplayValue": "-106",
+                  "decimal": 1.94,
+                  "fraction": "50/53",
+                  "american": "-106"
+                },
+                "moneyLine": {
+                  "value": 2.54,
+                  "displayValue": "77/50",
+                  "alternateDisplayValue": "+154",
+                  "decimal": 2.54,
+                  "fraction": "77/50",
+                  "american": "+154"
+                }
+              },
+              "current": {
+                "pointSpread": {
+                  "alternateDisplayValue": "+4.5",
+                  "american": "+4.5"
+                },
+                "spread": {
+                  "value": 1.94,
+                  "displayValue": "50/53",
+                  "alternateDisplayValue": "-106",
+                  "decimal": 1.94,
+                  "fraction": "50/53",
+                  "american": "-106"
+                },
+                "moneyLine": {
+                  "value": 2.54,
+                  "displayValue": "77/50",
+                  "alternateDisplayValue": "+154",
+                  "decimal": 2.54,
+                  "fraction": "77/50",
+                  "american": "+154"
+                }
+              },
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/25?lang=en&region=us"
+              }
+            },
+            "homeTeamOdds": {
+              "favorite": true,
+              "underdog": false,
+              "moneyLine": -184,
+              "spreadOdds": -114.0,
+              "open": {
+                "favorite": true,
+                "pointSpread": {
+                  "alternateDisplayValue": "-2.5",
+                  "american": "-2.5"
+                },
+                "spread": {
+                  "value": 1.95,
+                  "displayValue": "20/21",
+                  "alternateDisplayValue": "-105",
+                  "decimal": 1.95,
+                  "fraction": "20/21",
+                  "american": "-105"
+                },
+                "moneyLine": {
+                  "value": 1.71,
+                  "displayValue": "100/139",
+                  "alternateDisplayValue": "-139",
+                  "decimal": 1.71,
+                  "fraction": "100/139",
+                  "american": "-139"
+                }
+              },
+              "close": {
+                "pointSpread": {
+                  "alternateDisplayValue": "-4.5",
+                  "american": "-4.5"
+                },
+                "spread": {
+                  "value": 1.87,
+                  "displayValue": "50/57",
+                  "alternateDisplayValue": "-114",
+                  "decimal": 1.87,
+                  "fraction": "50/57",
+                  "american": "-114"
+                },
+                "moneyLine": {
+                  "value": 1.54,
+                  "displayValue": "25/46",
+                  "alternateDisplayValue": "-184",
+                  "decimal": 1.54,
+                  "fraction": "25/46",
+                  "american": "-184"
+                }
+              },
+              "current": {
+                "pointSpread": {
+                  "alternateDisplayValue": "-4.5",
+                  "american": "-4.5"
+                },
+                "spread": {
+                  "value": 1.87,
+                  "displayValue": "50/57",
+                  "alternateDisplayValue": "-114",
+                  "decimal": 1.87,
+                  "fraction": "50/57",
+                  "american": "-114"
+                },
+                "moneyLine": {
+                  "value": 1.54,
+                  "displayValue": "25/46",
+                  "alternateDisplayValue": "-184",
+                  "decimal": 1.54,
+                  "fraction": "25/46",
+                  "american": "-184"
+                }
+              },
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/14?lang=en&region=us"
+              }
+            },
+            "close": {
+              "over": {
+                "value": 1.89,
+                "displayValue": "25/28",
+                "alternateDisplayValue": "-112",
+                "decimal": 1.89,
+                "fraction": "25/28",
+                "american": "-112"
+              },
+              "under": {
+                "value": 1.92,
+                "displayValue": "25/27",
+                "alternateDisplayValue": "-108",
+                "decimal": 1.92,
+                "fraction": "25/27",
+                "american": "-108"
+              },
+              "total": {
+                "alternateDisplayValue": "225.5",
+                "american": "225.5"
+              }
+            },
+            "current": {
+              "over": {
+                "value": 1.89,
+                "displayValue": "25/28",
+                "alternateDisplayValue": "-112",
+                "decimal": 1.89,
+                "fraction": "25/28",
+                "american": "-112"
+              },
+              "under": {
+                "value": 1.92,
+                "displayValue": "25/27",
+                "alternateDisplayValue": "-108",
+                "decimal": 1.92,
+                "fraction": "25/27",
+                "american": "-108"
+              },
+              "total": {
+                "alternateDisplayValue": "225.5",
+                "american": "225.5"
+              }
+            },
+            "propBets": [
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "1",
+                  "name": "Total Points"
+                }
+              }
+            ]
+          },
+          {
+            "awayTeamOdds": {
+              "favorite": false,
+              "underdog": true,
+              "moneyLine": 6000,
+              "spreadOdds": -110.0,
+              "open": {
+                "favorite": false,
+                "pointSpread": {
+                  "alternateDisplayValue": "+4.5",
+                  "american": "+4.5"
+                },
+                "spread": {
+                  "value": 1.9,
+                  "displayValue": "10/11",
+                  "alternateDisplayValue": "-110",
+                  "decimal": 1.9,
+                  "fraction": "10/11",
+                  "american": "-110"
+                },
+                "moneyLine": {
+                  "value": 2.45,
+                  "displayValue": "29/20",
+                  "alternateDisplayValue": "+145",
+                  "decimal": 2.45,
+                  "fraction": "29/20",
+                  "american": "+145"
+                }
+              },
+              "current": {
+                "pointSpread": {
+                  "alternateDisplayValue": "+16.5",
+                  "american": "+16.5"
+                },
+                "spread": {
+                  "value": 1.9,
+                  "displayValue": "10/11",
+                  "alternateDisplayValue": "-110",
+                  "decimal": 1.9,
+                  "fraction": "10/11",
+                  "american": "-110"
+                },
+                "moneyLine": {
+                  "value": 61.0,
+                  "displayValue": "60/1",
+                  "alternateDisplayValue": "+6000",
+                  "decimal": 61.0,
+                  "fraction": "60/1",
+                  "american": "+6000"
+                }
+              },
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/25?lang=en&region=us"
+              }
+            },
+            "homeTeamOdds": {
+              "favorite": true,
+              "underdog": false,
+              "spreadOdds": -120.0,
+              "open": {
+                "favorite": true,
+                "pointSpread": {
+                  "alternateDisplayValue": "-4.5",
+                  "american": "-4.5"
+                },
+                "spread": {
+                  "value": 1.83,
+                  "displayValue": "5/6",
+                  "alternateDisplayValue": "-120",
+                  "decimal": 1.83,
+                  "fraction": "5/6",
+                  "american": "-120"
+                },
+                "moneyLine": {
+                  "value": 1.51,
+                  "displayValue": "20/39",
+                  "alternateDisplayValue": "-195",
+                  "decimal": 1.51,
+                  "fraction": "20/39",
+                  "american": "-195"
+                }
+              },
+              "current": {
+                "pointSpread": {
+                  "alternateDisplayValue": "-16.5",
+                  "american": "-16.5"
+                },
+                "spread": {
+                  "value": 1.83,
+                  "displayValue": "5/6",
+                  "alternateDisplayValue": "-120",
+                  "decimal": 1.83,
+                  "fraction": "5/6",
+                  "american": "-120"
+                }
+              },
+              "team": {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/14?lang=en&region=us"
+              }
+            },
+            "current": {
+              "over": {
+                "value": 1.9,
+                "displayValue": "10/11",
+                "alternateDisplayValue": "-110",
+                "decimal": 1.9,
+                "fraction": "10/11",
+                "american": "-110"
+              },
+              "under": {
+                "value": 1.83,
+                "displayValue": "5/6",
+                "alternateDisplayValue": "-120",
+                "decimal": 1.83,
+                "fraction": "5/6",
+                "american": "-120"
+              },
+              "total": {
+                "alternateDisplayValue": "233.5",
+                "american": "233.5"
+              }
+            },
+            "propBets": [
+              {
+                "type": {
+                  "id": "84",
+                  "name": "4th Quarter Total"
+                }
+              },
+              {
+                "type": {
+                  "id": "84",
+                  "name": "4th Quarter Total"
+                }
+              },
+              {
+                "type": {
+                  "id": "85",
+                  "name": "4th Quarter Moneyline"
+                }
+              },
+              {
+                "type": {
+                  "id": "85",
+                  "name": "4th Quarter Moneyline"
+                }
+              },
+              {
+                "type": {
+                  "id": "86",
+                  "name": "4th Quarter Spread"
+                }
+              },
+              {
+                "type": {
+                  "id": "86",
+                  "name": "4th Quarter Spread"
+                }
+              },
+              {
+                "type": {
+                  "id": "92",
+                  "name": "To Record a Double Double"
+                }
+              },
+              {
+                "type": {
+                  "id": "92",
+                  "name": "To Record a Double Double"
+                }
+              },
+              {
+                "type": {
+                  "id": "98",
+                  "name": "Team Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "98",
+                  "name": "Team Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "98",
+                  "name": "Team Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "98",
+                  "name": "Team Total Points"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              },
+              {
+                "type": {
+                  "id": "218",
+                  "name": "Points Milestones"
+                }
+              }
+            ]
+          }
+        ],
+        "broadcasts": [
+          {
+            "type": {
+              "id": "1",
+              "shortName": "TV"
+            },
+            "market": {
+              "id": "3",
+              "type": "Away"
+            },
+            "media": {
+              "shortName": "KSBI"
+            },
+            "lang": "en",
+            "region": "us",
+            "isNational": false
+          },
+          {
+            "type": {
+              "id": "4",
+              "shortName": "Streaming"
+            },
+            "market": {
+              "id": "3",
+              "type": "Away"
+            },
+            "media": {
+              "shortName": "Thunder App"
+            },
+            "lang": "en",
+            "region": "us",
+            "isNational": false
+          }
+        ],
+        "series": [
+          {
+            "type": "season",
+            "title": "Regular Season Series",
+            "description": "Regular Season Series",
+            "summary": "",
+            "completed": false,
+            "totalCompetitions": 2,
+            "competitors": [
+              {
+                "id": "14",
+                "uid": "s:40~l:46~t:14",
+                "wins": 0,
+                "ties": 0,
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/14?lang=en&region=us"
+                }
+              },
+              {
+                "id": "25",
+                "uid": "s:40~l:46~t:25",
+                "wins": 0,
+                "ties": 0,
+                "team": {
+                  "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/25?lang=en&region=us"
+                }
+              }
+            ],
+            "events": [
+              {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/events/401910030?lang=en&region=us",
+                "id": "401910030"
+              },
+              {
+                "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/events/401910233?lang=en&region=us",
+                "id": "401910233"
+              }
+            ],
+            "startDate": "2026-11-22T23:00Z"
+          }
+        ],
+        "boxscoreMinutes": true
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "live",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nba/game?gameId=401910030",
+        "text": "Gamecast",
+        "shortText": "Gamecast",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "boxscore",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nba/boxscore/_/gameId/401910030",
+        "text": "Box Score",
+        "shortText": "Box Score",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "pbp",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nba/playbyplay/_/gameId/401910030",
+        "text": "Play-by-Play",
+        "shortText": "Play-by-Play",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "teamstats",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nba/matchup?gameId=401910030",
+        "text": "Team Stats",
+        "shortText": "Team Stats",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "videos",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nba/video?gameId=401910030",
+        "text": "Videos",
+        "shortText": "Videos",
+        "isExternal": false,
+        "isPremium": false
+      },
+      {
+        "rel": [
+          "odds",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/nba/odds/_/gameId/401910030",
+        "text": "Odds",
+        "shortText": "Odds",
+        "isExternal": false,
+        "isPremium": false
+      }
+    ],
+    "league": {
+      "id": "46",
+      "uid": "s:40~l:46",
+      "name": "National Basketball Association",
+      "abbreviation": "NBA",
+      "shortName": "NBA",
+      "slug": "nba",
+      "isTournament": false,
+      "links": [
+        {
+          "rel": [
+            "index",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "index",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46",
+          "text": "Index"
+        },
+        {
+          "rel": [
+            "schedule",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/schedule",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "schedule",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=scores",
+          "text": "Schedule"
+        },
+        {
+          "rel": [
+            "standings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "standings",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=standings",
+          "text": "Standings"
+        },
+        {
+          "rel": [
+            "rankings",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/rankings",
+          "text": "Rankings"
+        },
+        {
+          "rel": [
+            "rankings",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=rankings",
+          "text": "Rankings"
+        },
+        {
+          "rel": [
+            "scores",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/scoreboard",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "scores",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=scores",
+          "text": "Scores"
+        },
+        {
+          "rel": [
+            "stats",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "stats",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=stats",
+          "text": "Stats"
+        },
+        {
+          "rel": [
+            "teams",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/teams",
+          "text": "Teams"
+        },
+        {
+          "rel": [
+            "athletes",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/players",
+          "text": "Players"
+        },
+        {
+          "rel": [
+            "injuries",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/injuries",
+          "text": "Injuries"
+        },
+        {
+          "rel": [
+            "odds",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/odds",
+          "text": "Odds"
+        },
+        {
+          "rel": [
+            "odds",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=odds",
+          "text": "Odds"
+        },
+        {
+          "rel": [
+            "playoff-bracket",
+            "desktop",
+            "league"
+          ],
+          "href": "https://www.espn.com/nba/playoff-bracket",
+          "text": "Bracket"
+        },
+        {
+          "rel": [
+            "playoff-bracket",
+            "sportscenter",
+            "app",
+            "league"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:46&section=bracket",
+          "text": "Bracket"
+        }
+      ],
+      "logos": [
+        {
+          "href": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
+          "rel": [
+            "full",
+            "default"
+          ]
+        },
+        {
+          "href": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500-dark/nba.png&w=500&h=500&transparent=true",
+          "rel": [
+            "full",
+            "dark"
+          ]
+        }
+      ]
+    }
+  },
+  "plays": [
+    {
+      "id": "401910030527",
+      "sequenceNumber": "527",
+      "type": {
+        "id": "137",
+        "text": "Turnaround Fade Away Jump Shot"
+      },
+      "text": "Simone Fontecchio makes 9-foot two point shot",
+      "awayScore": 80,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:47"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "3899664"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:04Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 19,
+        "y": 7
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030528",
+      "sequenceNumber": "528",
+      "type": {
+        "id": "92",
+        "text": "Jump Shot"
+      },
+      "text": "Josh Dix makes 31-foot three point jumper (Bennett Stirtz assists)",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:36"
+      },
+      "scoringPlay": true,
+      "scoreValue": 3,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "5105800"
+          }
+        },
+        {
+          "athlete": {
+            "id": "5241364"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:15Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 44,
+        "y": 25
+      },
+      "pointsAttempted": 3,
+      "shortDescription": "+3 Points"
+    },
+    {
+      "id": "401910030530",
+      "sequenceNumber": "530",
+      "type": {
+        "id": "92",
+        "text": "Jump Shot"
+      },
+      "text": "Myron Gardner misses 26-foot three point jumper",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:22"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4431772"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:30Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 47,
+        "y": 15
+      },
+      "pointsAttempted": 3,
+      "shortDescription": "Missed 3PT"
+    },
+    {
+      "id": "401910030531",
+      "sequenceNumber": "531",
+      "type": {
+        "id": "155",
+        "text": "Defensive Rebound"
+      },
+      "text": "Micah Peavy defensive rebound",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:22"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4432185"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:32Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 47,
+        "y": 15
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Rebound"
+    },
+    {
+      "id": "401910030532",
+      "sequenceNumber": "532",
+      "type": {
+        "id": "92",
+        "text": "Jump Shot"
+      },
+      "text": "Josh Dix misses 23-foot three point jumper",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:09"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "5105800"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:43Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 1,
+        "y": 1
+      },
+      "pointsAttempted": 3,
+      "shortDescription": "Missed 3PT"
+    },
+    {
+      "id": "401910030533",
+      "sequenceNumber": "533",
+      "type": {
+        "id": "155",
+        "text": "Defensive Rebound"
+      },
+      "text": "Bam Adebayo defensive rebound",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "10:09"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4066261"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:45Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 1,
+        "y": 1
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Rebound"
+    },
+    {
+      "id": "401910030534",
+      "sequenceNumber": "534",
+      "type": {
+        "id": "44",
+        "text": "Shooting Foul"
+      },
+      "text": "Micah Peavy shooting foul",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:59"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4432185"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:52Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 27,
+        "y": 8
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Foul"
+    },
+    {
+      "id": "401910030536",
+      "sequenceNumber": "536",
+      "type": {
+        "id": "98",
+        "text": "Free Throw - 1 of 2"
+      },
+      "text": "Davion Mitchell misses free throw 1 of 2",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:59"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4278053"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:52Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 1,
+      "shortDescription": "Missed FT"
+    },
+    {
+      "id": "401910030537",
+      "sequenceNumber": "537",
+      "type": {
+        "id": "156",
+        "text": "Offensive Rebound"
+      },
+      "text": "Heat offensive team rebound",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:59"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "wallclock": "2026-11-23T00:55:52Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Rebound"
+    },
+    {
+      "id": "401910030538",
+      "sequenceNumber": "538",
+      "type": {
+        "id": "99",
+        "text": "Free Throw - 2 of 2"
+      },
+      "text": "Davion Mitchell makes free throw 2 of 2",
+      "awayScore": 83,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:59"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4278053"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:56:44Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 1,
+      "shortDescription": "+1 Point"
+    },
+    {
+      "id": "401910030541",
+      "sequenceNumber": "541",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Brooks Barnhizer enters the game for Kenrich Williams",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:59"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4684208"
+          }
+        },
+        {
+          "athlete": {
+            "id": "3133626"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:53Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030542",
+      "sequenceNumber": "542",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Nique Clifford enters the game for Jared McCain",
+      "awayScore": 83,
+      "homeScore": 100,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:59"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4702384"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4683778"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:55:53Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030543",
+      "sequenceNumber": "543",
+      "type": {
+        "id": "131",
+        "text": "Pullup Jump Shot"
+      },
+      "text": "Micah Peavy makes 7-foot pullup jump shot (Bennett Stirtz assists)",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:48"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4432185"
+          }
+        },
+        {
+          "athlete": {
+            "id": "5241364"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:56:57Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 24,
+        "y": 8
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030545",
+      "sequenceNumber": "545",
+      "type": {
+        "id": "92",
+        "text": "Jump Shot"
+      },
+      "text": "Simone Fontecchio misses 23-foot three point jumper",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:38"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "3899664"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:07Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 10,
+        "y": 19
+      },
+      "pointsAttempted": 3,
+      "shortDescription": "Missed 3PT"
+    },
+    {
+      "id": "401910030546",
+      "sequenceNumber": "546",
+      "type": {
+        "id": "156",
+        "text": "Offensive Rebound"
+      },
+      "text": "Bam Adebayo offensive rebound",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:38"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4066261"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:09Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 10,
+        "y": 19
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Rebound"
+    },
+    {
+      "id": "401910030547",
+      "sequenceNumber": "547",
+      "type": {
+        "id": "92",
+        "text": "Jump Shot"
+      },
+      "text": "Myron Gardner misses 23-foot three point jumper",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:28"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4431772"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:17Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 7,
+        "y": 15
+      },
+      "pointsAttempted": 3,
+      "shortDescription": "Missed 3PT"
+    },
+    {
+      "id": "401910030548",
+      "sequenceNumber": "548",
+      "type": {
+        "id": "155",
+        "text": "Defensive Rebound"
+      },
+      "text": "Josh Dix defensive rebound",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:28"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "5105800"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:20Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 7,
+        "y": 15
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Rebound"
+    },
+    {
+      "id": "401910030549",
+      "sequenceNumber": "549",
+      "type": {
+        "id": "109",
+        "text": "Running Layup Shot"
+      },
+      "text": "Bam Adebayo blocks Nique Clifford 's 2-foot running layup",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:19"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4702384"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4066261"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:26Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 26,
+        "y": 2
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "Missed FG"
+    },
+    {
+      "id": "401910030550",
+      "sequenceNumber": "550",
+      "type": {
+        "id": "156",
+        "text": "Offensive Rebound"
+      },
+      "text": "Thunder offensive team rebound",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:19"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "wallclock": "2026-11-23T00:57:26Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 26,
+        "y": 2
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Rebound"
+    },
+    {
+      "id": "401910030553",
+      "sequenceNumber": "553",
+      "type": {
+        "id": "16",
+        "text": "Full Timeout"
+      },
+      "text": "Thunder Full timeout",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:19"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "wallclock": "2026-11-23T00:57:26Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Timeout"
+    },
+    {
+      "id": "401910030556",
+      "sequenceNumber": "556",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Jared McCain enters the game for Brooks Barnhizer",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:19"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4683778"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4684208"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:26Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030557",
+      "sequenceNumber": "557",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Isaiah Hartenstein enters the game for Nique Clifford",
+      "awayScore": 85,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:19"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4222252"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4702384"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T00:57:26Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030558",
+      "sequenceNumber": "558",
+      "type": {
+        "id": "144",
+        "text": "Driving Floating Jump Shot"
+      },
+      "text": "Micah Peavy makes 6-foot driving floating jump shot (Josh Dix assists)",
+      "awayScore": 87,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "9:10"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4432185"
+          }
+        },
+        {
+          "athlete": {
+            "id": "5105800"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:00:54Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 25,
+        "y": 7
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030560",
+      "sequenceNumber": "560",
+      "type": {
+        "id": "44",
+        "text": "Shooting Foul"
+      },
+      "text": "Jared McCain shooting foul",
+      "awayScore": 87,
+      "homeScore": 101,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:51"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4683778"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:01:13Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 21,
+        "y": 1
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Foul"
+    },
+    {
+      "id": "401910030562",
+      "sequenceNumber": "562",
+      "type": {
+        "id": "98",
+        "text": "Free Throw - 1 of 2"
+      },
+      "text": "Simone Fontecchio makes free throw 1 of 2",
+      "awayScore": 87,
+      "homeScore": 102,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:51"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "3899664"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:01:39Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 1,
+      "shortDescription": "+1 Point"
+    },
+    {
+      "id": "401910030563",
+      "sequenceNumber": "563",
+      "type": {
+        "id": "99",
+        "text": "Free Throw - 2 of 2"
+      },
+      "text": "Simone Fontecchio makes free throw 2 of 2",
+      "awayScore": 87,
+      "homeScore": 103,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:51"
+      },
+      "scoringPlay": true,
+      "scoreValue": 1,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "3899664"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:01:54Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 1,
+      "shortDescription": "+1 Point"
+    },
+    {
+      "id": "401910030564",
+      "sequenceNumber": "564",
+      "type": {
+        "id": "131",
+        "text": "Pullup Jump Shot"
+      },
+      "text": "Jared McCain makes 15-foot pullup jump shot (Isaiah Hartenstein assists)",
+      "awayScore": 89,
+      "homeScore": 103,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:30"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4683778"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4222252"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:18Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 10,
+        "y": 0
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030566",
+      "sequenceNumber": "566",
+      "type": {
+        "id": "110",
+        "text": "Driving Layup Shot"
+      },
+      "text": "Myron Gardner makes driving layup (Davion Mitchell assists)",
+      "awayScore": 89,
+      "homeScore": 105,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:21"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4431772"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4278053"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:26Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 26,
+        "y": 1
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030568",
+      "sequenceNumber": "568",
+      "type": {
+        "id": "62",
+        "text": "Bad Pass\nTurnover"
+      },
+      "text": "Isaiah Hartenstein bad pass\nturnover (Bam Adebayo steals)",
+      "awayScore": 89,
+      "homeScore": 105,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:12"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4222252"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4066261"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:36Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 23,
+        "y": 25
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Turnover"
+    },
+    {
+      "id": "401910030570",
+      "sequenceNumber": "570",
+      "type": {
+        "id": "109",
+        "text": "Running Layup Shot"
+      },
+      "text": "Davion Mitchell makes running layup (Bam Adebayo assists)",
+      "awayScore": 89,
+      "homeScore": 107,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "8:09"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4278053"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4066261"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:39Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 25,
+        "y": 0
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030572",
+      "sequenceNumber": "572",
+      "type": {
+        "id": "45",
+        "text": "Personal Foul"
+      },
+      "text": "Simone Fontecchio personal foul",
+      "awayScore": 89,
+      "homeScore": 107,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:54"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "3899664"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:54Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 33,
+        "y": 22
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Foul"
+    },
+    {
+      "id": "401910030575",
+      "sequenceNumber": "575",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Brooks Barnhizer enters the game for Isaiah Hartenstein",
+      "awayScore": 89,
+      "homeScore": 107,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:54"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4684208"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4222252"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:54Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030577",
+      "sequenceNumber": "577",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Ryan Conwell enters the game for Davion Mitchell",
+      "awayScore": 89,
+      "homeScore": 107,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:54"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "5107157"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4278053"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:54Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030579",
+      "sequenceNumber": "579",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Nique Clifford enters the game for Jared McCain",
+      "awayScore": 89,
+      "homeScore": 107,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:54"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4702384"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4683778"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:02:54Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030580",
+      "sequenceNumber": "580",
+      "type": {
+        "id": "110",
+        "text": "Driving Layup Shot"
+      },
+      "text": "Bennett Stirtz makes driving layup",
+      "awayScore": 91,
+      "homeScore": 107,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:47"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "5241364"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:03:42Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 25,
+        "y": 1
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030581",
+      "sequenceNumber": "581",
+      "type": {
+        "id": "110",
+        "text": "Driving Layup Shot"
+      },
+      "text": "Myron Gardner makes driving layup",
+      "awayScore": 91,
+      "homeScore": 109,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:26"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4431772"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:04:03Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 25,
+        "y": 0
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030582",
+      "sequenceNumber": "582",
+      "type": {
+        "id": "45",
+        "text": "Personal Foul"
+      },
+      "text": "Bam Adebayo personal foul",
+      "awayScore": 91,
+      "homeScore": 109,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:07"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4066261"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:04:22Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": 21,
+        "y": 5
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Foul"
+    },
+    {
+      "id": "401910030586",
+      "sequenceNumber": "586",
+      "type": {
+        "id": "584",
+        "text": "Substitution"
+      },
+      "text": "Pelle Larsson enters the game for Myron Gardner",
+      "awayScore": 91,
+      "homeScore": 109,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "7:07"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4601025"
+          }
+        },
+        {
+          "athlete": {
+            "id": "4431772"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:04:22Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Substitution"
+    },
+    {
+      "id": "401910030587",
+      "sequenceNumber": "587",
+      "type": {
+        "id": "137",
+        "text": "Turnaround Fade Away Jump Shot"
+      },
+      "text": "Nique Clifford makes 15-foot two point shot",
+      "awayScore": 93,
+      "homeScore": 109,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "6:56"
+      },
+      "scoringPlay": true,
+      "scoreValue": 2,
+      "team": {
+        "id": "25"
+      },
+      "participants": [
+        {
+          "athlete": {
+            "id": "4702384"
+          }
+        }
+      ],
+      "wallclock": "2026-11-23T01:04:59Z",
+      "shootingPlay": true,
+      "coordinate": {
+        "x": 13,
+        "y": 10
+      },
+      "pointsAttempted": 2,
+      "shortDescription": "+2 Points"
+    },
+    {
+      "id": "401910030588",
+      "sequenceNumber": "588",
+      "type": {
+        "id": "16",
+        "text": "Full Timeout"
+      },
+      "text": "Heat Full timeout",
+      "awayScore": 93,
+      "homeScore": 109,
+      "period": {
+        "number": 4,
+        "displayValue": "4th Quarter"
+      },
+      "clock": {
+        "displayValue": "6:52"
+      },
+      "scoringPlay": false,
+      "scoreValue": 0,
+      "team": {
+        "id": "14"
+      },
+      "wallclock": "2026-11-23T01:05:03Z",
+      "shootingPlay": false,
+      "coordinate": {
+        "x": -214748340,
+        "y": -214748365
+      },
+      "pointsAttempted": 0,
+      "shortDescription": "Timeout"
+    }
+  ]
+}

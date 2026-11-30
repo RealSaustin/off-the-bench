@@ -1,0 +1,21 @@
+{
+  "note": "Reporters, analysts, outlets, shows and former players: never shown as fans. Fan searches add -from: for as many as fit in the query (sport list first, then all); every fan post is also checked against the full list after the search, plus a bio/name check. Add handles as you spot them (no @).",
+  "nfl": [
+    "flasportsbuzz", "RalphVacchiano", "DNVR_Broncos", "MattHarmon_BYB", "AdamJaksa", "StevieJohnson13", "JStCyrTV", "PaulKuharskyNFL", "BenCriddleShow", "KingdomSaysPod",
+    "ESPNNFL", "nflnetwork", "NFLonFOX", "NFLonCBS", "NFLonPrime", "SNFonNBC", "NFLonNBC", "br_nfl", "PFF", "PFF_NFL", "ProFootballTalk", "SInow", "CBSSportsNFL", "YahooSportsNFL", "NFL_DovKleiman", "NFLRT", "MySportsUpdate", "NFLFilms", "thecheckdown", "FootballReport", "Pro_Football_Ref",
+    "FieldYates", "MikeGarafolo", "JayGlazer", "AlbertBreer", "PSchrags", "TomPelissero", "DMRussini", "JosinaAnderson", "CharlesRobinson", "jeffdarlington", "MikeSilver", "JFowlerESPN", "MarcusSpears", "ShannonSharpe", "RGIII", "CameronWolfe", "mortreport", "Mike_Florio", "PeteKing", "SalPal", "ByJoeBuscaglia", "JoeBuscaglia", "SalSports", "omarkelly", "ArmandoSalguero", "BarryJackson", "Justin_Rogers", "DaveBirkett", "GregAuman", "JennaLaineESPN", "RickStroud", "ZacStevensDNVR", "MikeKlis", "VicTafur", "art_stapleton", "DanDuggan", "JohnShipley", "ESPNdirocco", "Jordan_Raanan", "ConnorJRogers", "BrianCostello", "RichCimini", "AdamTeicher", "nateatkins", "BrooksKubena", "ravensinsider", "JeffZrebiec", "JosephPerson", "kevin_patra", "IanRapoport"
+  ],
+  "nba": [
+    "NBAonTNT", "NBAonESPN", "NBATV", "NBAonPrime", "br_nba", "NBACentral", "LegionHoops", "TheHoopCentral", "HoopCentral", "BallIsLife", "SLAMonline", "HoHighlights", "TheNBACentral", "ClutchPointsApp", "NBA_Reddit", "StatMuse", "BBallBreakdown", "CBSSportsNBA", "YahooSportsNBA",
+    "ChrisBHaynes", "WindhorstESPN", "TheSteinLine", "WojESPN", "TimBontemps", "ZachLowe_NBA", "KendrickPerkins", "Jalenrose", "RealSkipBayless", "stephenasmith", "BillSimmons"
+  ],
+  "cfb": [
+    "ESPNCFB", "CBSSportsCFB", "CFBONFOX", "CFBONNBC", "BigTenNetwork", "SECNetwork", "ACCNetwork", "SportsCenter", "br_cfb", "PFF_College", "On3sports", "247Sports", "Rivals", "CFBHome", "CFBNation", "Brett_McMurphy", "RossDellenger", "ChrisLowESPN", "ByHeatherDinich", "ESPNMcGee", "JoelKlatt", "Kirkherbstreit", "MatthewBerryTMR", "Stewart_Mandel", "BruceFeldmanCFB"
+  ],
+  "cbb": [
+    "ESPNCBB", "CBSSportsCBB", "FOXCollegeHoops", "BigTenNetwork", "ACCNetwork", "SECNetwork", "Stadium", "br_cbb", "GoodmanHoops", "JonRothstein", "Andy_Katz", "SethDavisHoops", "JayBilas", "dickiev", "TheFieldOf68", "CBBonFOX", "HoopsHD", "KenPomeroy"
+  ],
+  "all": [
+    "espn", "SportsCenter", "BleacherReport", "TheAthletic", "CBSSports", "FOXSports", "NBCSports", "YahooSports", "barstoolsports", "overtime", "TheRinger", "USATODAYsports", "ESPNStatsInfo", "OptaAnalyst", "ClutchPoints", "Sportskeeda", "SportsIllustrated", "theScore", "PFTCommenter", "BarstoolBigCat", "PardonMyTake"
+  ]
+}

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS lines_feed (
+  league TEXT PRIMARY KEY,
+  json TEXT NOT NULL,
+  fetched_at INTEGER NOT NULL,
+  rows INTEGER NOT NULL DEFAULT 0
+);

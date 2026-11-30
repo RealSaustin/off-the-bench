@@ -1,0 +1,13 @@
+[
+ {"feature":"Home team on a back to back","outcome":"margin, points","c2025":-2.87,"t2025":-2.4,"c2026":-1.95,"t2026":-1.6,"verdict":"Same sign both seasons. The sim already charges 0.004 FG%; tested stronger values (see knob table)."},
+ {"feature":"Away team on a back to back","outcome":"margin, points","c2025":3.67,"t2025":3.2,"c2026":1.25,"t2026":1.0,"verdict":"Same sign both seasons, larger than the sim assumes. Tested (see knob table)."},
+ {"feature":"Home team third game in four nights","outcome":"margin, points","c2025":-0.72,"t2025":-0.7,"c2026":-2.21,"t2026":-2.2,"verdict":"Same sign, weak in 2025. Not shipped."},
+ {"feature":"Away travel, per 1,000 km","outcome":"margin, points","c2025":-1.48,"t2025":-1.7,"c2026":-1.12,"t2026":-1.3,"verdict":"Same sign, not significant in either season. Not shipped."},
+ {"feature":"Home court at Denver or Utah","outcome":"game total, points","c2025":7.82,"t2025":3.3,"c2026":5.49,"t2026":2.3,"verdict":"Same sign, large. Tested (see knob table)."},
+ {"feature":"Home and away scoring splits (shrunk, 12 games)","outcome":"margin, points","c2025":-0.07,"t2025":-0.2,"c2026":-0.74,"t2026":-2.0,"verdict":"Wrong sign in 2026 and nothing in 2025. Rejected."},
+ {"feature":"Head to head margin (last 4 meetings)","outcome":"margin, points","c2025":0.09,"t2025":0.6,"c2026":0.23,"t2026":1.5,"verdict":"Not significant. Rejected."},
+ {"feature":"Last 10 game margin minus season margin, home minus away","outcome":"margin, points per point","c2025":0.19,"t2025":2.7,"c2026":0.25,"t2026":3.6,"verdict":"Strongest and most consistent finding: recent form carries real signal the sim misses. Not shipped this round: it needs a game store inside the daily bake. Top item for next round."},
+ {"feature":"Last 5 game margin minus season margin","outcome":"margin, points per point","c2025":0.12,"t2025":2.7,"c2026":0.09,"t2026":1.9,"verdict":"Same sign, weaker than the last 10 version."},
+ {"feature":"First 10 games of a season","outcome":"game total, points","c2025":-6.1,"t2025":-3.6,"c2026":0.13,"t2026":0.1,"verdict":"Only one season. Rejected."},
+ {"feature":"Sim total above 220","outcome":"game total, points per point","c2025":-0.22,"t2025":-1.6,"c2026":-0.18,"t2026":-1.3,"verdict":"Same sign: sim totals are about 20% too spread. Refit moved total error by only 0.02 points out of sample. Not shipped."}
+]

@@ -1,0 +1,46 @@
+# dependencies and build
+node_modules/
+dist/
+dist-static/
+dist-*/
+build/
+.cache/
+.wrangler/
+.venv-learn/
+
+# secrets and local env (never commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.dev.vars
+
+# host / agent local state
+.herenow/
+.backup-*/
+.xtouches/
+
+# logs and archives
+logs/
+*.log
+*.tgz
+*.zip
+
+# bulky local artifacts
+audits/
+screenshots/
+userclips/
+data/injuries/
+data/nfl/raw/
+lines-worker/cache/
+scripts/props-hit-model/cache/
+scripts/xposts/work/
+
+# line data must stay out of public builds and the repo
+public/data/lines.json
+public/data/lines-*.json
+public/data/lines*.json
+**/lines.json
+
+# local secret files (never commit)
+secrets/

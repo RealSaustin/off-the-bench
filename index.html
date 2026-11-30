@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./brand/favicon-32.png?v=4" />
+    <link rel="apple-touch-icon" href="./brand/apple-touch-icon-180.png?v=4" />
+    <link rel="manifest" href="./manifest.webmanifest?v=4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OTB" />
+    <meta name="application-name" content="Off the Bench" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141414" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Off the Bench" />
+    <meta property="og:title" content="Off the Bench | live scores, sims and props" />
+    <meta property="og:description" content="Live NBA, college basketball, NFL and college football scores, plus 10,000 simulations of every game with fair odds for player and game props." />
+    <meta property="og:image" content="https://lilac-cipher-r42e.here.now/brand/og-image.jpg?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://lilac-cipher-r42e.here.now/brand/og-image.jpg?v=4" />
+    <meta name="description" content="Off the Bench: live NBA, college basketball, NFL and college football scores, plus 10,000 simulations of every NBA, college basketball and NFL game with fair odds for player and game props." />
+    <!-- App-open intro (intro-2026-11-28): first paint matches the clip's opening blue so the launch screen does not pop from black. Video/img stay hidden until a whole frame is ready. -->
+    <style>
+      html,body{background:#0065A7}
+      #otb-intro{position:fixed;inset:0;z-index:2147483000;background:#0065A7;opacity:1;transition:opacity .2s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      #otb-intro[hidden]{display:none}
+      html.otb-intro-on #root{visibility:hidden;animation:otb-root-show 0s 3.8s forwards}
+      @keyframes otb-root-show{to{visibility:visible}}
+      #otb-intro.is-out{opacity:0;pointer-events:none}
+      #otb-intro video,#otb-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;border:0;outline:0;opacity:0;visibility:hidden}
+      /* Wide / large screens (introsize-2026-11-28): cap the clip to a phone-like size, centered on #0065A7, and never upscale past the 720px native width. Phones under 600px stay full-bleed cover. */
+      @media (min-width: 600px){
+        #otb-intro video,#otb-intro img{inset:auto;top:50%;left:50%;width:min(520px,100vw,calc(100vh * 720 / 1280));height:auto;aspect-ratio:720/1280;max-height:100%;max-width:720px;transform:translate(-50%,-50%);object-fit:contain}
+      }
+      #otb-intro.is-play video{opacity:1;visibility:visible}
+      #otb-intro.is-anim .otb-intro-anim,#otb-intro.is-still .otb-intro-still{opacity:1;visibility:visible}
+      #otb-intro.is-anim video,#otb-intro.is-still video{opacity:0;visibility:hidden}
+    </style>
+    <title>Off the Bench | NBA game simulator</title>
+    <script>
+      /* Optional ?perf=1 overlay (speed2-2026-11-27). No-ops unless the query flag (or localStorage otb-perf=1) is set. */
+      (function () {
+        var on = /[?&]perf=1\b/.test(location.search)
+        try { if (localStorage.getItem('otb-perf') === '1') on = true } catch (e) {}
+        if (!on) return
+        var s = document.createElement('script')
+        s.src = './perf-overlay.js'
+        s.async = true
+        document.head.appendChild(s)
+      })()
+    </script>
+    <!-- Welcome gate cover: painted before React so a cold start cannot flash the app. Hidden once the gate is in the DOM (otb-gate-ready) or when the gate is not needed. -->
+    <style>
+      #otb-gate-cover{display:none;position:fixed;inset:0;z-index:2147482000;background:#0e0e0e}
+      html.otb-gate-on #otb-gate-cover{display:block}
+      html.otb-gate-on.otb-gate-ready #otb-gate-cover{display:none}
+      html.otb-gate-on #root{visibility:hidden}
+      html.otb-intro-on #otb-gate-cover{visibility:hidden}
+    </style>
+    <script>
+      /* Same rules as src/account/gate.ts: signed-in or guest or a deep link (reset, shared slip, any route other than home, /privacy/ /terms/) skips the cover. Local storage only; no network. */
+      (function () {
+        try {
+          var u = JSON.parse(localStorage.getItem('otb:account:v1') || 'null')
+          if (u && u.user && u.user.id) return
+          if (localStorage.getItem('otb:account:guest:v1') === '1') return
+          if (/\/(privacy|terms)(\/|$)/.test(location.pathname)) return
+          var raw = (location.hash || '').replace(/^#/, '')
+          var i = raw.indexOf('?'), path = (i >= 0 ? raw.slice(0, i) : raw) || '/', qs = (i >= 0 ? raw.slice(i + 1) : '') + '&' + (location.search || '').replace(/^\?/, '')
+          if (/(?:^|&)(reset|slip|legs|share)=/.test(qs)) return
+          var p = path.replace(/\/+$/, '') || '/'
+          if (p !== '/') return
+          document.documentElement.classList.add('otb-gate-on')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="otb-gate-cover" aria-hidden="true"></div>
+    <div id="otb-intro" hidden aria-hidden="true"><video muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="otb-intro-anim" alt="" decoding="async" /><img class="otb-intro-still" alt="" decoding="async" /></div>
+    <script>
+      /* App-open intro (intro3s-2026-11-27): every cold launch (once per session, never on in-app navigation).
+         Austin's whole animation plays (2.6 s: eyes in the dark, the flash, the raccoon on orange; the raccoon about 35 to 42% of the width),
+         then it fades out at once (0.2 s), so about 3.2 s in all. It can never hang: the fade starts by 3.4 s after this script runs
+         (gone by 3.6 s), and if the clip has not started within 1.5 s (first launch on a slow network) it gets out of the way at once.
+         The app mounts and fetches underneath the whole time. The clip is read with fetch() so the service worker can serve it from cache.
+         Autoplay blocked (iOS Low Power Mode): the same frames as an animated WebP, same length. Reduce Motion: the still pose for 1 s.
+         Tap or any key skips. Automated browsers skip it unless the URL asks (?intro=1). */
+      (function () {
+        var el = document.getElementById('otb-intro'), K = 'otb-intro-seen', seen = false
+        try { seen = sessionStorage.getItem(K) === '1'; sessionStorage.setItem(K, '1') } catch (e) {}
+        var ask = /[?&]intro=1\b/.test(location.search)
+        if (!el || seen || (navigator.webdriver && !ask)) { if (el) el.remove(); return }
+        var CLIP = 2600, CAP = 3400, START_BY = 1500, FADE = 200, t0 = Date.now()
+        var v = el.querySelector('video'), an = el.querySelector('.otb-intro-anim'), st = el.querySelector('.otb-intro-still')
+        var meta = document.querySelector('meta[name=theme-color]'), theme = meta && meta.getAttribute('content')
+        var done = false, started = false, url = '', endT = 0
+        if (meta) meta.setAttribute('content', '#0065A7')
+        el.hidden = false
+        document.documentElement.classList.add('otb-intro-on')
+        function end() {
+          if (done) return; done = true; clearTimeout(endT)
+          document.documentElement.classList.remove('otb-intro-on')
+          el.classList.add('is-out'); if (meta && theme) meta.setAttribute('content', theme)
+          try { v.pause() } catch (e) {}
+          setTimeout(function () { el.remove(); if (url) try { URL.revokeObjectURL(url) } catch (e) {} }, FADE + 20)
+        }
+        // End `ms` from now, but never past the hard cap
+        function endIn(ms) { clearTimeout(endT); endT = setTimeout(end, Math.max(0, Math.min(ms, CAP - (Date.now() - t0)))) }
+        setTimeout(end, CAP) // hard cap: the fade starts by 3.4 s, whatever happens
+        endIn(START_BY) // nothing playing yet by then: straight to the app (raised once the animation starts)
+        el.addEventListener('pointerdown', end); el.addEventListener('click', end)
+        window.addEventListener('keydown', end, { once: true })
+        // The frame around the clip matches the clip's own decoded colour (dark, then orange), sampled as it plays
+        var cv = document.createElement('canvas'); cv.width = cv.height = 1
+        function match(src) {
+          try { var x = cv.getContext('2d'); x.drawImage(src, 2, 2, 8, 8, 0, 0, 1, 1); var d = x.getImageData(0, 0, 1, 1).data; el.style.background = 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')' } catch (e) {}
+        }
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          function stillGo() { if (done) return; match(st); el.classList.add('is-still'); endIn(1000) }
+          st.onload = function () { if (st.decode) st.decode().then(stillGo).catch(stillGo); else stillGo() }
+          st.src = './intro/otb-intro-5-end.jpg'; return
+        }
+        function anim() {
+          if (done || started) return
+          function animGo() { if (done || started) return; started = true; match(an); el.classList.add('is-anim'); endIn(CLIP + 50) }
+          an.onload = function () { if (an.decode) an.decode().then(animGo).catch(animGo); else animGo() }
+          an.src = './intro/otb-intro-5.webp'
+        }
+        v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '')
+        v.addEventListener('ended', end)
+        v.addEventListener('error', anim)
+        var tick = function () { if (done) return; match(v); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(tick); else requestAnimationFrame(tick) }
+        v.addEventListener('playing', function () {
+          if (done || started) return
+          started = true; match(v); el.classList.add('is-play'); tick()
+          var left = isFinite(v.duration) && v.duration > 0 ? (v.duration - v.currentTime) * 1000 : CLIP
+          endIn(left + 100) // 'ended' normally fires first; this is the backstop
+        }, { once: true })
+        fetch('./intro/otb-intro-5.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob() }).then(function (b) {
+          if (done) return
+          url = URL.createObjectURL(b); v.src = url
+          var p; try { p = v.play() } catch (e) { anim(); return }
+          if (p && p.catch) p.catch(anim)
+        }).catch(anim)
+      })()
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

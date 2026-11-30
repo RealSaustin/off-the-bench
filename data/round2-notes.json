@@ -1,0 +1,24 @@
+{
+ "shipped": [
+  "Calibration maps for player over/under probabilities (points, rebounds, assists, threes, PTS+REB+AST). Out of sample log loss improved in both held out seasons, most for threes (0.4909 to 0.4888 and 0.4910 to 0.4876) and rebounds.",
+  "First scorer and first basket tables are now a blend of the sim, a minutes squared share of the roster, and 8% held for players outside the modeled rotation. Held out log loss 2.893 and 2.880 against 2.998 and 2.985 raw and 2.996 for a uniform guess.",
+  "Back to back shooting penalty raised from 0.004 to 0.006 FG%: win Brier 0.2195 to 0.2190 (2024-25) and 0.2132 to 0.2128 (2025-26) when tested alone. 0.008 helped 2024-25 more but did nothing in 2025-26, so it was not used.",
+  "Denver and Utah home games: both teams get a shooting bump so totals there run higher (totals miss improved in both seasons, by 0.03 and 0.05 points).",
+  "Daily line log: the bake appends ESPN game lines and any cached book prop lines to a private local file (.cache/linelog). No credits spent, nothing published.",
+  "Backtest now covers 2,442 games across two full seasons plus 53 games of 2026-27, with closing lines for 2,436 of them."
+ ],
+ "rejected": [
+  "Win probability, margin and total recalibration: no gain out of sample, so not applied.",
+  "Home and away scoring splits (shrunk toward overall and league): wrong sign in 2025-26, nothing in 2024-25.",
+  "Head to head margin: not significant in either season.",
+  "Third game in four nights, travel distance, time zones: same sign at best but weak, not shipped.",
+  "Early season totals adjustment: only appeared in one of two seasons.",
+  "Total shrink toward 220: improved total error by only 0.02 points."
+ ],
+ "next": [
+  "Recent form (last 10 games margin versus season): the clearest signal found (t 2.7 and 3.6, same sign), about 0.2 points per point of gap. Needs a game store in the daily bake.",
+  "Back to back penalty above 0.006 (0.008 helped one season only), and a travel plus rest model once more seasons are cached.",
+  "Starter share from box scores to pick the opening five, position allowed rates, usage shift when a teammate is out, and the overtime rate (sim 2.6% against 4.8% actual).",
+  "Backtest the live refresh, and test edges against prop lines once the line log has enough history."
+ ]
+}

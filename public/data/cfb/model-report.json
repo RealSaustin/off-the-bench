@@ -1,0 +1,230 @@
+{
+  "builtAt": 1794353289132,
+  "method": "Walk-forward on 350 sims per game. Profiles use only ESPN box scores from before each week (2026 uses a shrunk 2025 prior). Player lineups are usage-based, not historical depth charts. DK/ESPN lines come from the summary pickcenter when ESPN still publishes them.",
+  "n": 350,
+  "blend": {
+    "margin": 0.65,
+    "total": 0.55
+  },
+  "totalShift": 0,
+  "splits": [
+    {
+      "label": "2026 weeks 4–10 raw",
+      "games": 425,
+      "nWithLine": 425,
+      "winAcc": 0.6776470588235294,
+      "dkWinAcc": 0.7364705882352941,
+      "brier": 0.21032767346938774,
+      "marginMAE": 13.502023529411764,
+      "totalMAE": 13.941378151260487,
+      "totalBias": -1.320013445378151,
+      "ats": 0.5107398568019093,
+      "propOver": {
+        "ryds": {
+          "over": 458,
+          "n": 943
+        },
+        "ryd": {
+          "over": 901,
+          "n": 1635
+        },
+        "pyds": {
+          "over": 195,
+          "n": 488
+        }
+      }
+    },
+    {
+      "label": "2026 weeks 4–10 blended",
+      "games": 425,
+      "nWithLine": 425,
+      "winAcc": 0.7176470588235294,
+      "dkWinAcc": 0.7364705882352941,
+      "brier": 0.21032767346938774,
+      "marginMAE": 12.007343529411756,
+      "totalMAE": 12.813496806722682,
+      "totalBias": -1.0100648739495797,
+      "ats": 0.5107398568019093,
+      "propOver": {
+        "ryds": {
+          "over": 458,
+          "n": 943
+        },
+        "ryd": {
+          "over": 901,
+          "n": 1635
+        },
+        "pyds": {
+          "over": 195,
+          "n": 488
+        }
+      }
+    },
+    {
+      "label": "2026 weeks 4–7 raw (fit)",
+      "games": 250,
+      "nWithLine": 250,
+      "winAcc": 0.7,
+      "dkWinAcc": 0.752,
+      "brier": 0.1983916,
+      "marginMAE": 13.073314285714291,
+      "totalMAE": 13.40913142857142,
+      "totalBias": -0.8735200000000003,
+      "ats": 0.524390243902439,
+      "propOver": {
+        "ryds": {
+          "over": 252,
+          "n": 522
+        },
+        "ryd": {
+          "over": 491,
+          "n": 902
+        },
+        "pyds": {
+          "over": 118,
+          "n": 288
+        }
+      }
+    },
+    {
+      "label": "2026 weeks 4–7 blended (fit)",
+      "games": 250,
+      "nWithLine": 250,
+      "winAcc": 0.748,
+      "dkWinAcc": 0.752,
+      "brier": 0.1983916,
+      "marginMAE": 11.7086,
+      "totalMAE": 12.278636000000006,
+      "totalBias": -0.3402840000000002,
+      "ats": 0.524390243902439,
+      "propOver": {
+        "ryds": {
+          "over": 252,
+          "n": 522
+        },
+        "ryd": {
+          "over": 491,
+          "n": 902
+        },
+        "pyds": {
+          "over": 118,
+          "n": 288
+        }
+      }
+    },
+    {
+      "label": "2026 weeks 8–10 raw (held out)",
+      "games": 175,
+      "nWithLine": 175,
+      "winAcc": 0.6457142857142857,
+      "dkWinAcc": 0.7142857142857143,
+      "brier": 0.22737920699708453,
+      "marginMAE": 14.11446530612245,
+      "totalMAE": 14.701730612244896,
+      "totalBias": -1.957861224489798,
+      "ats": 0.4913294797687861,
+      "propOver": {
+        "pyds": {
+          "over": 77,
+          "n": 200
+        },
+        "ryd": {
+          "over": 410,
+          "n": 733
+        },
+        "ryds": {
+          "over": 206,
+          "n": 421
+        }
+      }
+    },
+    {
+      "label": "2026 weeks 8–10 blended (held out)",
+      "games": 175,
+      "nWithLine": 175,
+      "winAcc": 0.6742857142857143,
+      "dkWinAcc": 0.7142857142857143,
+      "brier": 0.22737920699708453,
+      "marginMAE": 12.434120000000005,
+      "totalMAE": 13.577583673469382,
+      "totalBias": -1.9668946938775507,
+      "ats": 0.4913294797687861,
+      "propOver": {
+        "pyds": {
+          "over": 77,
+          "n": 200
+        },
+        "ryd": {
+          "over": 410,
+          "n": 733
+        },
+        "ryds": {
+          "over": 206,
+          "n": 421
+        }
+      }
+    },
+    {
+      "label": "2025 weeks 8–15 raw (no 2024 prior)",
+      "games": 416,
+      "nWithLine": 51,
+      "winAcc": 0.6971153846153846,
+      "dkWinAcc": 0.7551020408163265,
+      "brier": 0.1936912126068376,
+      "marginMAE": 13.26629807692307,
+      "totalMAE": 14.150272435897442,
+      "totalBias": -1.3894391025641029,
+      "ats": 0.625,
+      "propOver": {
+        "pyds": {
+          "over": 234,
+          "n": 696
+        },
+        "ryds": {
+          "over": 611,
+          "n": 1211
+        },
+        "ryd": {
+          "over": 1135,
+          "n": 2427
+        }
+      }
+    },
+    {
+      "label": "2025 weeks 8–15 blended",
+      "games": 416,
+      "nWithLine": 51,
+      "winAcc": 0.7091346153846154,
+      "dkWinAcc": 0.7551020408163265,
+      "brier": 0.1936912126068376,
+      "marginMAE": 13.204991185897445,
+      "totalMAE": 14.03299439102565,
+      "totalBias": -1.4713397435897437,
+      "ats": 0.625,
+      "propOver": {
+        "pyds": {
+          "over": 234,
+          "n": 696
+        },
+        "ryds": {
+          "over": 611,
+          "n": 1211
+        },
+        "ryd": {
+          "over": 1135,
+          "n": 2427
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Brier uses the raw sim home-win probability, not the blended margin.",
+    "FCS vs FCS games are omitted. Usage-based starters can miss a late announced backup.",
+    "Coverage and college overtime are not modeled."
+  ],
+  "pick": {
+    "margin": 0.65,
+    "total": 0.55,
+    "shift": 0
+  }
+}

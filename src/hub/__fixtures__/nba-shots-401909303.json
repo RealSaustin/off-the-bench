@@ -1,0 +1,238 @@
+{
+  "id": "401909303",
+  "name": "POR@SAC",
+  "home": {
+    "id": "23",
+    "abbr": "SAC"
+  },
+  "away": {
+    "id": "22",
+    "abbr": "POR"
+  },
+  "shots": [
+    {
+      "id": "40190930330",
+      "period": 1,
+      "clock": "10:18",
+      "text": "Keegan Murray makes driving layup (Darius Acuff Jr. assists)",
+      "type": "Driving Layup Shot",
+      "scoring": true,
+      "teamId": "23",
+      "coordinate": {
+        "x": 21,
+        "y": 5
+      },
+      "side": "home"
+    },
+    {
+      "id": "4019093039",
+      "period": 1,
+      "clock": "11:22",
+      "text": "Domantas Sabonis misses 18-foot pullup jump shot",
+      "type": "Pullup Jump Shot",
+      "scoring": false,
+      "teamId": "23",
+      "coordinate": {
+        "x": 34,
+        "y": 17
+      },
+      "side": "home"
+    },
+    {
+      "id": "40190930328",
+      "period": 1,
+      "clock": "10:28",
+      "text": "Sidy Cissoko makes 24-foot three point jumper (Damian Lillard assists)",
+      "type": "Jump Shot",
+      "scoring": true,
+      "teamId": "22",
+      "coordinate": {
+        "x": 2,
+        "y": 6
+      },
+      "side": "away"
+    },
+    {
+      "id": "40190930337",
+      "period": 1,
+      "clock": "9:35",
+      "text": "Donovan Clingan misses 26-foot three point jumper",
+      "type": "Jump Shot",
+      "scoring": false,
+      "teamId": "22",
+      "coordinate": {
+        "x": 40,
+        "y": 21
+      },
+      "side": "away"
+    },
+    {
+      "id": "401909303189",
+      "period": 2,
+      "clock": "11:43",
+      "text": "Darius Acuff Jr. makes 19-foot fade away jump shot (Dylan Cardwell assists)",
+      "type": "Fade Away Jump Shot",
+      "scoring": true,
+      "teamId": "23",
+      "coordinate": {
+        "x": 33,
+        "y": 18
+      },
+      "side": "home"
+    },
+    {
+      "id": "401909303208",
+      "period": 2,
+      "clock": "10:47",
+      "text": "Darius Acuff Jr. misses 27-foot three point jumper",
+      "type": "Jump Shot",
+      "scoring": false,
+      "teamId": "23",
+      "coordinate": {
+        "x": 28,
+        "y": 28
+      },
+      "side": "home"
+    },
+    {
+      "id": "401909303225",
+      "period": 2,
+      "clock": "9:48",
+      "text": "Donovan Clingan makes 5-foot alley oop dunk (Jrue Holiday assists)",
+      "type": "Alley Oop Dunk Shot",
+      "scoring": true,
+      "teamId": "22",
+      "coordinate": {
+        "x": 28,
+        "y": 4
+      },
+      "side": "away"
+    },
+    {
+      "id": "401909303191",
+      "period": 2,
+      "clock": "11:27",
+      "text": "Scoot Henderson misses 11-foot turnaround jump shot",
+      "type": "Turnaround Jump Shot",
+      "scoring": false,
+      "teamId": "22",
+      "coordinate": {
+        "x": 15,
+        "y": 5
+      },
+      "side": "away"
+    },
+    {
+      "id": "401909303390",
+      "period": 3,
+      "clock": "10:55",
+      "text": "Zach LaVine makes 25-foot running pullup jump shot (De'Andre Hunter assists)",
+      "type": "Running Pullup Jump Shot",
+      "scoring": true,
+      "teamId": "23",
+      "coordinate": {
+        "x": 8,
+        "y": 19
+      },
+      "side": "home"
+    },
+    {
+      "id": "401909303382",
+      "period": 3,
+      "clock": "11:41",
+      "text": "Darius Acuff Jr. misses driving floating jump shot",
+      "type": "Driving Floating Jump Shot",
+      "scoring": false,
+      "teamId": "23",
+      "coordinate": {
+        "x": 22,
+        "y": 11
+      },
+      "side": "home"
+    },
+    {
+      "id": "401909303384",
+      "period": 3,
+      "clock": "11:27",
+      "text": "Damian Lillard makes 26-foot three point jumper (Donovan Clingan assists)",
+      "type": "Jump Shot",
+      "scoring": true,
+      "teamId": "22",
+      "coordinate": {
+        "x": 11,
+        "y": 22
+      },
+      "side": "away"
+    },
+    {
+      "id": "401909303388",
+      "period": 3,
+      "clock": "11:03",
+      "text": "Deni Avdija misses 25-foot three point jumper",
+      "type": "Jump Shot",
+      "scoring": false,
+      "teamId": "22",
+      "coordinate": {
+        "x": 45,
+        "y": 16
+      },
+      "side": "away"
+    },
+    {
+      "id": "401909303576",
+      "period": 4,
+      "clock": "11:07",
+      "text": "Domantas Sabonis makes driving layup (Keegan Murray assists)",
+      "type": "Driving Layup Shot",
+      "scoring": true,
+      "teamId": "23",
+      "coordinate": {
+        "x": 22,
+        "y": 8
+      },
+      "side": "home"
+    },
+    {
+      "id": "401909303571",
+      "period": 4,
+      "clock": "11:33",
+      "text": "Darius Acuff Jr. misses 15-foot pullup jump shot",
+      "type": "Pullup Jump Shot",
+      "scoring": false,
+      "teamId": "23",
+      "coordinate": {
+        "x": 25,
+        "y": 16
+      },
+      "side": "home"
+    },
+    {
+      "id": "401909303573",
+      "period": 4,
+      "clock": "11:20",
+      "text": "Jayson Kent makes 22-foot three point jumper (Jrue Holiday assists)",
+      "type": "Jump Shot",
+      "scoring": true,
+      "teamId": "22",
+      "coordinate": {
+        "x": 2,
+        "y": 1
+      },
+      "side": "away"
+    },
+    {
+      "id": "401909303627",
+      "period": 4,
+      "clock": "8:00",
+      "text": "Damian Lillard misses 21-foot pullup jump shot",
+      "type": "Pullup Jump Shot",
+      "scoring": false,
+      "teamId": "22",
+      "coordinate": {
+        "x": 9,
+        "y": 14
+      },
+      "side": "away"
+    }
+  ]
+}

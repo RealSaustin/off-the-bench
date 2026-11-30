@@ -1,0 +1,20 @@
+name = "otb-lines"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# Workers Paid: poll Unabated in scheduled(), one sport per minute, stalest first.
+# Box poller also keeps pushing until cron is verified.
+[triggers]
+crons = ["* * * * *"]
+
+[limits]
+cpu_ms = 30000
+
+[vars]
+ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "otb-push"
+database_id = "7c5ae669-cd47-49a5-abaf-78412252f3c5"
+# Secrets (never in this file): UNABATED_API_KEY, INGEST_TOKEN

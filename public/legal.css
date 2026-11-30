@@ -1,0 +1,98 @@
+/* Shared styles for the public Privacy and Terms pages. No JavaScript. */
+:root {
+  --bone: #f4f4ee;
+  --soft: #c4c0b6;
+  --mute: #98948b;
+  --brand: #0090e8;
+  --line: rgba(255, 255, 255, 0.09);
+  --bg: #161616;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 85% -8%, rgba(0,144,232, 0.07), transparent 62%),
+    var(--bg);
+  color: var(--bone);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 8px;
+}
+header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--bone);
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+header .brand:hover { text-decoration: none; color: var(--bone); }
+header .brand img { height: 36px; width: auto; display: block; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+nav a { color: var(--soft); }
+nav a[aria-current="page"] { color: var(--brand); }
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 20px 64px;
+}
+.kicker {
+  margin: 0 0 6px;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.meta { margin: 0 0 28px; color: var(--mute); font-size: 13.5px; }
+h2 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+p, li { color: var(--soft); }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding: 0 0 0 1.2em; }
+li { margin: 0 0 6px; }
+footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+  color: var(--mute);
+  font-size: 12.5px;
+  line-height: 1.55;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+@media (max-width: 480px) {
+  body { font-size: 15.5px; }
+  header { padding-top: 20px; }
+}

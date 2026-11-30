@@ -1,0 +1,1124 @@
+[
+ {
+  "label": "nfl-run",
+  "arrived": true,
+  "n": 324,
+  "p50": 16,
+  "p95": 17,
+  "max": 33,
+  "over17": 15,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 30,
+  "gaps17": 16,
+  "firstGaps": [
+   9,
+   1,
+   12,
+   29,
+   11,
+   12,
+   11,
+   9,
+   11,
+   11,
+   10,
+   9
+  ],
+  "screencastFrames": 351,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1303,
+  "refTopAfter": 1303,
+  "film": [
+   "/workspace/liveanim/fv/before-390-nfl-run-0000ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-0080ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-0160ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-0300ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-0500ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-0750ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-1050ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-1400ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-1900ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-run-2600ms.jpg"
+  ],
+  "overlap": {
+   "tagHeadMax": 559,
+   "tagHeadFrames": 325,
+   "tagBallMax": 51,
+   "wordHeadMax": 0,
+   "wordHeadFrames": 0,
+   "frames": 325,
+   "ballW": 7.2,
+   "headW": 23.7
+  },
+  "stage": {
+   "x": 12,
+   "y": 351.25,
+   "w": 366,
+   "h": 317.296875
+  },
+  "ballPath": [
+   [
+    13,
+    199,
+    494
+   ],
+   [
+    109,
+    199,
+    494
+   ],
+   [
+    205,
+    199,
+    494
+   ],
+   [
+    301,
+    199,
+    494
+   ],
+   [
+    398,
+    199,
+    494
+   ],
+   [
+    496,
+    199,
+    494
+   ],
+   [
+    590,
+    199,
+    494
+   ],
+   [
+    685,
+    199,
+    494
+   ],
+   [
+    782,
+    199,
+    494
+   ],
+   [
+    877,
+    199,
+    494
+   ],
+   [
+    973,
+    199,
+    494
+   ],
+   [
+    1069,
+    199,
+    494
+   ],
+   [
+    1165,
+    199,
+    494
+   ],
+   [
+    1261,
+    199,
+    494
+   ],
+   [
+    1357,
+    199,
+    494
+   ],
+   [
+    1454,
+    199,
+    494
+   ],
+   [
+    1549,
+    199,
+    494
+   ],
+   [
+    1645,
+    199,
+    494
+   ],
+   [
+    1741,
+    199,
+    494
+   ],
+   [
+    1837,
+    199,
+    494
+   ],
+   [
+    1933,
+    199,
+    494
+   ],
+   [
+    2029,
+    199,
+    494
+   ],
+   [
+    2126,
+    199,
+    494
+   ],
+   [
+    2221,
+    199,
+    494
+   ],
+   [
+    2317,
+    199,
+    494
+   ],
+   [
+    2413,
+    199,
+    494
+   ],
+   [
+    3581,
+    171,
+    498
+   ],
+   [
+    3677,
+    171,
+    498
+   ],
+   [
+    3774,
+    171,
+    498
+   ],
+   [
+    3870,
+    171,
+    498
+   ],
+   [
+    3965,
+    171,
+    498
+   ],
+   [
+    4061,
+    171,
+    498
+   ],
+   [
+    4157,
+    171,
+    498
+   ],
+   [
+    4253,
+    171,
+    498
+   ],
+   [
+    4349,
+    171,
+    498
+   ],
+   [
+    4445,
+    171,
+    498
+   ],
+   [
+    4541,
+    171,
+    498
+   ],
+   [
+    4637,
+    171,
+    498
+   ],
+   [
+    4733,
+    171,
+    498
+   ],
+   [
+    4829,
+    171,
+    498
+   ],
+   [
+    4925,
+    171,
+    498
+   ],
+   [
+    5021,
+    171,
+    498
+   ],
+   [
+    5117,
+    171,
+    498
+   ],
+   [
+    5214,
+    171,
+    498
+   ]
+  ]
+ },
+ {
+  "label": "nfl-td",
+  "arrived": true,
+  "n": 325,
+  "p50": 16,
+  "p95": 18,
+  "max": 28,
+  "over17": 18,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.0002,
+    "at": 2722,
+    "src": [
+     "ghx-score-block"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 25,
+  "gaps17": 2,
+  "firstGaps": [
+   9,
+   1,
+   18,
+   9,
+   1,
+   17,
+   11,
+   9,
+   8,
+   8,
+   8,
+   8
+  ],
+  "screencastFrames": 415,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1297,
+  "refTopAfter": 1462,
+  "film": [
+   "/workspace/liveanim/fv/before-390-nfl-td-0000ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-0080ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-0160ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-0300ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-0500ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-0750ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-1050ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-1400ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-1900ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-td-2600ms.jpg"
+  ],
+  "overlap": {
+   "tagHeadMax": 559,
+   "tagHeadFrames": 240,
+   "tagBallMax": 20,
+   "wordHeadMax": 559,
+   "wordHeadFrames": 86,
+   "frames": 326,
+   "ballW": 8.9,
+   "headW": 23.7
+  },
+  "stage": {
+   "x": 12,
+   "y": 351.25,
+   "w": 366,
+   "h": 317.296875
+  },
+  "ballPath": [
+   [
+    864,
+    142,
+    498
+   ],
+   [
+    961,
+    142,
+    498
+   ],
+   [
+    1056,
+    142,
+    498
+   ],
+   [
+    1152,
+    142,
+    498
+   ],
+   [
+    1248,
+    142,
+    498
+   ],
+   [
+    1344,
+    142,
+    498
+   ],
+   [
+    1440,
+    142,
+    498
+   ],
+   [
+    1536,
+    142,
+    498
+   ],
+   [
+    1634,
+    142,
+    498
+   ],
+   [
+    1728,
+    142,
+    498
+   ],
+   [
+    1824,
+    142,
+    498
+   ],
+   [
+    1920,
+    142,
+    498
+   ],
+   [
+    2016,
+    142,
+    498
+   ],
+   [
+    2112,
+    142,
+    498
+   ],
+   [
+    2208,
+    142,
+    498
+   ],
+   [
+    2304,
+    142,
+    498
+   ],
+   [
+    2400,
+    142,
+    498
+   ],
+   [
+    2496,
+    142,
+    498
+   ],
+   [
+    2592,
+    142,
+    498
+   ],
+   [
+    2688,
+    142,
+    498
+   ],
+   [
+    3840,
+    69,
+    498
+   ],
+   [
+    3936,
+    69,
+    498
+   ],
+   [
+    4032,
+    69,
+    498
+   ],
+   [
+    4129,
+    69,
+    498
+   ],
+   [
+    4224,
+    69,
+    498
+   ],
+   [
+    4320,
+    69,
+    498
+   ],
+   [
+    4416,
+    69,
+    498
+   ],
+   [
+    4512,
+    69,
+    498
+   ],
+   [
+    4608,
+    69,
+    498
+   ],
+   [
+    4704,
+    69,
+    498
+   ],
+   [
+    4800,
+    69,
+    498
+   ],
+   [
+    4896,
+    69,
+    498
+   ],
+   [
+    4992,
+    69,
+    498
+   ],
+   [
+    5088,
+    69,
+    498
+   ],
+   [
+    5184,
+    69,
+    498
+   ]
+  ]
+ },
+ {
+  "label": "nfl-pass",
+  "arrived": true,
+  "n": 326,
+  "p50": 16,
+  "p95": 17,
+  "max": 24,
+  "over17": 2,
+  "over33": 0,
+  "loaf": [],
+  "shifts": [
+   {
+    "v": 0.0099,
+    "at": 2717,
+    "src": [
+     "min-w-0",
+     "flex items-center gap-2 px-1"
+    ]
+   }
+  ],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 35,
+  "gaps17": 3,
+  "firstGaps": [
+   11,
+   1,
+   14,
+   14,
+   10,
+   13,
+   35,
+   19,
+   18,
+   17,
+   19,
+   17
+  ],
+  "screencastFrames": 375,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1304,
+  "refTopAfter": 1256,
+  "film": [
+   "/workspace/liveanim/fv/before-390-nfl-pass-0000ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-0080ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-0160ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-0300ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-0500ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-0750ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-1050ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-1400ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-1900ms.jpg",
+   "/workspace/liveanim/fv/before-390-nfl-pass-2600ms.jpg"
+  ],
+  "overlap": {
+   "tagHeadMax": 559,
+   "tagHeadFrames": 327,
+   "tagBallMax": 47,
+   "wordHeadMax": 0,
+   "wordHeadFrames": 0,
+   "frames": 327,
+   "ballW": 8.9,
+   "headW": 23.7
+  },
+  "stage": {
+   "x": 12,
+   "y": 351.25,
+   "w": 366,
+   "h": 317.296875
+  },
+  "ballPath": [
+   [
+    864,
+    217,
+    498
+   ],
+   [
+    960,
+    217,
+    498
+   ],
+   [
+    1056,
+    217,
+    498
+   ],
+   [
+    1152,
+    217,
+    498
+   ],
+   [
+    1248,
+    217,
+    498
+   ],
+   [
+    1344,
+    217,
+    498
+   ],
+   [
+    1440,
+    217,
+    498
+   ],
+   [
+    1536,
+    217,
+    498
+   ],
+   [
+    1632,
+    217,
+    498
+   ],
+   [
+    1728,
+    217,
+    498
+   ],
+   [
+    1824,
+    217,
+    498
+   ],
+   [
+    1920,
+    217,
+    498
+   ],
+   [
+    2017,
+    217,
+    498
+   ],
+   [
+    2112,
+    217,
+    498
+   ],
+   [
+    2209,
+    217,
+    498
+   ],
+   [
+    2304,
+    217,
+    498
+   ],
+   [
+    2400,
+    217,
+    498
+   ],
+   [
+    2497,
+    217,
+    498
+   ],
+   [
+    2592,
+    217,
+    498
+   ],
+   [
+    2688,
+    217,
+    498
+   ],
+   [
+    2784,
+    187,
+    494
+   ],
+   [
+    2880,
+    187,
+    494
+   ],
+   [
+    4032,
+    187,
+    494
+   ],
+   [
+    4128,
+    187,
+    494
+   ],
+   [
+    4224,
+    187,
+    494
+   ],
+   [
+    4320,
+    187,
+    494
+   ],
+   [
+    4416,
+    187,
+    494
+   ],
+   [
+    4512,
+    187,
+    494
+   ],
+   [
+    4608,
+    187,
+    494
+   ],
+   [
+    4704,
+    187,
+    494
+   ],
+   [
+    4800,
+    187,
+    494
+   ],
+   [
+    4896,
+    187,
+    494
+   ],
+   [
+    4992,
+    187,
+    494
+   ],
+   [
+    5089,
+    187,
+    494
+   ],
+   [
+    5184,
+    187,
+    494
+   ]
+  ]
+ },
+ {
+  "label": "nba-make",
+  "arrived": true,
+  "n": 325,
+  "p50": 16,
+  "p95": 18,
+  "max": 35,
+  "over17": 21,
+  "over33": 1,
+  "loaf": [],
+  "shifts": [],
+  "scrollMin": 0,
+  "scrollMax": 0,
+  "gapMax": 22,
+  "gaps17": 1,
+  "firstGaps": [
+   9,
+   1,
+   17,
+   17,
+   1,
+   16,
+   1,
+   15,
+   1,
+   15,
+   14,
+   1
+  ],
+  "screencastFrames": 407,
+  "scrollBefore": 0,
+  "scrollAfter": 0,
+  "refTopBefore": 1184,
+  "refTopAfter": 1320,
+  "film": [
+   "/workspace/liveanim/fv/before-390-nba-make-0000ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-0080ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-0160ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-0300ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-0500ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-0750ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-1050ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-1400ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-1900ms.jpg",
+   "/workspace/liveanim/fv/before-390-nba-make-2600ms.jpg"
+  ],
+  "overlap": {
+   "tagHeadMax": 599,
+   "tagHeadFrames": 321,
+   "tagBallMax": 152,
+   "wordHeadMax": 0,
+   "wordHeadFrames": 0,
+   "frames": 325,
+   "ballW": 8.9,
+   "headW": 22.3
+  },
+  "stage": {
+   "x": 12,
+   "y": 323.890625,
+   "w": 366,
+   "h": 272.3125
+  },
+  "ballPath": [
+   [
+    3,
+    73,
+    425
+   ],
+   [
+    99,
+    73,
+    425
+   ],
+   [
+    195,
+    73,
+    425
+   ],
+   [
+    292,
+    73,
+    425
+   ],
+   [
+    388,
+    73,
+    425
+   ],
+   [
+    483,
+    73,
+    425
+   ],
+   [
+    580,
+    73,
+    425
+   ],
+   [
+    676,
+    73,
+    425
+   ],
+   [
+    771,
+    73,
+    425
+   ],
+   [
+    868,
+    73,
+    425
+   ],
+   [
+    963,
+    73,
+    425
+   ],
+   [
+    1059,
+    73,
+    425
+   ],
+   [
+    1155,
+    73,
+    425
+   ],
+   [
+    1251,
+    73,
+    425
+   ],
+   [
+    1347,
+    73,
+    425
+   ],
+   [
+    1443,
+    73,
+    425
+   ],
+   [
+    1539,
+    73,
+    425
+   ],
+   [
+    1635,
+    73,
+    425
+   ],
+   [
+    1731,
+    73,
+    425
+   ],
+   [
+    1828,
+    73,
+    425
+   ],
+   [
+    1923,
+    73,
+    425
+   ],
+   [
+    2019,
+    73,
+    425
+   ],
+   [
+    2115,
+    73,
+    425
+   ],
+   [
+    2211,
+    73,
+    425
+   ],
+   [
+    2307,
+    73,
+    425
+   ],
+   [
+    2403,
+    73,
+    425
+   ],
+   [
+    2499,
+    73,
+    425
+   ],
+   [
+    2595,
+    73,
+    425
+   ],
+   [
+    2709,
+    308,
+    425
+   ],
+   [
+    2805,
+    308,
+    425
+   ],
+   [
+    2903,
+    308,
+    425
+   ],
+   [
+    2996,
+    308,
+    425
+   ],
+   [
+    3092,
+    247,
+    473
+   ],
+   [
+    3189,
+    253,
+    450
+   ],
+   [
+    3283,
+    269,
+    421
+   ],
+   [
+    3381,
+    294,
+    431
+   ],
+   [
+    3478,
+    302,
+    448
+   ],
+   [
+    3573,
+    304,
+    447
+   ],
+   [
+    3669,
+    305,
+    438
+   ],
+   [
+    3766,
+    305,
+    432
+   ],
+   [
+    3862,
+    306,
+    429
+   ],
+   [
+    3959,
+    306,
+    428
+   ],
+   [
+    4053,
+    306,
+    424
+   ],
+   [
+    4147,
+    306,
+    424
+   ],
+   [
+    4243,
+    308,
+    425
+   ],
+   [
+    4339,
+    308,
+    425
+   ],
+   [
+    4435,
+    308,
+    425
+   ],
+   [
+    4531,
+    308,
+    425
+   ],
+   [
+    4627,
+    308,
+    425
+   ],
+   [
+    4723,
+    308,
+    425
+   ],
+   [
+    4819,
+    308,
+    425
+   ],
+   [
+    4915,
+    308,
+    425
+   ],
+   [
+    5011,
+    308,
+    425
+   ],
+   [
+    5107,
+    308,
+    425
+   ],
+   [
+    5203,
+    308,
+    425
+   ]
+  ]
+ }
+]
