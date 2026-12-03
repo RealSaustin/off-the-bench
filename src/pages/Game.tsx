@@ -46,7 +46,7 @@ export default function GamePage() {
       {isFutureDay(game.tipoff) && <p data-testid="future-note" className="mt-2 max-w-3xl text-[12.5px] text-soft">A later day. The sim, props, Research hit rates and the replay use the schedule, today's injury report and each team's current projected rotation and minutes{game.lineSource === 'espn' ? ", with the early line" : ', with no posted line yet (spread and total are the sim\'s own)'}. Lines and injuries may change.</p>}
       <LiveBar gameId={game.id} />
       <NbaLineup ctx={ctx} />
-      {cur !== 'replay' && <button className="btn btn-brand mt-4 w-full" data-testid="watch-sim" onClick={() => nav(lp(`/game/${game.id}/replay`))}>Watch the sim</button>}
+      {cur !== 'replay' && <div className="mt-4"><button className="btn w-full" data-testid="watch-sim" onClick={() => nav(lp(`/game/${game.id}/replay`))}>Watch a 3D replay</button><p className="mt-1 text-center text-[11.5px] text-mute">Plays out one simulated game. It does not change the odds; lineup switches above do.</p></div>}
       <div className="mt-5"><Tabs label="Game sections" tabs={TABS.map(t => ({ id: t.id, label: t.label }))} value={cur} onChange={t => nav(lp(`/game/${game.id}/${t}`))} /></div>
       <div className="mt-3">
         {!sim ? <div className="panel flex items-center gap-3 p-6 text-soft"><Spinner />Simulating this game</div> : (

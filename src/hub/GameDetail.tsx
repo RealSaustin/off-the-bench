@@ -24,6 +24,7 @@ import { driveLive, FeedModes, GameFlowChart, MiniCourt, OnCourtStrip, PeriodJum
 import { driveGroups, driveLine, inMode, periodsOf, wpMove, type FeedMode, type WpMoveT } from './espnStyle'
 import { pairTints } from './recap'
 import { hoopsKind } from './viz'
+import { linkedTab, openingTab, statusTab } from './gameTab'
 const GameProps = lazy(() => import('../props/GameProps'))
 
 type T = GameTabId
@@ -490,7 +491,16 @@ function GameTab({ d, g, sport, sim, pre }: { d: Detail; g: HubGame; sport: Spor
   const series = useMemo(() => wpSeries(d), [d.plays, d.winProb])
   const e = pregameFor(pre, g)
   const both = g.state === 'post' && !!e && (series.length >= 4 || !!e)
-  const lead = g.state === 'pre' ? null : (
+  const simOk = sim.onSlate || g.state !== 'post' || Date.now() - new Date(g.start).getTime() < 3 * 864e5
+  const lead = g.state === 'pre' ? (simOk ? (
+    <div className="panel !rounded-[14px] flex flex-col gap-3 p-4 sm:flex-row sm:items-center" data-testid="sim-cta">
+      <div className="min-w-0 flex-1">
+        <div className="text-[15px] font-extrabold text-bone">{sim.onSlate ? 'Simulate this game' : `${SPORT_LABEL[sport]} sims`}</div>
+        <div className="text-[12.5px] text-mute">{sim.onSlate ? (isFootball(sport) ? '10,000 sims of this matchup with win chances, scores and player props.' : '10,000 sims with win chances and props. Switch players in or out and see the odds move.') : 'This game is not in today\'s sim slate. Open the sims for the games that are.'}</div>
+      </div>
+      <Link to={sim.to} className="btn btn-brand shrink-0 sm:w-auto" data-testid="sim-link">{sim.onSlate ? 'Simulate this game' : `Open ${SPORT_LABEL[sport]} sims`}</Link>
+    </div>
+  ) : null) : (
     <div className={`grid gap-4 lg:items-start ${both ? 'lg:grid-cols-2' : ''}`} data-testid="game-insights">
       {series.length >= 4 || d.plays.length > 2 ? <WinFlowPanel d={d} g={g} sport={sport} series={series} fallback={e ? <ModelWinNote e={e} g={g} /> : null} /> : e ? <ModelWinNote e={e} g={g} /> : null}
       {g.state === 'post' && e && <SimVsActualPanel e={e} g={g} />}
@@ -500,9 +510,9 @@ function GameTab({ d, g, sport, sim, pre }: { d: Detail; g: HubGame; sport: Spor
   const extras = (
     <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
       <div className="min-w-0 space-y-5">
-        {((sim.onSlate || g.state !== 'post' || Date.now() - new Date(g.start).getTime() < 3 * 864e5) || !!info.length) && (
+        {((simOk && g.state !== 'pre') || !!info.length) && (
           <div className="panel !rounded-[12px] space-y-3 p-4">
-            {(sim.onSlate || g.state !== 'post' || Date.now() - new Date(g.start).getTime() < 3 * 864e5) && <Link to={sim.to} className="btn btn-brand w-full" data-testid="sim-link">{sim.onSlate ? (g.state === 'pre' ? 'Simulate this game' : 'Open our pregame sim') : `Open ${SPORT_LABEL[sport]} sims`}</Link>}
+            {simOk && g.state !== 'pre' && <Link to={sim.to} className="btn btn-brand w-full" data-testid="sim-link">{sim.onSlate ? 'Open our pregame sim' : `Open ${SPORT_LABEL[sport]} sims`}</Link>}
             {!!info.length && <dl className="space-y-2 text-[13.5px]">{info.filter(([k]) => k !== 'TV').map(([k, v]) => <div key={k} className="flex gap-3"><dt className="w-[56px] shrink-0 text-mute">{k}</dt><dd className="min-w-0 text-soft">{v}</dd></div>)}</dl>}
           </div>
         )}
@@ -557,9 +567,12 @@ export default function GameDetail() {
   const bake = useBake()
   const pre = usePregame(sport)
   const [shareP, setShareP] = useState<{ id: string; group?: string } | null>(null)
-  const [tab, setTab] = useState<T>('feed')
-  // the tab a reader picked; a final opens on its recap until they pick another
-  const picked = useRef(false)
+  // Opening tab: one named in the link wins; otherwise pregame opens on the preview, live on Feed, final on Recap
+  const linked = linkedTab(loc.search)
+  const guess = () => (tile?.g ?? seedGame(sport, id) ?? seedGame(sport, id, { allowStale: true }))?.state
+  const [tab, setTab] = useState<T>(() => openingTab(guess(), linked))
+  // the tab a reader picked (or linked to) is never overridden by a status change
+  const picked = useRef(!!linked)
   const [sheetId, setSheetId] = useState<string | null>(null)
   const prev = useRef<Play[] | undefined>(undefined)
   const plays = d.data?.plays ?? []
@@ -573,7 +586,7 @@ export default function GameDetail() {
   // a drive or shot replay is running: new live plays do not pull the stage away
   const hold = useRef(false)
   // New game route: clear the focused play so the next effect picks the newest
-  useEffect(() => { pinned.current = false; setFocusId(null); setAnimKey(0); setCelebrate(false); setTab('feed'); picked.current = false; setSheetId(null); setShareP(null) }, [sport, id])
+  useEffect(() => { pinned.current = false; setFocusId(null); setAnimKey(0); setCelebrate(false); setTab(openingTab(guess(), linked)); picked.current = !!linked; setSheetId(null); setShareP(null) }, [sport, id])
   // Auto-animate new live plays; finals open on the newest play. Skip while the user has pinned a feed card.
   useEffect(() => {
     const newest = plays[0]?.id
@@ -592,8 +605,9 @@ export default function GameDetail() {
   // Football timeouts come only on the scoreboard row: borrow them from the board the game switcher keeps polling
   const g = withBoardTimeouts(g1)
   const st = g?.state
-  useEffect(() => { if (st === 'post' && !picked.current) setTab('recap') }, [st, sport, id])
-  const pickTab = (t: T) => { picked.current = true; setTab(t) }
+  useEffect(() => { if (st && !picked.current) setTab(statusTab(st)) }, [st, sport, id])
+  const navTab = useNavigate()
+  const pickTab = (t: T) => { picked.current = true; setTab(t); navTab({ search: `?tab=${t}` }, { replace: true, state: loc.state }) }
   // Before the summary lands: the header from the scoreboard tile the user just tapped (real ESPN data), then a recent
   // in-memory row, then the last saved row on this device. Same layout as the loaded page so the header does not flash.
   const fromMem = seedGame(sport, id)

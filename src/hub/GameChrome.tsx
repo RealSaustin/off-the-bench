@@ -197,7 +197,7 @@ export function GameChrome({ g, sport, tab, setTab, plays = [], wp, switcher }: 
   const tabs: { id: GameTabId; label: string; color?: string }[] = [
     { id: 'feed', label: 'Feed', color: '#0090e8' },
     ...(g.state !== 'pre' ? [{ id: 'recap' as const, label: 'Recap', color: '#0090e8' }] : []),
-    { id: 'game', label: 'Game', color: '#0090e8' },
+    { id: 'game', label: g.state === 'pre' ? 'Preview' : 'Game', color: '#0090e8' },
     { id: 'away', label: g.away.abbr, color: aCol && aCol !== '#f4f4ee' ? aCol : '#0090e8' },
     { id: 'home', label: g.home.abbr, color: hCol && hCol !== '#f4f4ee' ? hCol : '#0090e8' },
   ]

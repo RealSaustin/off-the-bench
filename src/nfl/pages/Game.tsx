@@ -53,7 +53,7 @@ export default function GamePage() {
       {isFutureDay(game.kickoff) && <p data-testid="future-note" className="mt-2 max-w-3xl text-[12.5px] text-soft">{s.slate && game.week > s.slate.week ? `A week ${game.week} look ahead. ` : 'A later day. '}The sim, props, Research and the field replay use the schedule, this week's depth charts and injury report and the current player profiles{game.odds ? `, with the ${s.slate && game.week > s.slate.week ? 'early ' : ''}line` : ', with no posted line yet'}{!game.weather && game.roof === 'outdoors' ? '. No forecast yet, so the weather is a mild default' : ''}. Lines and injuries may change.</p>}
       {fb().sport === 'nfl' && <GameUpdateNote sport="nfl" gameId={game.id} pending={s.pending.includes(game.id)} className="mt-3" />}
       <NflLineup gameId={game.id} />
-      {cur !== 'replay' && <button className="btn btn-brand mt-4 w-full" data-testid="watch-sim" onClick={() => nav(`/${fb().sport}/game/${game.id}/replay`)}>Watch the sim</button>}
+      {cur !== 'replay' && <div className="mt-4"><button className="btn w-full" data-testid="watch-sim" onClick={() => nav(`/${fb().sport}/game/${game.id}/replay`)}>Watch a field replay</button><p className="mt-1 text-center text-[11.5px] text-mute">Plays out one simulated game. It does not change the odds.</p></div>}
       <div className="mt-5"><Tabs label="Game sections" tabs={(fb().sport === 'cfb' ? TABS.filter(x => x.id !== 'matchup') : TABS).map(t => ({ id: t.id, label: t.label }))} value={cur} onChange={t => nav(`/${fb().sport}/game/${game.id}/${t}`)} /></div>
       <div className="mt-3">
         {!sim ? <div className="panel flex items-center gap-3 p-6 text-soft"><Spinner />Simulating this game</div> : (

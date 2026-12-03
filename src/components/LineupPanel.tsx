@@ -86,8 +86,8 @@ function Row({ r, onToggle }: { r: LineupRow; onToggle(id: string, toIn: boolean
  * A game's In/Out list for both teams: the injury report first, then the healthy players who can be switched Out. Defaults follow ESPN:
  * Questionable and Probable play, Out, Doubtful and IR do not. Every switch re runs the game's sim in the browser.
  */
-export function LineupPanel({ teams, onToggle, count, onReset, pending, note }: { teams: LineupTeam[]; onToggle(id: string, toIn: boolean): void; count: number; onReset(): void; pending?: boolean; note?: string }) {
-  const [open, setOpen] = useState(count > 0)
+export function LineupPanel({ teams, onToggle, count, onReset, pending, note, impact, defaultOpen }: { teams: LineupTeam[]; onToggle(id: string, toIn: boolean): void; count: number; onReset(): void; pending?: boolean; note?: string; impact?: React.ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(count > 0 || !!defaultOpen)
   const [all, setAll] = useState<Record<string, boolean>>({})
   const reported = teams.reduce((a, t) => a + t.report.length, 0)
   return (
@@ -100,6 +100,7 @@ export function LineupPanel({ teams, onToggle, count, onReset, pending, note }: 
         </button>
         <CustomLineupChip count={count} onReset={onReset} pending={pending} />
       </header>
+      {impact}
       {open && (
         <div className="px-3 pb-3 pt-2 sm:px-4">
           <p className="mb-2 text-[12px] leading-snug text-soft">{note ?? 'Defaults follow the injury report: Questionable plays; Out, Doubtful, IR and suspended players sit.'} Flipping a switch re runs all 10,000 sims here in your browser, and every prop, side and total updates.</p>
