@@ -7,6 +7,7 @@ import { InstallHint } from './InstallHint'
 import { AlertSettings, SportPicker } from './Alerts'
 import { AccountCard } from '../account/AccountEntry'
 import { LegalLinks } from '../account/LegalLinks'
+import { IntroToggle } from './IntroToggle'
 
 export default function More() {
   const s = lastSport()
@@ -25,6 +26,7 @@ export default function More() {
       <AlertSettings />
       <TeamPicker />
       <SportPicker />
+      <IntroToggle />
       <div className="panel overflow-hidden !rounded-[16px]" data-testid="more-list">
         {rows.map((r, i) => <Link key={r.to} to={r.to} className={`lrow flex items-center gap-3 px-3.5 py-3 hover:bg-white/[.03] ${i ? 'border-t border-white/[.06]' : ''}`}><span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-white/[.05] text-brand"><Icon name={r.icon} size={18} /></span><div className="min-w-0 flex-1"><div className="text-[15px] font-bold text-bone">{r.title}</div><div className="text-[12.5px] leading-snug text-mute">{r.sub}</div></div><span className="text-mute">›</span></Link>)}
       </div>

@@ -92,8 +92,8 @@ function signedOutLocally() {
   ls.set(KEY, null)
   ls.set(GUEST_KEY, null)
   ls.set(FRESH, null)
-  set({ user: null, sync: 'idle', syncedAt: 0, gate: true, gateMode: 'signin', sheet: null })
-  applyGateClass(true)
+  set({ user: null, sync: 'idle', syncedAt: 0, gate: false, gateMode: 'signin', sheet: null })
+  applyGateClass(false)
 }
 /** Guest path: remember on this device so the welcome screen does not return until an explicit sign-out. */
 export function continueAsGuest() {

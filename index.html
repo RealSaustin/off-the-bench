@@ -28,8 +28,6 @@
       html,body{background:#0065A7}
       #otb-intro{position:fixed;inset:0;z-index:2147483000;background:#0065A7;opacity:1;transition:opacity .2s ease;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
       #otb-intro[hidden]{display:none}
-      html.otb-intro-on #root{visibility:hidden;animation:otb-root-show 0s 3.8s forwards}
-      @keyframes otb-root-show{to{visibility:visible}}
       #otb-intro.is-out{opacity:0;pointer-events:none}
       #otb-intro video,#otb-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;border:0;outline:0;opacity:0;visibility:hidden}
       /* Wide / large screens (introsize-2026-11-28): cap the clip to a phone-like size, centered on #0065A7, and never upscale past the 720px native width. Phones under 600px stay full-bleed cover. */
@@ -53,34 +51,8 @@
         document.head.appendChild(s)
       })()
     </script>
-    <!-- Welcome gate cover: painted before React so a cold start cannot flash the app. Hidden once the gate is in the DOM (otb-gate-ready) or when the gate is not needed. -->
-    <style>
-      #otb-gate-cover{display:none;position:fixed;inset:0;z-index:2147482000;background:#0e0e0e}
-      html.otb-gate-on #otb-gate-cover{display:block}
-      html.otb-gate-on.otb-gate-ready #otb-gate-cover{display:none}
-      html.otb-gate-on #root{visibility:hidden}
-      html.otb-intro-on #otb-gate-cover{visibility:hidden}
-    </style>
-    <script>
-      /* Same rules as src/account/gate.ts: signed-in or guest or a deep link (reset, shared slip, any route other than home, /privacy/ /terms/) skips the cover. Local storage only; no network. */
-      (function () {
-        try {
-          var u = JSON.parse(localStorage.getItem('otb:account:v1') || 'null')
-          if (u && u.user && u.user.id) return
-          if (localStorage.getItem('otb:account:guest:v1') === '1') return
-          if (/\/(privacy|terms)(\/|$)/.test(location.pathname)) return
-          var raw = (location.hash || '').replace(/^#/, '')
-          var i = raw.indexOf('?'), path = (i >= 0 ? raw.slice(0, i) : raw) || '/', qs = (i >= 0 ? raw.slice(i + 1) : '') + '&' + (location.search || '').replace(/^\?/, '')
-          if (/(?:^|&)(reset|slip|legs|share)=/.test(qs)) return
-          var p = path.replace(/\/+$/, '') || '/'
-          if (p !== '/') return
-          document.documentElement.classList.add('otb-gate-on')
-        } catch (e) {}
-      })()
-    </script>
   </head>
   <body>
-    <div id="otb-gate-cover" aria-hidden="true"></div>
     <div id="otb-intro" hidden aria-hidden="true"><video muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video><img class="otb-intro-anim" alt="" decoding="async" /><img class="otb-intro-still" alt="" decoding="async" /></div>
     <script>
       /* App-open intro (intro3s-2026-11-27): every cold launch (once per session, never on in-app navigation).
@@ -93,8 +65,12 @@
       (function () {
         var el = document.getElementById('otb-intro'), K = 'otb-intro-seen', seen = false
         try { seen = sessionStorage.getItem(K) === '1'; sessionStorage.setItem(K, '1') } catch (e) {}
-        var ask = /[?&]intro=1\b/.test(location.search)
-        if (!el || seen || (navigator.webdriver && !ask)) { if (el) el.remove(); return }
+        // Opt in only (home-games-first-2026-12-03): the app opens straight to Home. The intro plays only when turned on in More
+        // (localStorage otb:intro:v1 = 1) or asked for with ?intro=1, never with Reduce Motion, and nothing is downloaded otherwise.
+        var ask = /[?&]intro=1\b/.test(location.search), on = false
+        try { on = localStorage.getItem('otb:intro:v1') === '1' } catch (e) {}
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!el || (!ask && (seen || !on || still || navigator.webdriver))) { if (el) el.remove(); return }
         var CLIP = 2600, CAP = 3400, START_BY = 1500, FADE = 200, t0 = Date.now()
         var v = el.querySelector('video'), an = el.querySelector('.otb-intro-anim'), st = el.querySelector('.otb-intro-still')
         var meta = document.querySelector('meta[name=theme-color]'), theme = meta && meta.getAttribute('content')

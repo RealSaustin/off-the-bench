@@ -6,7 +6,8 @@ const KEEP = [SHELL, STATIC, DATA]
 const BASE = new URL('./', self.location).href
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './brand/icon-192.png', './brand/icon-512.png', './brand/apple-touch-icon-180.png', './brand/favicon-32.png', './brand/wordmark-240.webp', './brand/raccoon-160.webp']
 // Intro images live in STATIC (where the fetch handler looks for images), so the Low Power Mode fallback is instant from the second launch
-const PRESTATIC = ['./intro/otb-intro-5.mp4', './intro/otb-intro-5.webp', './intro/otb-intro-5-end.jpg', './intro/otb-intro-5-poster.jpg']
+// The intro is opt in now (home-games-first-2026-12-03), so nothing of it is downloaded at install; it caches on first play instead
+const PRESTATIC = []
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

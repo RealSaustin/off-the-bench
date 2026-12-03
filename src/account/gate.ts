@@ -19,7 +19,10 @@ export function bypassGateHash(hash: string, pathname = '', search = ''): boolea
   return p !== '/'
 }
 
-export function shouldShowGate(opts: { user: boolean; guest: boolean; hash: string; pathname?: string; search?: string }): boolean {
-  if (opts.user || opts.guest) return false
-  return !bypassGateHash(opts.hash, opts.pathname, opts.search)
+/**
+ * Home opens straight away for everyone (home-games-first-2026-12-03). The welcome screen is never shown on launch;
+ * it opens only when someone taps Sign in or Create account (openGate), since nothing in the app needs an account to work.
+ */
+export function shouldShowGate(_opts: { user: boolean; guest: boolean; hash: string; pathname?: string; search?: string }): boolean {
+  return false
 }
