@@ -2659,3 +2659,9 @@ html, body { overflow-x: clip; }
 .home-pill-meta { font-size: 11px; font-weight: 700; color: #babfce; white-space: nowrap; }
 .home-pill-meta.is-live { color: #ff6b6b; }
 .home-pill .wx-chip { margin-left: 2px; }
+
+/* Home rows (home-games-first-2026-12-03): full width on phones, two columns on desktop */
+.home-row { border: 1px solid rgba(255,255,255,.07); transition: background-color .15s ease, border-color .15s ease; }
+.home-row:hover { background-color: rgba(255,255,255,.05); }
+.home-row.is-live { border-color: rgba(255, 77, 77, .30); }
+.home-filter[open] > summary { border-color: rgba(0,144,232,.45); color: #f4f4ee; }

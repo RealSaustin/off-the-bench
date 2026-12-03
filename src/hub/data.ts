@@ -46,7 +46,8 @@ export function withFreshBoards(b: Boards, now = Date.now()): Boards {
   return shareBoards(b, { games: sortGames(SPORTS.flatMap(s => bySport[s])), bySport, failed: b.failed })
 }
 
-export async function loadBoards(sports: Sport[], ymd: string | undefined, prev?: Boards, opts: BoardOpts = {}, fresh = false, now = Date.now()): Promise<Boards> {
+/** `onPartial`: on a first load (nothing on screen yet) each league is handed over as soon as it lands, so Home shows usable games league by league */
+export async function loadBoards(sports: Sport[], ymd: string | undefined, prev?: Boards, opts: BoardOpts = {}, fresh = false, now = Date.now(), onPartial?: (b: Boards) => void): Promise<Boards> {
   const nflUrl = () => typeof opts.nfl === 'number' || typeof opts.nfl === 'object' ? scoreboardUrl('nfl', undefined, opts.nfl) : opts.nfl === 'date' ? scoreboardUrl('nfl', ymd) : scoreboardUrl('nfl')
   const urlOf = (s: Sport) => s === 'nfl' ? nflUrl() : s === 'cfb' ? scoreboardUrl('cfb', undefined, opts.cfb?.week, opts.cfb?.filter) : scoreboardUrl(s, ymd)
   const jobs = sports.map(s => {
@@ -59,7 +60,18 @@ export async function loadBoards(sports: Sport[], ymd: string | undefined, prev?
     const liveKnown = prevGames.some(g => g.state === 'in') || (cached?.games ?? []).some(g => g.state === 'in')
     return { s, url, skip, fresh: fresh && (liveKnown || due) }
   })
-  const res = await Promise.allSettled(jobs.map(j => j.skip ? Promise.resolve({ skip: true as const, value: undefined as unknown }) : hubClient.getJson(j.url, { fresh: j.fresh }).then(value => ({ skip: false as const, value }))))
+  const early: Partial<Record<Sport, HubGame[]>> = {}
+  const emit = () => {
+    if (!onPartial || prev) return
+    const bySport = { nba: [], cbb: [], nfl: [], cfb: [] } as Record<Sport, HubGame[]>
+    for (const s of sports) bySport[s] = early[s] ?? []
+    const games = sortGames(sports.flatMap(s => bySport[s]))
+    if (games.length) onPartial({ games, bySport, failed: [] })
+  }
+  const res = await Promise.allSettled(jobs.map(j => j.skip ? Promise.resolve({ skip: true as const, value: undefined as unknown }) : hubClient.getJson(j.url, { fresh: j.fresh }).then(value => {
+    if (onPartial && !prev) { try { early[j.s] = sortGames(parseScoreboard(value, j.s).map(g => withFresh(g, now))); emit() } catch { /* the full pass below reports it */ } }
+    return { skip: false as const, value }
+  })))
   const bySport = { nba: [], cbb: [], nfl: [], cfb: [] } as Record<Sport, HubGame[]>
   const failed: Sport[] = []
   res.forEach((r, i) => {
@@ -139,8 +151,10 @@ export function useBoards(sports: Sport[] = SPORTS, ymd?: string, opts: BoardOpt
   const nk = typeof opts.nfl === 'object' ? `${opts.nfl.year}-${opts.nfl.type}-${opts.nfl.week}` : String(opts.nfl ?? 'week')
   const ck = opts.cfb ? `${opts.cfb.week ? `${opts.cfb.week.year}-${opts.cfb.week.type}-${opts.cfb.week.week}` : 'now'}-${opts.cfb.filter ?? 'top25'}` : ''
   const key = `${sports.join(',')}|${ymd ?? 'today'}|${nk}|${ck}`
+  const [partial, setPartial] = useState<{ key: string; b: Boards } | null>(null)
   const p = usePoll<Boards>(key, async prev => {
-    const b = await loadBoards(sports, ymd ?? ymdOf(new Date()), prev ?? lastBoards.get(key), opts, !opts.once)
+    const before = prev ?? lastBoards.get(key)
+    const b = await loadBoards(sports, ymd ?? ymdOf(new Date()), before, opts, !opts.once, Date.now(), before || getBoards<Boards>(key) ? undefined : x => setPartial({ key, b: x }))
     if (!opts.once && sports.length === SPORTS.length && (b !== prev || Date.now() - liveNow.at > 30_000)) noteLive(b)
     lastBoards.set(key, b)
     setBoards(key, b)
@@ -154,6 +168,8 @@ export function useBoards(sports: Sport[] = SPORTS, ymd?: string, opts: BoardOpt
       return env ? { value: withFreshBoards(env.data), at: env.at, stale: true } : undefined
     },
   })
+  // First open with nothing cached: show each league as it lands instead of waiting for the slowest feed. The full board replaces it.
+  if (!p.data && partial && partial.key === key) return { ...p, data: partial.b }
   return p
 }
 
