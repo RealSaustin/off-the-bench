@@ -440,11 +440,11 @@ export function PropSheet({
             <div className={`mt-2.5 grid gap-1 ${support.length >= 4 ? 'grid-cols-4' : support.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`} data-testid="support-stats">
               {support.map(s => {
                 const v = avgOrMedian(s.values, mode)
-                const show = v === null ? '—' : (s.fmt ? s.fmt(v) : (Number.isInteger(+v.toFixed(1)) ? String(Math.round(v)) : v.toFixed(1)))
+                const show = v === null ? 'n/a' : (s.fmt ? s.fmt(v) : (Number.isInteger(+v.toFixed(1)) ? String(Math.round(v)) : v.toFixed(1)))
                 return (
                   <div key={s.k} className="rounded-[10px] bg-white/[.04] px-1.5 py-2 text-center">
                     <div className="truncate text-[10.5px] font-semibold uppercase tracking-[0.04em] text-mute">{s.k}</div>
-                    <div className="num mt-0.5 text-[18px] font-extrabold text-bone">{show}</div>
+                    <div className={`num mt-0.5 font-extrabold ${v === null ? 'text-[13px] leading-[27px] text-mute' : 'text-[18px] text-bone'}`} title={v === null ? 'Unavailable for these games' : undefined} data-testid={v === null ? 'support-na' : undefined}>{show}</div>
                   </div>
                 )
               })}

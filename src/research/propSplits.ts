@@ -35,6 +35,8 @@ export interface PropSplitCtx {
   teamDates?: number[]
   /** Present only when we have enough opponent-allowed data to rank 20+ teams. */
   defBuckets?: DefBuckets | null
+  /** Football plays weekly: no rest splits (back-to-back, days off are basketball ideas) */
+  football?: boolean
 }
 
 export interface PropSplit {
@@ -108,12 +110,14 @@ export function buildPropSplits(games: SplitGame[], ctx: PropSplitCtx): PropSpli
   add(row('home', 'Venue', 'Home', sorted.filter(g => g.home), ctx, homeKnown && ctx.home === true))
   add(row('away', 'Venue', 'Away', sorted.filter(g => !g.home), ctx, homeKnown && ctx.home === false))
 
-  const dates = (ctx.teamDates && ctx.teamDates.length) ? ctx.teamDates : sorted.map(g => g.date)
-  const withRest = sorted.map(g => ({ g, d: restBefore(g.date, dates) }))
-  const rest = ctx.restDays
-  add(row('b2b', 'Rest', 'Back-to-back', withRest.filter(x => x.d === 0).map(x => x.g), ctx, rest === 0))
-  add(row('r1', 'Rest', '1 day rest', withRest.filter(x => x.d === 1).map(x => x.g), ctx, rest === 1))
-  add(row('r2', 'Rest', '2+ days rest', withRest.filter(x => x.d !== null && x.d >= 2).map(x => x.g), ctx, rest != null && rest >= 2))
+  if (!ctx.football) {
+    const dates = (ctx.teamDates && ctx.teamDates.length) ? ctx.teamDates : sorted.map(g => g.date)
+    const withRest = sorted.map(g => ({ g, d: restBefore(g.date, dates) }))
+    const rest = ctx.restDays
+    add(row('b2b', 'Rest', 'Back-to-back', withRest.filter(x => x.d === 0).map(x => x.g), ctx, rest === 0))
+    add(row('r1', 'Rest', '1 day rest', withRest.filter(x => x.d === 1).map(x => x.g), ctx, rest === 1))
+    add(row('r2', 'Rest', '2+ days rest', withRest.filter(x => x.d !== null && x.d >= 2).map(x => x.g), ctx, rest != null && rest >= 2))
+  }
 
   if (ctx.defBuckets) {
     const top = new Set(ctx.defBuckets.top10)

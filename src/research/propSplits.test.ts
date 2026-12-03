@@ -204,3 +204,16 @@ describe('buildPropSplits', () => {
     expect(groupPropSplits(splits).map(g => g.group)).toEqual(['Matchup', 'Venue', 'Rest', 'Defense', 'Recent'])
   })
 })
+
+describe('football splits', () => {
+  const games = [20261101, 20261102, 20261109].map((date, i) => ({ value: 50 + i * 10, home: i % 2 === 0, opp: 'DEN', date, season: 2026 }))
+  it('has no rest group (no Back-to-back) on football pages', () => {
+    const s = buildPropSplits(games, { line: 55.5, side: 'over', curSeason: 2026, restDays: 6, football: true })
+    expect(s.some(x => x.group === 'Rest')).toBe(false)
+    expect(s.some(x => x.label === 'Back-to-back')).toBe(false)
+  })
+  it('keeps the rest group for basketball', () => {
+    const s = buildPropSplits(games, { line: 55.5, side: 'over', curSeason: 2026, restDays: 0 })
+    expect(s.some(x => x.label === 'Back-to-back')).toBe(true)
+  })
+})

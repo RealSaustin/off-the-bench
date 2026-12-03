@@ -348,7 +348,7 @@ export default function PlayerResearch({ playerId, data, view, onView, compact =
       support={support}
       splits={propSplits}
       live={lv ? <LiveBar r={lv} line={line} side={side} label={stat.label} size="md" /> : undefined}
-      bookBoard={rl ? <BookBoard real={rl} /> : undefined}
+      bookBoard={rl ? <BookBoard real={rl} line={line} /> : undefined}
       dockExtra={<SlipButton leg={game && !avail.sits && (propsPred.ok || simSideP != null) ? () => ({
         sport: isCbb() ? 'cbb' : 'nba', gameId: game.id, tip: Date.parse(game.tipoff), pid: playerId, name: player.name, team: player.team, opp: opp ?? '', home: game.homeId === player.team,
         m: stat.id, ml: stat.label, line, side, p: propsPred.ok ? (side === 'over' ? propsPred.pOver : propsPred.pUnder) : simSideP!, src: propsPred.ok ? 'props' : 'sim',

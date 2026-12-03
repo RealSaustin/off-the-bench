@@ -292,7 +292,8 @@ function PlayerBody({ res, id, p }: { res: ResFile; id: string; p: ResPlayer }) 
     { id: 'season', label: thisLab, hit: hitRate(rows.filter(r => r.season === cur).map(st.value), line) },
     { id: 'last', label: lastLab, hit: hitRate(rows.filter(r => r.season === cur - 1).map(st.value), line) },
   ]
-  const gstat = (k: string) => last.map(r => r.stats[k] ?? 0)
+  // A stat missing from a game log is unavailable, not a 0
+  const gstat = (k: string) => last.flatMap(r => (typeof r.stats[k] === 'number' ? [r.stats[k]] : []))
   const support = (() => {
     const pos = p.pos
     if (pos === 'QB') return [{ k: 'ATT', values: gstat('passingAttempts') }, { k: 'CMP', values: gstat('completions') }, { k: 'RUSH', values: gstat('rushingAttempts') }, { k: 'INT', values: gstat('interceptions') }]
@@ -323,6 +324,7 @@ function PlayerBody({ res, id, p }: { res: ResFile; id: string; p: ResPlayer }) 
       curSeason: cur,
       teamDates: nflDates,
       defBuckets: defB,
+      football: true,
     },
   )
   const insights = (
@@ -410,7 +412,7 @@ function PlayerBody({ res, id, p }: { res: ResFile; id: string; p: ResPlayer }) 
       support={support}
       splits={propSplits}
       live={lv ? <LiveBar r={lv} line={line} side={side} label={SHORT_LBL(st.id)} size="md" /> : undefined}
-      bookBoard={rl ? <BookBoard real={rl} /> : undefined}
+      bookBoard={rl ? <BookBoard real={rl} line={line} /> : undefined}
       dockExtra={<SlipButton leg={g && (propsPred.ok || simP != null) ? () => ({
         sport: fb().sport, gameId: g.id, tip: Date.parse(g.kickoff), pid: id, name: p.name, team: p.team, opp, home: homeNow,
         m: st.id, ml: SHORT_LBL(st.id), line, side, p: propsPred.ok ? (side === 'over' ? propsPred.pOver : propsPred.pUnder) : simP!, src: propsPred.ok ? 'props' : 'sim',

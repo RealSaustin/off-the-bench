@@ -41,16 +41,17 @@ const SRC_TIP: Record<LineSrc, string> = {
 }
 
 /** Projection against the real market line, the books' prices for the shown side, and how fresh the feed is */
-export function RealStrip({ real, side: _side, proj, max: _max, links: _links = false }: { real: RealLine; side: 'over' | 'under'; proj?: number; max?: number; links?: boolean }) {
-  const edge = proj === undefined ? null : proj - real.line
+export function RealStrip({ real, side: _side, proj, max: _max, links: _links = false, line }: { real: RealLine; side: 'over' | 'under'; proj?: number; max?: number; links?: boolean; line?: number }) {
+  const at = line ?? real.line
+  const edge = proj === undefined ? null : proj - at
   const lean = edge === null || Math.abs(edge) < 0.05 ? null : edge > 0 ? 'over' : 'under'
   return (
     <span className="mt-2 block" data-testid="az-real">
       <span className="num flex items-baseline gap-2 text-[11.5px] font-semibold text-soft">
-        {edge !== null && <span data-testid="az-edge">Proj <b className="text-bone">{fmt(Math.round(proj! * 10) / 10)}</b> vs line <b className="text-bone">{fmt(real.line)}</b>{lean && <> · <span style={{ color: lean === 'over' ? C_OVER : C_UNDER }}>{lean === 'over' ? 'Over' : 'Under'} {edge! > 0 ? '+' : ''}{(Math.round(edge! * 10) / 10).toFixed(1)}</span></>}</span>}
+        {edge !== null && <span data-testid="az-edge">Proj <b className="text-bone">{fmt(Math.round(proj! * 10) / 10)}</b> vs line <b className="text-bone">{fmt(at)}</b>{lean && <> · <span style={{ color: lean === 'over' ? C_OVER : C_UNDER }}>{lean === 'over' ? 'Over' : 'Under'} {edge! > 0 ? '+' : ''}{(Math.round(edge! * 10) / 10).toFixed(1)}</span></>}</span>}
         <span className="ml-auto shrink-0 text-[10.5px] text-mute" data-testid="az-real-ago">{agoLabel(real.fetchedAt)}</span>
       </span>
-      <BookBoard real={real} />
+      <BookBoard real={real} line={at} />
     </span>
   )
 }
@@ -126,7 +127,7 @@ function PickCard({ p, active, onPick, live, sport }: { p: AzPick; active: boole
           {badges.map(b => <span key={b} className="tag">{b}</span>)}
         </span>
       )}
-      {!lean && p.real && !live && <RealStrip real={p.real} side={p.side} proj={p.simMean} max={4} />}
+      {!lean && p.real && !live && <RealStrip real={p.real} side={p.side} proj={p.simMean} max={4} line={p.line} />}
       {live ? <span className="mt-2 block"><LiveBar r={live} line={p.line} side={p.side} label={p.market.label} /></span> : p.rates && <RateStrip rates={p.rates} />}
       <span className={`flex items-center gap-2 text-[11px] text-mute ${phone ? 'mt-2' : 'mt-1.5'}`}>
         <span className="truncate">{p.team} {p.home ? 'vs' : '@'} {p.opp} · {p.when}</span>
@@ -433,7 +434,8 @@ function Profile({ prof, pick, sport, onClose, variant = 'panel', live, tip }: {
   }
   const bars = rows.map(r => ({ id: r.key, v: r.v, opp: r.opp, home: r.home, sub: fmtD(r) }))
   const support = [
-    ...(rows.some(r => r.min != null) ? [{ k: 'MIN', values: rows.map(r => r.min ?? 0) }] : []),
+    // Minutes are a basketball stat; a missing value is left out (shown as unavailable), never counted as 0
+    ...(hoops === 'hoops' && rows.some(r => r.min != null) ? [{ k: 'MIN', values: rows.flatMap(r => (r.min == null ? [] : [r.min])) }] : []),
     { k: pm.market.label, values: vals },
   ]
   const sl = (prof.league ?? sport).toLowerCase()
@@ -453,7 +455,7 @@ function Profile({ prof, pick, sport, onClose, variant = 'panel', live, tip }: {
       {real && (
         <div>
           <div className="text-[12px] font-semibold text-mute">Market</div>
-          <RealStrip real={real} side={side} proj={pm.pmf ? pmfMean(pm.pmf) : undefined} links />
+          <RealStrip real={real} side={side} proj={pm.pmf ? pmfMean(pm.pmf) : undefined} links line={line} />
         </div>
       )}
       <div>
@@ -520,7 +522,7 @@ function Profile({ prof, pick, sport, onClose, variant = 'panel', live, tip }: {
       support={support}
       splits={buildPropSplits(
         pm.rows.map(r => ({ value: r.v, home: r.home, opp: r.opp, date: r.date ?? ymdET(r.ms), season: r.season })),
-        { line, side, opp: prof.opp, home: prof.home, restDays: prof.restDays, curSeason: prof.curSeason ?? curSeason, teamDates: prof.teamDates, defBuckets: prof.defBuckets?.[pm.market.id] ?? null },
+        { line, side, opp: prof.opp, home: prof.home, restDays: prof.restDays, curSeason: prof.curSeason ?? curSeason, teamDates: prof.teamDates, defBuckets: prof.defBuckets?.[pm.market.id] ?? null, football: hoops === 'football' },
       )}
       insights={insights}
       live={lv ? <LiveBar r={lv} line={line} side={side} label={pm.market.label} size="md" /> : undefined}
