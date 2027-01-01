@@ -395,14 +395,17 @@ async function pullFast(id) {
 }
 
 // ---------- Polymarket: a second score feed that pushes, and live odds through the Worker. ESPN still has the final word on every score.
-const PMS = 'wss://sports-api.polymarket.com/ws', PMB = 'wss://ws-subscriptions-clob.polymarket.com/ws/market', pm = { ws: null, n: 0, fail: 0, next: 0, bad: 0, slug: new Map(), ord: new Map(), up: new Map(), nud: 0, res: [], r: new Map() };
+const PMS = 'wss://sports-api.polymarket.com/ws', PMB = 'wss://ws-subscriptions-clob.polymarket.com/ws/market', pm = { ws: null, n: 0, fail: 0, next: 0, bad: 0, slug: new Map(), ord: new Map(), up: new Map(), nud: 0, res: [], r: new Map(), off: /[?&]espn\b/.test(location.search) };
+{ const o = load('race', null); if (Array.isArray(o?.res)) { pm.res = o.res.filter(x => Number.isFinite(x?.d)).slice(0, 300); pm.bad = +o.bad || 0; } }
+// Only time a game while ESPN is being checked every 3 seconds, or the race would not be fair to it
+const quick = g => route.id === 'speed' || liveGame() === g.id, keep = () => save('race', { res: pm.res, bad: pm.bad });
 let soonT = 0; const redraw = () => { if (!soonT) soonT = setTimeout(() => { soonT = 0; draw(); }, 40); };
 // Who got to each score first. Both feeds need a starting score before anything counts.
 function race(k, g, t) {
   const o = k === 'es' ? 'pm' : 'es', now = Date.now(); let r = pm.r.get(g.id); if (!r) pm.r.set(g.id, r = { es: null, pm: null, w: [] }); const was = r[k]; if (k === 'pm' && was != null && t < was) { r.pm = t; r.w = r.w.filter(e => e.k !== 'pm' || e.t <= t); return; } if (was != null && t <= was) return; r[k] = t; if (was == null) return;
-  r.w = r.w.filter(e => { if (e.t > t || e.k === k) return true; if (now - e.at > 9e4) return false; pm.res.unshift({ n: `${g.away.ab} at ${g.home.ab}`, t: e.t, d: (k === 'es' ? 1 : -1) * (now - e.at) }); return false; }); if (r[o] != null && r[o] < t) r.w.push({ t, k, at: now }); pm.res.length = Math.min(pm.res.length, 300);
+  r.w = r.w.filter(e => { if (e.t > t || e.k === k) return true; if (now - e.at > 9e4 || !e.f || !quick(g)) return false; pm.res.unshift({ n: `${g.away.ab} at ${g.home.ab}`, t: e.t, d: (k === 'es' ? 1 : -1) * (now - e.at) }); return false; }); if (r[o] != null && r[o] < t) r.w.push({ t, k, at: now, f: quick(g) }); pm.res.length = Math.min(pm.res.length, 300); keep();
 }
-function shown(g) { const u = pm.up.get(g.id), a = g.away.score, h = g.home.score; if (!u || g.state !== 'in') return [a, h]; if (!pmNews(u.s, a, h)) { pm.up.delete(g.id); return [a, h]; } if (Date.now() - u.at > 25e3) { pm.up.delete(g.id); pm.bad++; return [a, h]; } return u.s; }
+function shown(g) { const u = pm.up.get(g.id), a = g.away.score, h = g.home.score; if (!u || g.state !== 'in') return [a, h]; if (!pmNews(u.s, a, h)) { pm.up.delete(g.id); return [a, h]; } if (Date.now() - u.at > 25e3) { pm.up.delete(g.id); pm.bad++; keep(); return [a, h]; } return u.s; }
 function pmMsg(m) {
   if (!m?.slug || m.ended || typeof m.score !== 'string') return; const x = m.score.match(/^(\d{1,3})-(\d{1,3})$/), g = x && pmGame(m.slug, games); if (!g) return; pm.slug.set(g.id, m.slug.toLowerCase()); if (g.state !== 'in') return;
   const o = pmOrder(+x[1], +x[2], g.away.score, g.home.score) ?? pm.ord.get(g.id); if (o == null) return; pm.ord.set(g.id, o); pm.n++; const s = o ? [+x[2], +x[1]] : [+x[1], +x[2]]; if (s[0] + s[1] <= g.away.score + g.home.score || pmNews(s, g.away.score, g.home.score)) race('pm', g, s[0] + s[1]);
@@ -411,13 +414,13 @@ function pmMsg(m) {
   if (liveGame() === g.id && Date.now() - pm.nud > 900) { pm.nud = Date.now(); pullFast(g.id).then(() => { const f = full.get(g.id); if (f?.plays?.length && route.id === g.id) { G = f; scan(); draw(); } }, () => 0); }
 }
 function pmOn() {
-  if (mode !== 'live' || document.hidden || !games.some(g => g.state === 'in')) { pm.ws?.close(); return; } if (pm.ws || pm.fail > 4 || Date.now() < pm.next) return;
+  if (pm.off || mode !== 'live' || document.hidden || !games.some(g => g.state === 'in')) { pm.ws?.close(); return; } if (pm.ws || pm.fail > 4 || Date.now() < pm.next) return;
   let w; try { w = new WebSocket(PMS); } catch { pm.fail = 9; return; } pm.ws = w; let got = 0; w.onmessage = e => { if (e.data === 'ping') { got = 1; pm.fail = 0; w.send('pong'); return; } try { const j = JSON.parse(e.data); (Array.isArray(j) ? j : [j]).forEach(pmMsg); got = 1; } catch { } }; w.onclose = () => { if (pm.ws === w) pm.ws = null; if (!got) pm.fail++; pm.next = Date.now() + 2000 * (1 + pm.fail); };
 }
 // Live odds for the game you have open
 const od = new Map(); let odFail = 0, odNext = 0, bk = null, bkKey = '';
 async function pullOdds(g) {
-  const o = od.get(g.id), t = Date.now(), live = g.state === 'in'; if (mode !== 'live' || g.state === 'post' || t < odNext || (o?.ask && t - o.ask < (live ? 4500 : 6e4))) return; const e = o || { ms: [], at: 0 }; e.ask = t; od.set(g.id, e); const S = pm.slug.has(g.id) ? [pm.slug.get(g.id)] : pmSlugs(g);
+  const o = od.get(g.id), t = Date.now(), live = g.state === 'in'; if (pm.off || mode !== 'live' || g.state === 'post' || t < odNext || (o?.ask && t - o.ask < (live ? 4500 : 6e4))) return; const e = o || { ms: [], at: 0 }; e.ask = t; od.set(g.id, e); const S = pm.slug.has(g.id) ? [pm.slug.get(g.id)] : pmSlugs(g);
   try { const j = await jget(LINES.replace(/lines\/$/, 'poly?slugs=') + S.join(',')), k = S.find(x => j.games?.[x]); odFail = 0; if (k) { e.ms = j.games[k]; e.at = Date.now(); } book(g, e); } catch { if (++odFail > 2) odNext = t + 3e5; } if (route.id === g.id) redraw();
 }
 // Prices push straight from the order book between checks
@@ -434,9 +437,9 @@ function oddsHtml(g) {
 function drawOdds(P, g) { let e = $('#od', P); if (!e) { e = document.createElement('div'); e.id = 'od'; P.prepend(e); } const o = od.get(g.id), k = at != null ? '' : (o?.at || 0) + g.state + (Date.now() - (o?.at || 0) > (g.state === 'in' ? 3e4 : 18e4) ? 'old' : ''); if (e._k === k && k) return; e._k = k; e.innerHTML = at != null ? '' : oddsHtml(g); }
 const med2 = a => a.length ? [...a].sort((x, y) => x - y)[a.length >> 1] : 0, secs = d => (Math.abs(d) / 1000).toFixed(1) + 's';
 function drawSpeed(el) {
-  if (mode !== 'live' || !games.some(g => g.state === 'in')) return html(el, '<div class="empty"><b>Needs live games</b>Open this while games are on.</div>'); const L = pm.res, W = L.filter(x => x.d > 250), E = L.filter(x => x.d < -250), lead = med2(L.map(x => x.d)), w = lead > 250 ? 'Polymarket' : lead < -250 ? 'ESPN' : '';
-  const st = pm.ws?.readyState === 1 ? pm.n ? `Connected, ${pm.ord.size} ${pm.ord.size === 1 ? 'game' : 'games'} matched` : 'Connected, waiting for a score' : pm.fail > 4 ? 'Could not connect' : 'Connecting';
-  html(el, `<div class="sp1"><b>${L.length ? w ? `${w} by ${secs(lead)}` : 'Dead even' : 'Waiting for scores'}</b><span>${L.length ? `Middle result of ${L.length} ${L.length === 1 ? 'score' : 'scores'}${L.length < 20 ? '. Give it 20 before you trust it.' : ''}` : 'Every time a team scores, both feeds get timed.'}</span></div><div class="ro"><span class="dim">Polymarket first</span><span class="b">${W.length}</span></div><div class="ro"><span class="dim">ESPN first</span><span class="b">${E.length}</span></div><div class="ro"><span class="dim">Polymarket scores ESPN never confirmed</span><span class="b">${pm.bad}</span></div><div class="ro"><span class="dim">Polymarket feed</span><span class="b">${st}</span></div>${L.length ? go2('Latest') + L.slice(0, 20).map(x => `<div class="ro"><span>${esc(x.n)} <span class="dim sm">${x.t} total</span></span><span class="b">${Math.abs(x.d) <= 250 ? 'Even' : `${x.d > 0 ? 'Polymarket' : 'ESPN'} ${secs(x.d)}`}</span></div>`).join('') : ''}<p class="fine">ESPN is checked every 3 seconds on this page, so up to 3 seconds of its delay is ours. Keep this page open while it runs.</p>`);
+  const on = mode === 'live' && games.some(g => g.state === 'in'); if (!on && !pm.res.length) return html(el, '<div class="empty"><b>Needs live games</b>The race runs by itself whenever you have a live game open.</div>'); const L = pm.res, W = L.filter(x => x.d > 250), E = L.filter(x => x.d < -250), lead = med2(L.map(x => x.d)), w = lead > 250 ? 'Polymarket' : lead < -250 ? 'ESPN' : '';
+  const st = pm.off ? 'Off' : !on ? 'No live games' : pm.ws?.readyState === 1 ? pm.n ? `Connected, ${pm.ord.size} ${pm.ord.size === 1 ? 'game' : 'games'} matched` : 'Connected, waiting for a score' : pm.fail > 4 ? 'Could not connect' : 'Connecting';
+  html(el, `<div class="sp1"><b>${L.length ? w ? `${w} by ${secs(lead)}` : 'Dead even' : 'Waiting for scores'}</b><span>${L.length ? `Middle result of ${L.length} ${L.length === 1 ? 'score' : 'scores'}${L.length < 20 ? '. Give it 20 before you trust it.' : ''}` : 'Every time a team scores, both feeds get timed.'}</span></div><div class="ro"><span class="dim">Polymarket first</span><span class="b">${W.length}</span></div><div class="ro"><span class="dim">ESPN first</span><span class="b">${E.length}</span></div><div class="ro"><span class="dim">Polymarket scores ESPN never confirmed</span><span class="b">${pm.bad}</span></div><div class="ro"><span class="dim">Polymarket feed</span><span class="b">${st}</span></div>${L.length ? go2('Latest') + L.slice(0, 20).map(x => `<div class="ro"><span>${esc(x.n)} <span class="dim sm">${x.t} total</span></span><span class="b">${Math.abs(x.d) <= 250 ? 'Even' : `${x.d > 0 ? 'Polymarket' : 'ESPN'} ${secs(x.d)}`}</span></div>`).join('') : ''}<p class="fine">ESPN is checked every 3 seconds on this page, so up to 3 seconds of its delay is ours. It also runs by itself whenever you have a live game open.</p>`);
 }
 
 // ---------- shared bits
