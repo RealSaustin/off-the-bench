@@ -1,5 +1,6 @@
 /**
- * In-Worker Unabated poll: all sports every cron tick.
+ * In-Worker Unabated poll: all sports every cron tick, one odds request at a time.
+ * Unabated allows one odds request per 5 s per key, so the four boards (and any retries) take turns.
  * Writes through the same D1 lines_feed path as POST /ingest. Box poller stays running.
  */
 import { betTypeQuery, slimBoard, mergeClosing, LEAGUES, UA_LEAGUE, type League, type UaPerson, type RosterPlayer, type EspnGame, type UaBoard, type Feed } from './slim'
@@ -22,6 +23,30 @@ const META_MS = 30 * 60_000
 const AUX_MS = 10 * 60_000
 const ODDS_MS = 90_000
 const AUX_FETCH_MS = 20_000
+/** Start to start gap between odds requests. The limit is one per 5 s, the rest is headroom. */
+export const ODDS_GAP_MS = 6_500
+/** No odds request starts later than this into a tick, so it cannot run into the next minute's requests. */
+export const ODDS_WINDOW_MS = 42_000
+
+export type Gate = () => Promise<boolean>
+/** Hands out odds request slots, spaced apart. Resolves false when the tick has no room left. */
+export function oddsGate(
+  gap = ODDS_GAP_MS,
+  window = ODDS_WINDOW_MS,
+  now: () => number = Date.now,
+  sleep: (ms: number) => Promise<unknown> = ms => new Promise(res => setTimeout(res, ms)),
+): Gate {
+  const t0 = now()
+  let next = t0
+  return async () => {
+    const at = Math.max(next, now())
+    if (at - t0 > window) return false
+    next = at + gap
+    const wait = at - now()
+    if (wait > 0) await sleep(wait)
+    return true
+  }
+}
 
 export async function ensurePollTables(db: D1Database): Promise<void> {
   await db.batch([
@@ -167,7 +192,7 @@ export async function pickStalest(db: D1Database): Promise<League> {
   return [...LEAGUES].sort((a, b) => (at.get(a) ?? 0) - (at.get(b) ?? 0))[0]
 }
 
-export async function pollSport(env: PollEnv, lg: League, ctx?: ExecutionContext): Promise<void> {
+export async function pollSport(env: PollEnv, lg: League, ctx?: ExecutionContext, gate: Gate = oddsGate()): Promise<void> {
   const meta = await loadMeta(env, lg)
   const games = await loadGames(env, lg)
   const roster = await loadRoster(env, lg)
@@ -179,6 +204,12 @@ export async function pollSport(env: PollEnv, lg: League, ctx?: ExecutionContext
   }
   let r: { status: number; body: any; err?: string } = { status: 0, body: null }
   for (let tries = 0; tries < 3; tries++) {
+    if (!(await gate())) {
+      const msg = r.err ?? 'no odds slot left this minute'
+      console.log('cron fail', lg, msg, `tries ${tries}`)
+      await record(env, lg, false, null, 0, msg)
+      return
+    }
     r = await ua(env, `/market/${UA_LEAGUE[lg]}/props/odds?${betTypeQuery(lg)}`, ODDS_MS)
     if (r.body?.success) break
     const msg = r.err ?? (r.body?.messages ?? []).join('; ').slice(0, 120)
@@ -188,7 +219,6 @@ export async function pollSport(env: PollEnv, lg: League, ctx?: ExecutionContext
       return
     }
     console.log('cron retry', lg, tries + 1, msg, `status ${r.status}`)
-    await new Promise(res => setTimeout(res, 5_000))
   }
   const now = Date.now()
   const prev = await loadPrev(env, lg)
@@ -212,10 +242,11 @@ export async function runCronTick(env: PollEnv, ctx?: ExecutionContext): Promise
     console.log('cron skip no UNABATED_API_KEY')
     return
   }
-  // Every sport on every tick so each feed stays about a minute old
+  // Every sport on every tick so each feed stays about a minute old, sharing one gate so requests never bunch up
+  const gate = oddsGate()
   await Promise.allSettled([...LEAGUES].map(async lg => {
     try {
-      await pollSport(env, lg, ctx)
+      await pollSport(env, lg, ctx, gate)
     } catch (e) {
       const msg = e instanceof Error ? `${e.name} ${e.message}`.slice(0, 200) : String(e)
       console.log('cron error', lg, msg)

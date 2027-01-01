@@ -518,6 +518,20 @@ var META_MS = 30 * 6e4;
 var AUX_MS = 10 * 6e4;
 var ODDS_MS = 9e4;
 var AUX_FETCH_MS = 2e4;
+var ODDS_GAP_MS = 6500;
+var ODDS_WINDOW_MS = 42e3;
+function oddsGate(gap = ODDS_GAP_MS, window = ODDS_WINDOW_MS, now = Date.now, sleep = (ms) => new Promise((res) => setTimeout(res, ms))) {
+  const t0 = now();
+  let next = t0;
+  return async () => {
+    const at = Math.max(next, now());
+    if (at - t0 > window) return false;
+    next = at + gap;
+    const wait = at - now();
+    if (wait > 0) await sleep(wait);
+    return true;
+  };
+}
 async function ensurePollTables(db) {
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS poll_cache (
@@ -649,12 +663,7 @@ async function record(env, lg, ok, fetchedAt, rows, error) {
     "INSERT INTO cron_runs (league, fetched_at, rows, ok, error, ran_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(league) DO UPDATE SET fetched_at = excluded.fetched_at, rows = excluded.rows, ok = excluded.ok, error = excluded.error, ran_at = excluded.ran_at"
   ).bind(lg, fetchedAt, rows, ok ? 1 : 0, error, Date.now()).run();
 }
-async function pickStalest(db) {
-  const { results } = await db.prepare("SELECT league, fetched_at FROM lines_feed").all();
-  const at = new Map((results ?? []).map((r) => [r.league, r.fetched_at]));
-  return [...LEAGUES].sort((a, b) => (at.get(a) ?? 0) - (at.get(b) ?? 0))[0];
-}
-async function pollSport(env, lg, ctx) {
+async function pollSport(env, lg, ctx, gate = oddsGate()) {
   const meta = await loadMeta(env, lg);
   const games = await loadGames(env, lg);
   const roster = await loadRoster(env, lg);
@@ -666,6 +675,12 @@ async function pollSport(env, lg, ctx) {
   }
   let r = { status: 0, body: null };
   for (let tries = 0; tries < 3; tries++) {
+    if (!await gate()) {
+      const msg2 = r.err ?? "no odds slot left this minute";
+      console.log("cron fail", lg, msg2, `tries ${tries}`);
+      await record(env, lg, false, null, 0, msg2);
+      return;
+    }
     r = await ua(env, `/market/${UA_LEAGUE[lg]}/props/odds?${betTypeQuery(lg)}`, ODDS_MS);
     if (r.body?.success) break;
     const msg = r.err ?? (r.body?.messages ?? []).join("; ").slice(0, 120);
@@ -675,7 +690,6 @@ async function pollSport(env, lg, ctx) {
       return;
     }
     console.log("cron retry", lg, tries + 1, msg, `status ${r.status}`);
-    await new Promise((res) => setTimeout(res, 5e3));
   }
   const now = Date.now();
   const prev = await loadPrev(env, lg);
@@ -698,17 +712,19 @@ async function runCronTick(env, ctx) {
     console.log("cron skip no UNABATED_API_KEY");
     return;
   }
-  const lg = await pickStalest(env.DB);
-  try {
-    await pollSport(env, lg, ctx);
-  } catch (e) {
-    const msg = e instanceof Error ? `${e.name} ${e.message}`.slice(0, 200) : String(e);
-    console.log("cron error", lg, msg);
+  const gate = oddsGate();
+  await Promise.allSettled([...LEAGUES].map(async (lg) => {
     try {
-      await record(env, lg, false, null, 0, msg);
-    } catch {
+      await pollSport(env, lg, ctx, gate);
+    } catch (e) {
+      const msg = e instanceof Error ? `${e.name} ${e.message}`.slice(0, 200) : String(e);
+      console.log("cron error", lg, msg);
+      try {
+        await record(env, lg, false, null, 0, msg);
+      } catch {
+      }
     }
-  }
+  }));
 }
 
 // src/index.ts

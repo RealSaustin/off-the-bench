@@ -2,8 +2,7 @@ name = "otb-lines"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
 workers_dev = true
-# Workers Paid: poll Unabated in scheduled(), one sport per minute, stalest first.
-# Box poller also keeps pushing until cron is verified.
+# Workers Paid: poll Unabated in scheduled(), every sport each minute, odds requests 6.5 s apart (limit is one per 5 s).
 [triggers]
 crons = ["* * * * *"]
 
