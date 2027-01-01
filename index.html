@@ -221,13 +221,13 @@ function teamAt(g, i) {
 function lineScore(g, i) { const o = []; for (let q = 0; q <= i; q++) { const p = g.plays[q]; o[p[1] - 1] = [p[3], p[4]]; } return o.map((v, k) => v ? [v[0] - (k ? o[k - 1]?.[0] || 0 : 0), v[1] - (k ? o[k - 1]?.[1] || 0 : 0)] : [0, 0]); }
 // Short title for a play, plus tags worth calling out
 function act(g, i) {
-  const p = g.plays[i], tx = p[7], k = p[10], hoops = LG[g.lg].hoops; let n = '', t = k, m;
+  const p = g.plays[i], tx = p[7], k = p[10], hoops = LG[g.lg].hoops; let n = '', t = k, m, on = '';
   if (hoops) {
-    if (m = tx.match(/^(.+?) (makes|misses) (.+?)(?: \((.+?) assists\))?\.?$/)) { n = m[1]; const w = m[3].replace(/-foot/g, ' foot').replace(/three point (jumper|pullup jump shot|shot)?/, (a, b) => 'three' + (b && /pullup/.test(b) ? ' off the dribble' : '')).replace(/two point shot/, 'jumper').trim(); t = (m[2] === 'misses' ? 'Missed ' : '') + w; if (m[4]) n += ', assist ' + m[4]; }
-    else if (m = tx.match(/^(.+?) blocks (.+?) ?'s (.+)$/)) { n = m[1]; t = 'Blocks ' + m[2]; } else if (m = tx.match(/^(.+?) ((?:offensive|defensive) rebound)/i)) { n = m[1]; t = m[2]; } else if (m = tx.match(/^([A-Z][\w.'\u2019-]*(?: (?:[A-Z][\w.'\u2019-]*|de|van|der|von|da))+) ([a-z][^(]*)/)) { n = m[1]; t = m[2].trim(); if (m = tx.match(/\(([^()]+?) steals\)/)) n += ', stolen by ' + m[1]; } else { t = tx; }
-  } else { const y = p[9]; t = /Reception/.test(k) ? `Pass, ${y} yards` : k === 'Rush' ? `Run, ${y} yards` : k === 'Pass Incompletion' ? 'Incomplete' : k === 'Passing Touchdown' ? `Touchdown, ${y} yard pass` : k === 'Rushing Touchdown' ? `Touchdown, ${y} yard run` : k === 'Sack' ? `Sack, ${Math.abs(y)} yards` : k.replace('Field Goal Good', 'Field goal is good').replace('Field Goal Missed', 'Field goal missed'); n = tx.replace(/^\(\d+:\d+\) /, ''); }
+    if (m = tx.match(/^(.+?) (makes|misses) (.+?)(?: \((.+?) assists\))?\.?$/)) { n = m[1]; const w = m[3].replace(/-foot/g, ' foot').replace(/three point step ?back (?:jump ?shot|jumper)/, 'step back three').replace(/three pointer/, 'three').replace(/step back jump ?shot/, 'step back jumper').replace(/three point (jumper|pullup jump shot|shot)?/, (a, b) => 'three' + (b && /pullup/.test(b) ? ' off the dribble' : '')).replace(/two point shot/, 'jumper').trim(); t = (m[2] === 'misses' ? 'Missed ' : '') + w; if (m[4]) n += ', assist ' + m[4]; }
+    else if (m = tx.match(/^(.+?) blocks (.+?) ?'s (.+)$/)) { n = m[1]; t = 'Blocks'; on = ' ' + m[2]; } else if (m = tx.match(/^(.+?) ((?:offensive|defensive) rebound)/i)) { n = m[1]; t = m[2]; } else if (m = tx.match(/^([A-Z][\w.'\u2019-]*(?: (?:[A-Z][\w.'\u2019-]*|de|van|der|von|da))+) ([a-z][^(]*)/)) { n = m[1]; t = m[2].trim(); if (m = tx.match(/\(([^()]+?) steals\)/)) n += ', stolen by ' + m[1]; } else { t = tx; }
+  } else { const y = p[9], yd = n => `${n} ${n === 1 ? 'yard' : 'yards'}`, go = n => n < 0 ? `loss of ${-n}` : n ? yd(n) : 'no gain'; t = /Reception/.test(k) ? `Pass, ${go(y)}` : k === 'Rush' ? `Run, ${go(y)}` : k === 'Pass Incompletion' ? 'Incomplete' : k === 'Passing Touchdown' ? `Touchdown, ${y} yard pass` : k === 'Rushing Touchdown' ? `Touchdown, ${y} yard run` : k === 'Sack' ? `Sack, loss of ${Math.abs(y)}` : k.replace('Field Goal Good', 'Field goal is good').replace('Field Goal Missed', 'Field goal missed'); n = tx.replace(/^\(\d+:\d+\) /, ''); }
   const a = i ? g.plays[i - 1] : p, d0 = a[4] - a[3], d1 = p[4] - p[3], tags = []; if (p[8] > 0) { if (!d1) tags.push('Tied'); else if (d0 * d1 <= 0 && d0 !== d1 && i) tags.push(d0 ? 'Lead change' : 'Takes the lead'); let run = 0, q = i; while (q >= 0 && !(g.plays[q][8] > 0 && g.plays[q][6] !== p[6])) { if (g.plays[q][8] > 0) run += g.plays[q][8]; q--; } if (hoops && run >= 8) tags.push(`${(p[6] ? g.home : g.away).ab} ${run} to 0 run`); }
-  if (hoops && n) t = t.toLowerCase(); t = t.replace(/\.$/, ''); return { n, t: t ? t[0].toUpperCase() + t.slice(1) : '', tags, sw: i ? p[5] - a[5] : 0 };
+  if (hoops && n) t = t.toLowerCase(); t = t.replace(/\.$/, '') + on; return { n, t: t ? t[0].toUpperCase() + t.slice(1) : '', tags, sw: i ? p[5] - a[5] : 0 };
 }
 // How badly do you need to be watching this, 0 to 1
 function heat(g) {
@@ -317,7 +317,7 @@ function pmTable(ms, g) {
   if (to) { const p = px(to); r.to = [[to.line, p[0]], [to.line, p[1]]]; }
   r.t = [ml, sp, to].filter(Boolean).map(m => m.t[0]); return ml || sp || to ? r : null;
 }
-if (typeof module !== 'undefined') module.exports = { LG, normEvent, normSummary, statsAt, frame, heat, why, when, moments, playOut, pkey, winProb, invPhi, normLog, regLen, pmGame, pmSlugs, pmOrder, pmNews, pmTable, toAm };
+if (typeof module !== 'undefined') module.exports = { LG, normEvent, normSummary, statsAt, frame, heat, why, when, moments, playOut, pkey, winProb, invPhi, normLog, regLen, act, pmGame, pmSlugs, pmOrder, pmNews, pmTable, toAm };
 
 </script>
 <script>{
