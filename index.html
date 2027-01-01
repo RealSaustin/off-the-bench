@@ -413,10 +413,13 @@ async function pullBoard() {
   const now = Date.now(), cur = ok.flatMap(r => r.value).filter(g => g.state === 'in' || Math.abs(new Date(g.date) - now) < (g.state === 'pre' ? 72 : 30) * 36e5);
   const lost = Object.keys(LG).filter((k, i) => rs[i].status !== 'fulfilled'); games = cur.concat(games.filter(g => lost.includes(g.lg))); games.forEach(lift);
 }
+const bare = {};
 async function pullGame(id, l) {
   const g = findG(id); if (!g ? !l : g.state === 'pre') return; l = g ? g.lg : l; const raw = await jget(stamp(API + LG[l].path + '/summary?event=' + id)); let f = normSummary(raw, l); const was = full.get(id);
   // ESPN's full summary can trail the fast list by a few plays, so carry those over instead of losing them
   if (was?.raw && was.plays.length > f.plays.length) { const k = LG[l].hoops ? was.raw.plays : was.raw.drives?.current?.plays; if (k && foldFast(raw, k.slice(-30), l)) f = normSummary(raw, l); }
+  // Now and then ESPN leaves the player list out. Keep the last good one, and ask again so names and faces fill in
+  if (!Object.keys(f.box).length) { if (was && Object.keys(was.box || {}).length) f.box = was.box; else if ((bare[id] = (bare[id] || 0) + 1) <= 4) setTimeout(() => pullGame(id, l).then(x => { if (x && route.id === id && x.plays.length) { G = x; drawGame(); } }).catch(() => {}), 1500 * bare[id]); } else bare[id] = 0;
   f.raw = raw; f.pg = was?.pg; f._s = was?._s; full.set(id, f); note(f, g); return f;
 }
 let R = null;
