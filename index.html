@@ -1016,7 +1016,7 @@ const entOf = b => { const e = ENTS[b] && (PB.ent[b] || ENTS[b][0][0]); return e
 function edgeRows(l) {
   const S = SLT[l]?.v, raw = RAW[l]; if (!S || !raw) return null; const now = Date.now(), k = [raw.fetchedAt, PB.bk, JSON.stringify(PB.ent), Math.floor(now / 6e4)].join(); if (FEED[l]?.k === k) return FEED[l]; const F = EDGE.parseFeed(l, raw); if (!F) return null;
   const open = new Set(S.games.filter(g => new Date(g.start) > now && (findG(g.id)?.state || 'pre') === 'pre').map(g => g.id)), be = beOf(PB.bk), cnt = {}; for (const [key, r] of F.byKey) if (open.has(key.split('.')[0])) for (const b of r.books) cnt[b.book] = (cnt[b.book] || 0) + 1;
-  const R = EDGE.buildBoard(F, { target: PB.bk, now, be, games: open, staleMin: 1440 }).filter(r => !r.modified && r.hit != null && S.pp.has(r.playerId)).map(r => { const w = S.pp.get(r.playerId), g = S.by.get(r.gameId); return { ...r, lg: l, n: w[1], tm: w[2], pos: w[3], g, home: g.H === w[2], opp: g.H === w[2] ? g.A : g.H, edge: r.mktEdge }; });
+  const R = EDGE.buildBoard(F, { target: PB.bk, now, be, games: open, staleMin: 360 }).filter(r => !r.modified && r.hit != null && S.pp.has(r.playerId)).map(r => { const w = S.pp.get(r.playerId), g = S.by.get(r.gameId); return { ...r, lg: l, n: w[1], tm: w[2], pos: w[3], g, home: g.H === w[2], opp: g.H === w[2] ? g.A : g.H, edge: r.mktEdge }; });
   return FEED[l] = { k, R, cnt, at: F.fetchedAt, games: open.size };
 }
 // Model numbers arrive game by game, closest edges first
