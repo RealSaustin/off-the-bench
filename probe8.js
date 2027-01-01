@@ -46,7 +46,8 @@ function normSummary(j, lg) {
   let pt = 0, pa = 0, ph = 0, w = null;
   for (const p of raw) {
     if (seen.has(p.id)) continue; seen.add(p.id);
-    const kind = (p.type?.text || '').replace(/\s+/g, ' '), tx = (p.text || '').replace(/\s+/g, ' ').trim();
+    const kind = (p.type?.text || '').replace(/\s+/g, ' '); let tx = (p.text || '').replace(/\s+/g, ' ').trim();
+    if (lg === 'cfb') { const ab = n => { const x = spotOf({ away, home }, n.toUpperCase(), 1); return x == null ? n : (x < 60 ? away : home).ab; }; tx = tx.replace(/\b(?:UN[RS]|[A-Z]{3}): (?=[A-Z][a-z])/g, '').replace(/\b[A-Z][a-z]{2,}(?=\d{2}\b)/g, ab).replace(/(PENALTY )([A-Z][a-z]{2,})(?= [A-Z])/g, (_, a, n) => a + ab(n)); }
     const per = p.period?.number || 1, ck = clockSec(p.clock?.displayValue);
     if (wp.has(String(p.id))) { w = wp.get(String(p.id)); if (swap) w = 1 - w; }
     if (/substitution|enters the game|subbing/i.test(kind + tx)) continue;
@@ -59,7 +60,7 @@ function normSummary(j, lg) {
     pt = t; pa = a; ph = h;
   }
   if (!wp.size) w = null;
-  return { id: String(j.header.id || comp.id), lg, date: comp.date, state: st.type?.state || 'post', away, home, plays, box: boxStats(j) };
+  return { id: String(j.header.id || comp.id), lg, date: comp.date, state: st.type?.state || 'post', away, home, plays, box: boxStats(j), tb: teamBox(j, away, home) };
 }
 
 // ESPN's faster play list, folded into the last full summary. Returns how many plays were new.
@@ -76,6 +77,12 @@ const ahead = (a, b) => a.p !== b.p ? a.p > b.p : a.ck !== b.ck ? a.ck < b.ck : 
 // Names: football text says J.Gibbs, box scores say Jahmyr Gibbs. This lands both on the same key.
 const fbKey = n => { n = n.replace(/ (Jr|Sr|II|III|IV|V)\.?$/, '').trim(); return (n[0] + '.' + n.split(/[ .]+/).filter(Boolean).pop()).toLowerCase(); };
 const pkey = (lg, n) => LG[lg].hoops ? n.toLowerCase().replace(/[.'’]/g, '').replace(/ (jr|sr|ii|iii|iv)$/, '') : fbKey(n);
+
+// Official team fouls and penalties, when ESPN has them
+function teamBox(j, away, home) {
+  const o = [away, home].map(t => { const s = j.boxscore?.teams?.find(x => String(x.team?.id) === t.id)?.statistics || [], v = n => s.find(x => x.name === n)?.displayValue, p = String(v('totalPenaltiesYards') || '').match(/^(\d+)-(\d+)$/), f = v('fouls'); return p ? { pen: +p[1], peny: +p[2] } : f != null && f !== '' ? { pf: +f || 0 } : null; });
+  return o[0] && o[1] ? o : null;
+}
 
 // Final or live box score straight from ESPN, for checking and for live picks
 function boxStats(j) {
@@ -105,7 +112,7 @@ function statsAt(g, i) {
       if (m = tx.match(/^(.+?) (makes|misses) (.*)/)) { const mk = m[2] === 'makes' ? 1 : 0, f = /free throw/i.test(m[3]), t3 = /three point/i.test(m[3]); add(tm, m[1], f ? { ft: mk, fta: 1 } : { fg: mk, fga: 1, tpa: t3 ? 1 : 0 }); }
       else if (m = tx.match(/^(.+?) blocks (.+?) ?'s (.*)/)) { add(tm, m[2], { fga: 1, tpa: /three point/i.test(m[3]) ? 1 : 0 }); add(1 - tm, m[1], { blk: 1 }); }
       else if (/Turnover/i.test(kd) && (m = tx.match(/^(.+?) (?:bad pass|lost ball|traveling|offensive foul|out of bounds|turnover|\w+(?: \w+)? turnover)/i))) { add(tm, m[1], { to: 1 }); if (m = tx.match(/\(([^()]+?) steals\)/)) add(1 - tm, m[1], { stl: 1 }); }
-      else if (/foul/i.test(kd) && !/technical/i.test(kd) && (m = tx.match(/^(.+?) (?:personal|shooting|loose ball|offensive|flagrant|take|away)[\w ]* ?foul/i))) add(tm, m[1], { pf: 1 });
+      else if (/foul/i.test(kd) && !/technical/i.test(kd) && (m = tx.match(/^(.+?) (?:personal|shooting|loose ball|offensive|flagrant|take|away|clear path|double)[\w ]* ?foul/i) || tx.match(/^Foul on (.+?)\.?$/i))) add(tm, m[1], { pf: 1 });
       if (p[8] > 0 && (m = tx.match(/^(.+?) makes (?:technical )?/))) { add(tm, m[1], { pts: p[8], tpm: p[8] === 3 ? 1 : 0 }); if (m = tx.match(/\(([^()]+?) assists\)/)) add(tm, m[1], { ast: 1 }); }
       else if (m = tx.match(/^(.+?) (?:offensive|defensive) rebound/i)) add(tm, m[1], { reb: 1 });
     } else if (!/NO PLAY|No Play|NULLIFIED/.test(tx)) {
@@ -122,21 +129,24 @@ function statsAt(g, i) {
 
 // Flags thrown, from the play text. NFL and college word them differently. Declined and offsetting ones do not count, same as the box score.
 function flagsAt(g, i) {
-  const out = []; if (LG[g.lg].hoops) return out;
-  for (let q = 0; q <= i && q < g.plays.length; q++) { const tx = g.plays[q][7]; if (!/penalty/i.test(tx)) continue;
-    for (const s of tx.split(/(?=PENALTY )/).slice(/^PENALTY /.test(tx) ? 0 : 1)) { if (/declined|offset/i.test(s)) continue;
-      const m = s.match(/^PENALTY (?:on )?([A-Z&]{2,6})(?:-([^,]+))?,? ?([A-Za-z][\w \/'&-]*?)(?:,| \(| \d|\.|$)/); if (!m) continue;
-      const y = s.match(/(\d+) yards?,? (?:enforced|from)/), x = spotOf(g, m[1], 1); if (x == null) continue;
-      out.push({ q, w: x < 60 ? 0 : 1, t: m[3].trim(), n: m[2]?.trim() || s.match(/\((?:#\d+ )?([^)]+)\)/)?.[1] || '', y: y ? +y[1] : 0 }); } }
+  const out = []; if (LG[g.lg].hoops) return out; let was = [];
+  for (let q = 0; q <= i && q < g.plays.length; q++) { const tx = g.plays[q][7]; if (!/penalty/i.test(tx)) continue; const here = [], now = [];
+    for (const s of tx.split(/(?=PENALTY |Penalty on )/)) { if (!/^penalty /i.test(s) || /declined|offset|Landing Zone/i.test(s)) continue;
+      const m = s.match(/^penalty (?:on )?([A-Z&]{2,6})(?:-([^,]+))?,? ?([A-Za-z][\w \/'&-]*?)(?:,| \(| \d|\.|$)/i); if (!m) continue;
+      const x = spotOf(g, m[1].toUpperCase(), 1); if (x == null) continue;
+      const y = s.match(/(\d+) yards?,? (?:enforced|from)[^.,]*/), key = m[1] + m[3] + (m[2] || s.match(/\(([^)]+)\)/)?.[1] || ''), at = key + (y?.[0] || ''); if (here.includes(key) || was.includes(at)) continue; here.push(key); now.push(at);
+      // Grounding goes down as a sack, so the flag counts but the yards do not
+      out.push({ q, w: x < 60 ? 0 : 1, t: m[3].trim(), n: (m[2] || s.match(/\((?:#\d+ )?([^)]+)\)/)?.[1] || '').trim(), y: y && !(/Grounding/i.test(m[3]) && /Sack/.test(g.plays[q][10])) ? +y[1] : 0 }); } was = now; }
   return out;
 }
 
 // Team totals at any moment, also from the play text
 function teamAt(g, i) {
-  const T = [0, 1].map(() => ({ fg: 0, fga: 0, tp: 0, tpa: 0, ft: 0, fta: 0, reb: 0, ast: 0, tov: 0, pass: 0, rush: 0, snaps: 0, first: 0 })), hoops = LG[g.lg].hoops;
+  const T = [0, 1].map(() => ({ fg: 0, fga: 0, tp: 0, tpa: 0, ft: 0, fta: 0, reb: 0, ast: 0, tov: 0, pass: 0, rush: 0, snaps: 0, first: 0, pen: 0, peny: 0, pf: 0 })), hoops = LG[g.lg].hoops;
   for (let q = 0; q <= i && q < g.plays.length; q++) { const p = g.plays[q], t = T[p[6]], tx = p[7], k = p[10]; if (!t) continue;
-    if (hoops) { const mk = / makes /.test(tx), ms = / misses /.test(tx) || / blocks /.test(tx); if (/free throw/i.test(tx)) { if (mk || ms) { t.fta++; if (mk) t.ft++; } } else if (mk || ms) { t.fga++; if (/three point|\b(2[4-9]|[3-9]\d)-foot/i.test(tx)) t.tpa++; if (mk) { t.fg++; if (p[8] === 3) t.tp++; } } if (/assists\)/.test(tx)) t.ast++; if (/(offensive|defensive) rebound/i.test(tx)) t.reb++; if (/turnover/i.test(k)) t.tov++; }
+    if (hoops) { const mk = / makes /.test(tx), ms = / misses /.test(tx) || / blocks /.test(tx); if (/free throw/i.test(tx)) { if (mk || ms) { t.fta++; if (mk) t.ft++; } } else if (mk || ms) { t.fga++; if (/three point|\b(2[4-9]|[3-9]\d)-foot/i.test(tx)) t.tpa++; if (mk) { t.fg++; if (p[8] === 3) t.tp++; } } if (/assists\)/.test(tx)) t.ast++; if (/(offensive|defensive) rebound/i.test(tx)) t.reb++; if (/turnover/i.test(k)) t.tov++; else if (/foul/i.test(k) && (g.lg === 'cbb' || !/technical/i.test(k + tx))) t.pf++; }
     else if (!/NO PLAY|No Play/.test(tx)) { if (/^(Pass Reception|Passing Touchdown)/.test(k)) { t.pass += p[9]; t.snaps++; } else if (/^(Rush|Rushing Touchdown)$/.test(k)) { t.rush += p[9]; t.snaps++; } else if (/Incompletion|Sack|Interception/.test(k)) { t.snaps++; if (k === 'Sack') t[g.lg === 'cfb' ? 'rush' : 'pass'] += p[9]; } else if (/Fumble/.test(k)) { const Y = gainOf(tx); if (Y != null) { t.snaps++; if (/pass (?!incomplete|intercepted)/.test(tx)) t.pass += Y; else t[/sack/i.test(tx) && g.lg !== 'cfb' ? 'pass' : 'rush'] += Y; } } if (/Interception|Fumble Recovery \(Opponent\)/.test(k)) t.tov++; } }
+  for (const f of flagsAt(g, i)) { T[f.w].pen++; T[f.w].peny += f.y; }
   return T;
 }
 function lineScore(g, i) { const o = []; for (let q = 0; q <= i; q++) { const p = g.plays[q]; o[p[1] - 1] = [p[3], p[4]]; } return o.map((v, k) => v ? [v[0] - (k ? o[k - 1]?.[0] || 0 : 0), v[1] - (k ? o[k - 1]?.[1] || 0 : 0)] : [0, 0]); }
@@ -149,7 +159,7 @@ const SHORT = [[new RegExp('^' + FN + ' \\d+ [Yy]ds? pass from ' + FN), m => ({ 
 function cast(tx) { for (const [re, f] of SHORT) { const m = tx.match(re); if (m) return { ...castLong(tx), ...f(m) }; } return castLong(tx); }
 function castLong(tx) { const f = r => tx.match(new RegExp(r))?.[1]; return { a: f(NM + ' (?:pass|sacked|scrambles|kneels|spikes|rush|left|right|up the|punts?|kicks|kickoff|field goal|\\d+ yard|to|FUMBLES|Aborted)') || f('^(?:\\([^)]*\\) ?)*' + NM), b: f('pass .*?(?: to |intended for )' + NM), i: f('(?:INTERCEPTED|intercepted) by ' + NM), d: f('\\(' + NM + '[;,)]'), r: f('(?:fair catch by |(?:end zone|[A-Z]{2,5} ?-?\\d+)\\.? )' + NM + ' (?:to|ran|pushed|return|for|MUFFS)') || f('fair catch by ' + NM) }; }
 // "TCU35" or "BLT 3" to a spot on the field. The feed and the scoreboard do not always shorten a team the same way.
-function spotOf(g, ab, n) { const sc = t => Math.max(...[t.ab, t.loc, t.name].map(w => { w = String(w || '').toUpperCase(); let j = 0, o = 0; for (const c of ab) { const q = w.indexOf(c, j); if (q >= 0) { o += q === j ? 1.5 : 1; j = q + 1; } } return o; })), a = sc(g.away), h = sc(g.home); return +n === 50 ? 60 : a === h ? null : a > h ? 10 + +n : 110 - n; }
+function spotOf(g, ab, n) { const sc = t => t.ab === ab ? 99 : Math.max(...[t.ab, t.loc, t.name].map(w => { w = String(w || '').toUpperCase(); let j = 0, o = 0; for (const c of ab) { const q = w.indexOf(c, j); if (q >= 0) { o += q === j ? 1.5 : 1; j = q + 1; } } return o; })), a = sc(g.away), h = sc(g.home); return +n === 50 ? 60 : a === h ? null : a > h ? 10 + +n : 110 - n; }
 const scorer = (g, k) => { const p = g.plays[k], a = k ? g.plays[k - 1] : [0, 0, 0, 0, 0]; return p[3] > a[3] ? 0 : p[4] > a[4] ? 1 : -1; };
 const fullName = (g, n, tm) => { if (!n) return ''; const id = (tm ? g.home : g.away).id, k = fbKey(n); for (const q in g.box) if (q.startsWith(id + '|') && fbKey(g.box[q].n) === k) return g.box[q].n; return n.replace(/\.(?=\S)/, '. '); };
 const sent = t => t ? t[0].toUpperCase() + t.slice(1) : '', yds = (y, w) => y > 0 ? `${y} yard ${w}` : y < 0 ? `${sent(w)}, loss of ${-y}` : `${sent(w)}, no gain`;
