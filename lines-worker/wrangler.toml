@@ -11,7 +11,7 @@ crons = ["* * * * *"]
 cpu_ms = 30000
 
 [vars]
-ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now"
+ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now,https://realsaustin.github.io"
 
 [[d1_databases]]
 binding = "DB"

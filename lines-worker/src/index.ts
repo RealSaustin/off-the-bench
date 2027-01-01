@@ -1,12 +1,14 @@
 /**
  * otb-lines: serves the slim real-lines feed per league.
  *  GET  /lines/{league}.json   public, CORS for the app origin
+ *  GET  /poly?slugs=a,b       public, live game odds from Polymarket for the named games, cached a few seconds
  *  POST /ingest/{league}       box poller pushes a slim feed (Bearer INGEST_TOKEN)
  *  GET  /health                includes cron_runs so box vs cron writes can be told apart
  *  scheduled()                 polls Unabated for the stalest sport, slims, writes D1 (Workers Paid)
  */
 import { LEAGUES, validFeed, type League } from './slim'
 import { feedHealth } from './health'
+import { cleanSlugs, polyOdds } from './poly'
 import { loadCronRuns, runCronTick, writeFeed } from './cron'
 
 export interface Env {
@@ -66,6 +68,21 @@ export default {
         const row = await env.DB.prepare('SELECT json FROM lines_feed WHERE league = ?').bind(get[1]).first<{ json: string }>()
         if (!row) return json({ v: 1, league: get[1], fetchedAt: null, props: [], missing: true }, 404, { ...h, 'Cache-Control': 'public, max-age=60' })
         res = json(row.json, 200, { 'Cache-Control': 'public, max-age=60' })
+        ctx.waitUntil(cache.put(key, res.clone()))
+      }
+      const out = new Response(res.body, res)
+      for (const [k, v] of Object.entries(h)) out.headers.set(k, v)
+      return out
+    }
+
+    if (url.pathname === '/poly' && req.method === 'GET') {
+      const slugs = cleanSlugs(url.searchParams.get('slugs'))
+      if (!slugs.length) return json({ v: 1, at: null, games: {} }, 400, h)
+      const cache = caches.default
+      const key = new Request(`https://otb-lines.cache/poly/${slugs.join(',')}`)
+      let res = await cache.match(key)
+      if (!res) {
+        try { res = json(await polyOdds(slugs), 200, { 'Cache-Control': 'public, max-age=3' }) } catch { return json({ v: 1, at: null, games: {} }, 502, { ...h, 'Cache-Control': 'no-store' }) }
         ctx.waitUntil(cache.put(key, res.clone()))
       }
       const out = new Response(res.body, res)

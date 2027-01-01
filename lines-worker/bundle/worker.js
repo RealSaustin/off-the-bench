@@ -408,6 +408,50 @@ function feedHealth(rows, now = Date.now()) {
   return { ok, sports, checkedAt: now };
 }
 
+// src/poly.ts
+var GAMMA = "https://gamma-api.polymarket.com/events";
+var SLUG = /^(nba|nfl|cbb|cfb)-[a-z0-9]{2,12}-[a-z0-9]{2,12}-\d{4}-\d{2}-\d{2}$/;
+var MAX_SLUGS = 24;
+var KINDS = ["moneyline", "spreads", "totals"];
+function cleanSlugs(raw) {
+  return [...new Set((raw ?? "").toLowerCase().split(","))].filter((s) => SLUG.test(s)).sort().slice(0, MAX_SLUGS);
+}
+var strs = (v) => {
+  if (Array.isArray(v)) return v.map(String);
+  if (typeof v !== "string") return [];
+  try {
+    const j = JSON.parse(v);
+    return Array.isArray(j) ? j.map(String) : [];
+  } catch {
+    return [];
+  }
+};
+var prob = (v) => {
+  const n = typeof v === "string" ? Number(v) : v;
+  return typeof n === "number" && n > 0 && n < 1 ? n : null;
+};
+function slimEvents(j) {
+  const out = {};
+  for (const e of Array.isArray(j) ? j : []) {
+    if (!e?.slug || e.closed) continue;
+    const ms = [];
+    for (const m of e.markets ?? []) {
+      const k = m.sportsMarketType ?? "", o = strs(m.outcomes), t = strs(m.clobTokenIds), bid = prob(m.bestBid), ask = prob(m.bestAsk);
+      if (!KINDS.includes(k) || m.closed || m.acceptingOrders === false || o.length !== 2 || t.length !== 2 || bid == null || ask == null || ask < bid) continue;
+      const line = typeof m.line === "number" && Number.isFinite(m.line) ? m.line : null;
+      if (k !== "moneyline" && line == null) continue;
+      ms.push({ k, q: m.question ?? "", line, o, t, bid, ask });
+    }
+    if (ms.length) out[e.slug] = ms;
+  }
+  return out;
+}
+async function polyOdds(slugs, fetcher = fetch, now = Date.now()) {
+  const r = await fetcher(`${GAMMA}?closed=false&limit=${slugs.length}&${slugs.map((s) => "slug=" + s).join("&")}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(6e3) });
+  if (!r.ok) throw new Error("gamma " + r.status);
+  return { v: 1, at: now, games: slimEvents(await r.json()) };
+}
+
 // src/espn.ts
 var PATH = {
   nba: "basketball/nba/scoreboard?",
@@ -714,6 +758,24 @@ var index_default = {
         const row = await env.DB.prepare("SELECT json FROM lines_feed WHERE league = ?").bind(get[1]).first();
         if (!row) return json({ v: 1, league: get[1], fetchedAt: null, props: [], missing: true }, 404, { ...h, "Cache-Control": "public, max-age=60" });
         res = json(row.json, 200, { "Cache-Control": "public, max-age=60" });
+        ctx.waitUntil(cache.put(key, res.clone()));
+      }
+      const out = new Response(res.body, res);
+      for (const [k, v] of Object.entries(h)) out.headers.set(k, v);
+      return out;
+    }
+    if (url.pathname === "/poly" && req.method === "GET") {
+      const slugs = cleanSlugs(url.searchParams.get("slugs"));
+      if (!slugs.length) return json({ v: 1, at: null, games: {} }, 400, h);
+      const cache = caches.default;
+      const key = new Request(`https://otb-lines.cache/poly/${slugs.join(",")}`);
+      let res = await cache.match(key);
+      if (!res) {
+        try {
+          res = json(await polyOdds(slugs), 200, { "Cache-Control": "public, max-age=3" });
+        } catch {
+          return json({ v: 1, at: null, games: {} }, 502, { ...h, "Cache-Control": "no-store" });
+        }
         ctx.waitUntil(cache.put(key, res.clone()));
       }
       const out = new Response(res.body, res);
