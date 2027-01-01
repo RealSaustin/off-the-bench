@@ -223,7 +223,7 @@ function teamAt(g, i) {
 }
 function lineScore(g, i) { const o = []; for (let q = 0; q <= i; q++) { const p = g.plays[q]; o[p[1] - 1] = [p[3], p[4]]; } return o.map((v, k) => v ? [v[0] - (k ? o[k - 1]?.[0] || 0 : 0), v[1] - (k ? o[k - 1]?.[1] || 0 : 0)] : [0, 0]); }
 // Short title for a play, plus tags worth calling out
-const NM = "(?:#\\d+ )?([A-Z][A-Za-z']{0,3}\\.(?: ?St\\.| ?Van| ?De| ?Von)? ?[A-Z][\\w'\u2019-]+(?: (?:Jr|Sr|II|III|IV)\\b\\.?)?)";
+const NM = "(?:#\\d+ )?([A-Z][A-Za-z']{0,3}\\.(?: ?(?:St\\.|Vander|Vande|Van|Von|Del|De La|De|La|Le|Di)(?= ?[A-Z]))? ?[A-Z][\\w'\u2019-]+(?: (?:Jr|Sr|II|III|IV)\\b\\.?)?)";
 // Who did what in a football play
 function cast(tx) { const f = r => tx.match(new RegExp(r))?.[1]; return { a: f(NM + ' (?:pass|sacked|scrambles|kneels|spikes|rush|left|right|up the|punts?|kicks|kickoff|field goal|\\d+ yard|to|FUMBLES|Aborted)') || f('^(?:\\([^)]*\\) ?)*' + NM), b: f('pass .*?(?: to |intended for )' + NM), i: f('(?:INTERCEPTED|intercepted) by ' + NM), d: f('\\(' + NM + '[;,)]'), r: f('(?:fair catch by |(?:end zone|[A-Z]{2,5} ?-?\\d+)\\.? )' + NM + ' (?:to|ran|pushed|return|for|MUFFS)') || f('fair catch by ' + NM) }; }
 // "TCU35" or "BLT 3" to a spot on the field. The feed and the scoreboard do not always shorten a team the same way.
@@ -582,7 +582,7 @@ function openGame(id) {
 }
 const seek = i => { at = i >= nowIdx(G) ? null : i; drawGame(); };
 // ESPN's scoreboard can trail its own play list by 20 seconds. When the play list is newer, the next down comes from the last play.
-const ddNow = g => { const P = G?.id === g.id && mode === 'live' && g.state === 'in' && !LG[g.lg].hoops ? G.plays : null; if (!P?.length) return g.dd; const n = P.length - 1, s = P[n][11], z = x => String(x || '').replace(/\s+/g, ' ').trim(), l = z(g.last); let k = -1; if (l) for (let q = n; q >= Math.max(0, n - 12); q--) if (P[q][7] === l) { k = q; break; } if (g.dd && k < 0) return g.dd; if (/Missed/.test(P[n][10])) return k === n ? g.dd : ''; return Array.isArray(s) && /^(1st|2nd|3rd|4th)/.test(s[4]) ? s[4] + (s[5] ? ' at ' + s[5] : '') : k >= 0 && k < n ? '' : g.dd; };
+const ddNow = g => { const P = G?.id === g.id && mode === 'live' && g.state === 'in' && !LG[g.lg].hoops ? G.plays : null; if (!P?.length) return g.dd; const n = P.length - 1; let e = n; while (e > 0 && !/^\d/.test(P[e][11]?.[4] || '') && /Timeout|Two-minute|^End Period/i.test(P[e][10])) e--; const s = P[e][11], z = x => String(x || '').replace(/\s+/g, ' ').trim(), l = z(g.last); let k = -1; if (l) for (let q = n; q >= Math.max(0, n - 12); q--) if (P[q][7] === l) { k = q; break; } if (g.dd && k < 0) return g.dd; if (/Missed/.test(P[e][10])) return k === n ? g.dd : ''; return Array.isArray(s) && /^(1st|2nd|3rd|4th)/.test(s[4]) ? s[4] + (s[5] ? ' at ' + s[5] : '') : k >= 0 && k < n ? '' : g.dd; };
 function drawGame() {
   const g0 = findG(route.id); if (!g0 || $('#game').hidden) return; const pre = g0.state === 'pre'; let g = g0, n = 0, i = 0;
   if (G) { n = nowIdx(G); i = Math.min(at ?? n, n); g = frame(G, i); if (at == null && mode === 'live') g = { ...g, ...g0 }; }
