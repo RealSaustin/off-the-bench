@@ -347,11 +347,16 @@ function normLog(j, nfl) {
 }
 // ---------- Polymarket: a free score stream plus live odds. Its game names look like nba-nyk-phx-2026-12-31.
 const PMA = { nba: { gs: 'gsw', no: 'nop', ny: 'nyk', sa: 'sas', utah: 'uta', wsh: 'was' }, nfl: { wsh: 'was', lar: 'la' } };
-const pmAbs = (lg, ab) => { const a = ab.toLowerCase().replace(/[^a-z0-9]/g, ''), b = PMA[lg]?.[a]; return b ? [b, a] : [a]; };
+// Colleges go by Polymarket's own short names, read off its game pages
+const PMC = { arizona: 'arz', arizonastate: 'arzst', auburn: 'aubrn', baylor: 'bayl', butler: 'butl', california: 'cah', cincinnati: 'cin', creighton: 'creigh', florida: 'fl', georgia: 'ga', houston: 'hou', illinois: 'ill', indiana: 'ind', iowastate: 'iowast', kansas: 'kan', louisianatech: 'loutch', maryland: 'mary', memphis: 'mphs', miami: 'mia', michiganstate: 'mst', missouri: 'missr', montanastate: 'monst', nebraska: 'nebr', northdakotastate: 'ndkst', notredame: 'nd', oklahoma: 'okl', oklahomastate: 'okst', olemiss: 'miss', pittsburgh: 'pitt', southcarolina: 'sc', southdakotastate: 'sdkst', stjohns: 'stjohn', tennessee: 'tenn', texas: 'tx', texasam: 'txam', texastech: 'txtech', uconn: 'uconn', vanderbilt: 'vand', virginia: 'vir', wakeforest: 'wake', westvirginia: 'wvir', wisconsin: 'wisc' };
+const pmNz = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/\bokla\./g, 'oklahoma').replace(/[^a-z0-9]/g, '');
+const pmAbs = (lg, t) => { const a = pmNz(t.ab), n = pmNz(t.loc), b = PMA[lg]?.[a], col = lg === 'cbb' || lg === 'cfb'; return [...new Set(col ? [PMC[n], a, n.length <= 7 ? n : ''] : [b, a])].filter(x => x && x.length > 1); };
 const etDay = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-const pmSlugs = g => pmAbs(g.lg, g.away.ab).flatMap(a => pmAbs(g.lg, g.home.ab).map(h => `${g.lg}-${a}-${h}-${etDay(g.date)}`));
+// Night games are filed under the next day's date, so both the Eastern and the UTC day are tried
+const pmDays = g => [...new Set([etDay(g.date), new Date(g.date).toISOString().slice(0, 10)])];
+const pmSlugs = g => pmDays(g).flatMap(d => pmAbs(g.lg, g.away).flatMap(a => pmAbs(g.lg, g.home).map(h => `${g.lg}-${a}-${h}-${d}`))).slice(0, 24);
 // Which of our games a stream name belongs to. Both teams have to match, so a guess never lands on the wrong game.
-function pmGame(slug, gs) { const m = String(slug).toLowerCase().match(/^(nba|nfl|cbb|cfb)-([a-z0-9]+)-([a-z0-9]+)-(\d{4}-\d\d-\d\d)$/); if (!m) return null; return gs.find(g => { if (g.lg !== m[1] || etDay(g.date) !== m[4]) return false; const a = pmAbs(g.lg, g.away.ab), h = pmAbs(g.lg, g.home.ab); return (a.includes(m[2]) && h.includes(m[3])) || (a.includes(m[3]) && h.includes(m[2])); }) || null; }
+function pmGame(slug, gs) { const m = String(slug).toLowerCase().match(/^(nba|nfl|cbb|cfb)-([a-z0-9]+)-([a-z0-9]+)-(\d{4}-\d\d-\d\d)$/); if (!m) return null; const hit = gs.filter(g => { if (g.lg !== m[1] || !pmDays(g).includes(m[4])) return false; const a = pmAbs(g.lg, g.away), h = pmAbs(g.lg, g.home); return (a.includes(m[2]) && h.includes(m[3])) || (a.includes(m[3]) && h.includes(m[2])); }); return hit.find(g => etDay(g.date) === m[4]) || hit[0] || null; }
 // The stream sends "x-y" without saying who is who, so the order is learned from ESPN's own score and never assumed. Returns 0 away first, 1 home first, null not sure yet.
 function pmOrder(x, y, a, h) { const d0 = Math.abs(x - a) + Math.abs(y - h), d1 = Math.abs(x - h) + Math.abs(y - a); return Math.min(d0, d1) <= 8 && Math.abs(d0 - d1) >= 6 ? +(d1 < d0) : null; }
 // A stream score only counts as news when nobody went down and the jump is small enough to be real
@@ -359,7 +364,7 @@ const pmNews = (s, a, h) => s[0] >= a && s[1] >= h && s[0] + s[1] > a + h && s[0
 const toAm = p => p > .5 ? -Math.round(p / (1 - p) * 100) : Math.round((1 - p) / p * 100);
 // Worker markets to one table: [away, home] for spread and win, [over, under] for the total. Prices are what it costs to buy that side.
 function pmTable(ms, g) {
-  const nz = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), is = (n, t) => { const x = nz(n); return !!x && [t.name, t.loc, t.loc + t.name, t.ab].some(y => nz(y) === x); }, who = n => { const a = is(n, g.away), h = is(n, g.home); return a === h ? -1 : +h; };
+  const nz = pmNz, is = (n, t) => { const x = nz(n); return !!x && [t.name, t.loc, t.loc + t.name, t.ab].some(y => nz(y) === x); }, who = n => { const a = is(n, g.away), h = is(n, g.home); return a === h ? -1 : +h; };
   const ok = m => m.ask - m.bid <= .12, mid = m => Math.abs((m.ask + m.bid) / 2 - .5), px = m => [m.ask, 1 - m.bid], best = k => ms.filter(m => m.k === k && ok(m) && (k === 'totals' ? /^over$/i.test(m.o[0]) : who(m.o[0]) >= 0 && who(m.o[1]) === 1 - who(m.o[0]))).sort((a, b) => mid(a) - mid(b))[0];
   const ml = best('moneyline'), sp = best('spreads'), to = best('totals'), r = {};
   if (ml) { const p = px(ml), i = who(ml.o[0]); r.ml = i ? [p[1], p[0]] : p; }
