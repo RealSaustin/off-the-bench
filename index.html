@@ -261,6 +261,8 @@ function hoopSay(g, i) {
   if (m = tx.match(/^(.+?) blocks (.+?) ?'s (.+)$/)) return r('Block', m[1], 1 - tm, `${m[1]}, on ${m[2]}`); if (m = tx.match(/^(.+?) ((?:offensive|defensive) )(team )?rebound/i)) return m[3] || / team$/i.test(m[1]) || [g.away, g.home].some(t => [t.loc, t.name].includes(m[1])) ? r(`${m[1].replace(/ team$/i, '')} ball`, '', tm) : r(m[2] + 'rebound', m[1], tm);
   const st = tx.match(/\(([^()]+?) steals\)/)?.[1]; if (m = tx.match(/^([A-Z][\w.'\u2019-]*(?: (?:[A-Z][\w.'\u2019-]*|de|van|der|von|da))+) ([a-z][^(]*)/)) return st ? r('Steal', st, 1 - tm, `${st}, from ${m[1]}`) : r(m[2].trim().toLowerCase(), m[1], tm); return r(tx, '', tm);
 }
+// How far a play moved the win chance. ESPN sometimes books a touchdown against the team that scored it, so those are left out
+function swing(g, i) { if (!i) return 0; const d = g.plays[i][5] - g.plays[i - 1][5]; return g.plays[i][8] >= 6 && !LG[g.lg].hoops && (scorer(g, i) ? d < 0 : d > 0) ? 0 : d; }
 function mate(g, i, a) {
   const p = g.plays[i], tx = p[7], k = p[10]; if (!a.who || a.wt < 0) return null; const r = (n, tm, how) => n && n !== a.who ? { n, tm, how } : null; let m;
   if (LG[g.lg].hoops) return (m = / makes /.test(tx) && tx.match(/\(([^()]+?) assists\)/)) ? r(m[1], a.wt, 'Assist') : a.t === 'Steal' && (m = a.n.match(/, from (.+)$/)) ? r(m[1], 1 - a.wt, 'From') : a.t === 'Block' && (m = a.n.match(/, on (.+)$/)) ? r(m[1], 1 - a.wt, 'On') : null;
@@ -274,7 +276,7 @@ function facts(g, i, a) {
 function act(g, i) {
   const p = g.plays[i], hoops = LG[g.lg].hoops, o = hoops ? hoopSay(g, i) : fbSay(g, i), a = i ? g.plays[i - 1] : p, d0 = a[4] - a[3], d1 = p[4] - p[3], tags = [];
   if (p[8] > 0) { if (!d1) tags.push('Tied'); else if (d0 * d1 <= 0 && d0 !== d1 && i) tags.push(d0 ? 'Lead change' : 'Takes the lead'); let run = 0, q = i; while (q >= 0 && !(g.plays[q][8] > 0 && g.plays[q][6] !== p[6])) { if (g.plays[q][8] > 0) run += g.plays[q][8]; q--; } if (hoops && run >= 8) tags.push(`${(p[6] ? g.home : g.away).ab} ${run} to 0 run`); }
-  return { ...o, p2: mate(g, i, o), tags, sw: i ? p[5] - a[5] : 0 };
+  return { ...o, p2: mate(g, i, o), tags, sw: swing(g, i) };
 }
 // Each player's line after every play, so the feed can say where he stands
 function lines(g) {
@@ -315,7 +317,7 @@ function frame(g, i) {
 }
 // The plays that actually swung it
 function moments(g, upto, n = 6) {
-  const c = []; for (let i = 1; i <= upto && i < g.plays.length - 1; i++) { const s = g.plays[i][5] - g.plays[i - 1][5]; if (Math.abs(s) >= 35 && g.plays[i][7]) c.push([i, s]); }
+  const c = []; for (let i = 1; i <= upto && i < g.plays.length - 1; i++) { const s = swing(g, i); if (Math.abs(s) >= 35 && g.plays[i][7]) c.push([i, s]); }
   c.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])); const out = [];
   for (const m of c) { if (out.length >= n) break; if (out.every(o => Math.abs(g.plays[o[0]][0] - g.plays[m[0]][0]) > 20)) out.push(m); }
   return out.sort((a, b) => a[0] - b[0]);
