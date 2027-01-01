@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><title>probe</title><pre id=o>...</pre><script>
+const B=['https://lilac-cipher-r42e.here.now/data/','https://perks-live-r42e.saustin.chatgpt.site/data/'];const F=['meta.json','slate.json','nfl/meta.json','nfl/slate.json','cbb/meta.json','cfb/meta.json','research.json'];
+(async()=>{const o=document.getElementById('o');o.textContent='';for(const b of B)for(const f of F){const t=performance.now();try{const r=await fetch(b+f),x=await r.text();o.textContent+=[b.slice(8,20),f,r.status,x.length,Math.round(performance.now()-t)+'ms',x.slice(0,110)].join(' | ')+'\n'}catch(e){o.textContent+=[b.slice(8,20),f,'BLOCKED',e.message].join(' | ')+'\n'}}o.textContent+='DONE'})()</script>
