@@ -142,14 +142,45 @@ function cleanState(s) {
     if (v !== null) q.v = v;
     picks.push(q);
   }
-  const stars = arr(o.stars, 200).filter((t) => t && LG.test(String(t.lg)) && str(t.ab, 8)).map((t) => ({ ab: str(t.ab, 8), lg: t.lg }));
+  const stars = arr(o.stars, 200).filter((t) => t && LG.test(String(t.lg)) && str(t.ab, 8)).map((t) => ({ ab: str(t.ab, 8), lg: t.lg, .../^\d{1,9}$/.test(String(t.id ?? "")) ? { id: String(t.id), n: str(t.n, 40) } : {} }));
   const saved = arr(o.saved, 100).map(String).filter((x) => /^\w{1,24}$/.test(x));
   const svt = {};
   for (const id of saved) {
     const t = num2(o.svt?.[id]);
     if (t) svt[id] = t;
   }
-  return { stars, saved, svt, picks };
+  return { stars, saved, svt, picks, fan: cleanFan(o.fan) };
+}
+var DAY = /^20\d{6}$/;
+var QUIZ = /^(d|(nba|nfl|cbb|cfb)\d{1,9})$/;
+var KEY = /^\w{1,40}$/;
+var int = (v, hi) => typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.min(hi, Math.round(v))) : 0;
+var pairs = (v, n) => v && typeof v === "object" && !Array.isArray(v) ? Object.entries(v).slice(0, n) : [];
+function cleanFan(f) {
+  if (!f || typeof f !== "object" || Array.isArray(f)) return void 0;
+  const w = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const g of Array.isArray(f.w) ? f.w.slice(0, 600) : []) {
+    const id = String(g?.g ?? "");
+    if (!/^\w{1,24}$/.test(id) || seen.has(id) || !LG.test(String(g.l)) || !str(g.a, 8) || !str(g.h, 8) || !num2(g.d)) continue;
+    seen.add(id);
+    w.push({ g: id, l: g.l, a: str(g.a, 8), h: str(g.h, 8), d: g.d, ...g.n ? { n: 1 } : {}, ...Array.isArray(g.s) ? { s: [int(g.s[0], 400), int(g.s[1], 400)] } : {}, ...g.x ? { x: 1 } : {} });
+  }
+  const t = {}, k = {}, b = {};
+  for (const [day, q] of pairs(f.t, 400)) {
+    if (!DAY.test(day)) continue;
+    const o = {};
+    for (const [id, r] of pairs(q, 40)) if (QUIZ.test(id) && Array.isArray(r) && /^[01]{5}$/.test(String(r[2]))) o[id] = [int(r[0], 500), int(r[1], 5), String(r[2])];
+    if (Object.keys(o).length) t[day] = o;
+  }
+  for (const [id, v] of pairs(f.k, 1e3)) if (KEY.test(id)) k[id] = int(v, 2);
+  for (const [id, v] of pairs(f.b, 80)) if (/^\w{1,8}$/.test(id) && num2(v)) b[id] = v;
+  return { w, t, k, b, f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) };
+}
+function fanCard(f) {
+  if (!f) return void 0;
+  const days = Object.keys(f.t ?? {}).sort().slice(-3);
+  return { x: f.x ?? 0, n: (f.w ?? []).length, b: Object.keys(f.b ?? {}).sort((x, y) => f.b[y] - f.b[x]), t: Object.fromEntries(days.map((d) => [d, f.t[d]])) };
 }
 var num2 = (v) => typeof v === "number" && Number.isFinite(v) && v > 0 && v < 1e14 ? v : 0;
 async function profileOf(env, uid) {
@@ -205,12 +236,14 @@ async function friends(t) {
     ).bind(uid).all()).results ?? [];
     const who = (r) => ({ handle: r.handle, name: r.name ?? "" });
     const list = rows.filter((r) => r.ok).map((r) => {
-      let picks = [];
+      let picks = [], fan;
       if (r.json) try {
-        picks = JSON.parse(r.json).picks ?? [];
+        const s = JSON.parse(r.json);
+        picks = s.picks ?? [];
+        fan = fanCard(s.fan);
       } catch {
       }
-      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60) };
+      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60), ...fan ? { fan } : {} };
     });
     const blocked = ((await env.DB.prepare("SELECT p.handle FROM blocks b JOIN profiles p ON p.user_id = b.blocked_id WHERE b.user_id = ? ORDER BY p.handle").bind(uid).all()).results ?? []).map((r) => r.handle);
     return json({ ok: true, friends: list, incoming: rows.filter((r) => !r.ok && r.by_id !== uid).map(who), outgoing: rows.filter((r) => !r.ok && r.by_id === uid).map(who), blocked });
