@@ -79,3 +79,13 @@ CREATE TABLE IF NOT EXISTS app_state (
   v INTEGER NOT NULL DEFAULT 1,
   updated_at INTEGER NOT NULL
 );
+-- Live calls (added Jan 2027): one answer per person per question, for the vote split and what friends took
+CREATE TABLE IF NOT EXISTS calls (
+  g TEXT NOT NULL,
+  q TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  o TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (g, q, user_id)
+);
+CREATE INDEX IF NOT EXISTS calls_user ON calls(user_id);

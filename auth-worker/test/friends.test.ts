@@ -115,7 +115,7 @@ describe('fan stuff', () => {
     await call('PUT', '/me/app', { state: { fan, stars: [{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }] } }, a)
     const s = (await call('GET', '/me/app', undefined, a)).body.state
     expect(s.stars).toEqual([{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }])
-    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, f: 2, p: 14, x: 420 })
+    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, c: {}, m: {}, z: 0, f: 2, p: 14, x: 420 })
   })
   it('shows friends the card, never the log, and nothing once sharing is off', async () => {
     const a = await join('austin'), b = await join('bobby')
@@ -125,5 +125,27 @@ describe('fan stuff', () => {
     expect(f.fan).toEqual({ x: 420, n: 1, b: ['w1'], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } } })
     await call('PUT', '/me/profile', { share: false }, b)
     expect((await call('GET', '/friends', undefined, a)).body.friends[0].fan).toBeUndefined()
+  })
+})
+
+describe('live calls and challenges', () => {
+  it('counts votes, keeps the first answer, and shows friends only', async () => {
+    const a = await join('austin'), b = await join('bobby'), c = await join('carla')
+    expect((await call('POST', '/calls', { g: '401', q: 'ns3', o: 'h' })).status).toBe(401)
+    for (const [t, o] of [[a, 'h'], [b, 'a'], [c, 'h'], [a, 'a']]) expect((await call('POST', '/calls', { g: '401', q: 'ns3', o }, t)).status).toBe(200)
+    expect((await call('GET', '/calls?g=401', undefined, a)).body).toMatchObject({ votes: { ns3: { h: 2, a: 1 } }, friends: [] })
+    await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
+    expect((await call('GET', '/calls?g=401', undefined, a)).body.friends).toEqual([{ q: 'ns3', o: 'a', h: 'bobby' }])
+    await call('PUT', '/me/profile', { share: false }, b)
+    expect((await call('GET', '/calls?g=401', undefined, a)).body.friends).toEqual([])
+    for (const x of [{ g: '4;1', q: 'ns3', o: 'h' }, { g: '401', q: '<b>', o: 'h' }, { g: '401', q: 'ns3', o: '' }, {}]) expect((await call('POST', '/calls', x, a)).status).toBe(400)
+    expect((await call('GET', '/calls?g=%27', undefined, a)).status).toBe(400)
+    expect((await call('DELETE', '/me', { confirm: 'DELETE' }, c)).status).toBe(200)
+    expect((await call('GET', '/calls?g=401', undefined, a)).body.votes).toEqual({ ns3: { h: 1, a: 1 } })
+  })
+  it('syncs calls and challenges, and drops junk', async () => {
+    const a = await join('austin')
+    await call('PUT', '/me/app', { state: { fan: { c: { 'nba.401.ns3': ['h', 1, 1798900000000], 'nba.401.qw2': ['a', null, 1798900000000], 'nba.401.x': ['<b>', 1, 1], 'mlb.1.x': ['h', 1, 1] }, m: { 20270102: { who: 1, play: 1, '<b>': 1 }, bad: { who: 1 } }, z: 20270102 } } }, a)
+    expect((await call('GET', '/me/app', undefined, a)).body.state.fan).toMatchObject({ c: { 'nba.401.ns3': ['h', 1, 1798900000000], 'nba.401.qw2': ['a', null, 1798900000000] }, m: { 20270102: { who: 1, play: 1 } }, z: 20270102 })
   })
 })

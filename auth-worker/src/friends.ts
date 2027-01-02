@@ -8,6 +8,8 @@
  *  POST   /friends/respond   { handle, accept }
  *  POST   /friends/remove    { handle }                       unfriend, or take back a request
  *  POST   /friends/block     { handle }   |  /friends/unblock { handle }
+ *  POST   /calls             { g, q, o }                      one answer to a live question, the first one stands
+ *  GET    /calls?g=           -> { votes, friends }            vote counts, and what friends who share took
  * People are only ever found by their exact username. Emails and ids never leave the Worker.
  */
 import type { Env } from './index'
@@ -15,6 +17,7 @@ import type { Env } from './index'
 export interface Tools {
   env: Env; uid: string; path: string; method: string
   body: (max?: number) => Promise<any>
+  query: (k: string) => string
   json: (b: unknown, s?: number) => Response
   fail: (status: number, code: string, msg: string) => never
   limit: (action: string, max: number, win: number) => Promise<void>
@@ -54,7 +57,7 @@ export function cleanState(s: any) {
   for (const id of saved) { const t = num2(o.svt?.[id]); if (t) svt[id] = t }
   return { stars, saved, svt, picks, fan: cleanFan(o.fan) }
 }
-const DAY = /^20\d{6}$/, QUIZ = /^(d|(nba|nfl|cbb|cfb)\d{1,9})$/, KEY = /^\w{1,40}$/
+const DAY = /^20\d{6}$/, QUIZ = /^(d|(nba|nfl|cbb|cfb)\d{1,9})$/, KEY = /^\w{1,40}$/, CALL = /^(nba|nfl|cbb|cfb)\.\w{1,24}\.\w{1,12}$/, OPT = /^\w{1,20}$/
 const int = (v: unknown, hi: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(hi, Math.round(v))) : 0
 const pairs = (v: unknown, n: number) => v && typeof v === 'object' && !Array.isArray(v) ? Object.entries(v as Record<string, any>).slice(0, n) : []
 /** Games watched, trivia scores, settled picks and badges. Same rule: known fields and sane values only. */
@@ -76,7 +79,11 @@ export function cleanFan(f: any) {
   }
   for (const [id, v] of pairs(f.k, 1000)) if (KEY.test(id)) k[id] = int(v, 2)
   for (const [id, v] of pairs(f.b, 80)) if (/^\w{1,8}$/.test(id) && num2(v)) b[id] = v
-  return { w, t, k, b, f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
+  // Live calls: what was picked, how it came out, when. Challenges: which of the day's three are done.
+  const c: Record<string, any[]> = {}, m: Record<string, Record<string, number>> = {}
+  for (const [id, v] of pairs(f.c, 500)) if (CALL.test(id) && Array.isArray(v) && OPT.test(String(v[0])) && num2(v[2])) c[id] = [String(v[0]), v[1] === 1 || v[1] === 0 || v[1] === -1 ? v[1] : null, v[2]]
+  for (const [day, q] of pairs(f.m, 400)) { if (!DAY.test(day)) continue; const o = Object.fromEntries(pairs(q, 6).filter(([id]) => /^[a-z]{2,8}$/.test(id)).slice(0, 3).map(([id]) => [id, 1])); if (Object.keys(o).length) m[day] = o }
+  return { w, t, k, b, c, m, z: int(f.z, 21000000), f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
 }
 /** What a friend gets to see: level, badges, how many games, and trivia from the last few days. Never the watch log itself. */
 function fanCard(f: any) {
@@ -126,6 +133,23 @@ export async function friends(t: Tools): Promise<Response | null> {
     const s = JSON.stringify(cleanState((await t.body(200_000)).state))
     const r = await env.DB.prepare('INSERT INTO app_state (user_id, json, v, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(user_id) DO UPDATE SET json = excluded.json, v = v + 1, updated_at = excluded.updated_at RETURNING v').bind(uid, s, Date.now()).first<{ v: number }>()
     return json({ ok: true, v: r?.v ?? 1 })
+  }
+
+  if (p === '/calls' && M === 'POST') {
+    await t.limit('calls-user', 300, 3600)
+    const b = await t.body(512), g = String(b.g ?? ''), q = String(b.q ?? ''), o = String(b.o ?? '')
+    if (!/^\w{1,24}$/.test(g) || !/^\w{1,12}$/.test(q) || !OPT.test(o)) fail(400, 'bad_call', 'That call did not go through.')
+    await env.DB.prepare('INSERT INTO calls (g, q, user_id, o, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(g, q, user_id) DO NOTHING').bind(g, q, uid, o, Date.now()).run()
+    return json({ ok: true })
+  }
+  if (p === '/calls' && M === 'GET') {
+    const g = t.query('g')
+    if (!/^\w{1,24}$/.test(g)) fail(400, 'bad_call', 'No such game.')
+    const V = (await env.DB.prepare('SELECT q, o, COUNT(*) AS n FROM calls WHERE g = ? GROUP BY q, o').bind(g).all<any>()).results ?? [], votes: Record<string, Record<string, number>> = {}
+    for (const r of V) (votes[r.q] ??= {})[r.o] = r.n
+    const fr = (await env.DB.prepare(`SELECT c.q, c.o, p.handle AS h FROM calls c JOIN profiles p ON p.user_id = c.user_id AND p.share_picks = 1
+      WHERE c.g = ?1 AND c.user_id IN (SELECT CASE WHEN a = ?2 THEN b ELSE a END FROM friendships WHERE ok = 1 AND (a = ?2 OR b = ?2)) ORDER BY c.at LIMIT 200`).bind(g, uid).all<any>()).results ?? []
+    return json({ ok: true, votes, friends: fr })
   }
 
   if (p === '/friends' && M === 'GET') {
