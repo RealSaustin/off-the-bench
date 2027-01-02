@@ -107,3 +107,23 @@ describe('sync and safety', () => {
     const db = new DatabaseSync(':memory:'), q = readFileSync(new URL('../schema.sql', import.meta.url).pathname, 'utf8'); db.exec(q); db.exec(q)
   })
 })
+
+describe('fan stuff', () => {
+  const fan = { w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107], evil: '<b>' }, { g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1 }, { g: '<x>', l: 'nba', a: 'A', h: 'B', d: 1 }], t: { 20270102: { d: [430, 5, '11111'], nba26: [900, 9, '11011'], bad: [1, 1, '11111'] }, nope: {} }, k: { abc: 1, 'a b': 1 }, b: { w1: 1798900000000, x: 'no' }, f: 2, p: 14, x: 420 }
+  it('keeps clean fan data, and college teams keep their id', async () => {
+    const a = await join('austin')
+    await call('PUT', '/me/app', { state: { fan, stars: [{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }] } }, a)
+    const s = (await call('GET', '/me/app', undefined, a)).body.state
+    expect(s.stars).toEqual([{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }])
+    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, f: 2, p: 14, x: 420 })
+  })
+  it('shows friends the card, never the log, and nothing once sharing is off', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    await call('PUT', '/me/app', { state: { fan } }, b)
+    await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
+    const f = (await call('GET', '/friends', undefined, a)).body.friends[0]
+    expect(f.fan).toEqual({ x: 420, n: 1, b: ['w1'], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } } })
+    await call('PUT', '/me/profile', { share: false }, b)
+    expect((await call('GET', '/friends', undefined, a)).body.friends[0].fan).toBeUndefined()
+  })
+})

@@ -1,7 +1,7 @@
 /**
  * Friends and sync for the Perks app. Every route needs a session.
  *  PUT    /me/profile        { handle?, name?, share? }       -> { user }
- *  GET    /me/app            -> { v, state }                  followed teams, saved games, picks
+ *  GET    /me/app            -> { v, state }                  followed teams, saved games, picks, and fan stuff (watched, trivia, badges)
  *  PUT    /me/app            { state }                        -> { v }
  *  GET    /friends           -> { friends, incoming, outgoing, blocked }
  *  POST   /friends/request   { handle }                       -> { status: 'sent' | 'friends' }
@@ -48,11 +48,41 @@ export function cleanState(s: any) {
     if (v !== null) q.v = v
     picks.push(q)
   }
-  const stars = arr(o.stars, 200).filter(t => t && LG.test(String(t.lg)) && str(t.ab, 8)).map(t => ({ ab: str(t.ab, 8), lg: t.lg }))
+  const stars = arr(o.stars, 200).filter(t => t && LG.test(String(t.lg)) && str(t.ab, 8)).map(t => ({ ab: str(t.ab, 8), lg: t.lg, ...(/^\d{1,9}$/.test(String(t.id ?? '')) ? { id: String(t.id), n: str(t.n, 40) } : {}) }))
   const saved = arr(o.saved, 100).map(String).filter(x => /^\w{1,24}$/.test(x))
   const svt: Record<string, number> = {}
   for (const id of saved) { const t = num2(o.svt?.[id]); if (t) svt[id] = t }
-  return { stars, saved, svt, picks }
+  return { stars, saved, svt, picks, fan: cleanFan(o.fan) }
+}
+const DAY = /^20\d{6}$/, QUIZ = /^(d|(nba|nfl|cbb|cfb)\d{1,9})$/, KEY = /^\w{1,40}$/
+const int = (v: unknown, hi: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(hi, Math.round(v))) : 0
+const pairs = (v: unknown, n: number) => v && typeof v === 'object' && !Array.isArray(v) ? Object.entries(v as Record<string, any>).slice(0, n) : []
+/** Games watched, trivia scores, settled picks and badges. Same rule: known fields and sane values only. */
+export function cleanFan(f: any) {
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return undefined
+  const w: any[] = []; const seen = new Set<string>()
+  for (const g of Array.isArray(f.w) ? f.w.slice(0, 600) : []) {
+    const id = String(g?.g ?? '')
+    if (!/^\w{1,24}$/.test(id) || seen.has(id) || !LG.test(String(g.l)) || !str(g.a, 8) || !str(g.h, 8) || !num2(g.d)) continue
+    seen.add(id)
+    w.push({ g: id, l: g.l, a: str(g.a, 8), h: str(g.h, 8), d: g.d, ...(g.n ? { n: 1 } : {}), ...(Array.isArray(g.s) ? { s: [int(g.s[0], 400), int(g.s[1], 400)] } : {}), ...(g.x ? { x: 1 } : {}) })
+  }
+  const t: Record<string, Record<string, any>> = {}, k: Record<string, number> = {}, b: Record<string, number> = {}
+  for (const [day, q] of pairs(f.t, 400)) {
+    if (!DAY.test(day)) continue
+    const o: Record<string, any> = {}
+    for (const [id, r] of pairs(q, 40)) if (QUIZ.test(id) && Array.isArray(r) && /^[01]{5}$/.test(String(r[2]))) o[id] = [int(r[0], 500), int(r[1], 5), String(r[2])]
+    if (Object.keys(o).length) t[day] = o
+  }
+  for (const [id, v] of pairs(f.k, 1000)) if (KEY.test(id)) k[id] = int(v, 2)
+  for (const [id, v] of pairs(f.b, 80)) if (/^\w{1,8}$/.test(id) && num2(v)) b[id] = v
+  return { w, t, k, b, f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
+}
+/** What a friend gets to see: level, badges, how many games, and trivia from the last few days. Never the watch log itself. */
+function fanCard(f: any) {
+  if (!f) return undefined
+  const days = Object.keys(f.t ?? {}).sort().slice(-3)
+  return { x: f.x ?? 0, n: (f.w ?? []).length, b: Object.keys(f.b ?? {}).sort((x, y) => f.b[y] - f.b[x]), t: Object.fromEntries(days.map(d => [d, f.t[d]])) }
 }
 const num2 = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1e14 ? v : 0
 
@@ -106,9 +136,9 @@ export async function friends(t: Tools): Promise<Response | null> {
        WHERE f.a = ?1 OR f.b = ?1 ORDER BY p.handle`).bind(uid).all<any>()).results ?? [])
     const who = (r: any) => ({ handle: r.handle, name: r.name ?? '' })
     const list = rows.filter(r => r.ok).map(r => {
-      let picks: Pick[] = []
-      if (r.json) try { picks = JSON.parse(r.json).picks ?? [] } catch { /* skip */ }
-      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60) }
+      let picks: Pick[] = [], fan: any
+      if (r.json) try { const s = JSON.parse(r.json); picks = s.picks ?? []; fan = fanCard(s.fan) } catch { /* skip */ }
+      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60), ...(fan ? { fan } : {}) }
     })
     const blocked = ((await env.DB.prepare('SELECT p.handle FROM blocks b JOIN profiles p ON p.user_id = b.blocked_id WHERE b.user_id = ? ORDER BY p.handle').bind(uid).all<{ handle: string }>()).results ?? []).map(r => r.handle)
     return json({ ok: true, friends: list, incoming: rows.filter(r => !r.ok && r.by_id !== uid).map(who), outgoing: rows.filter(r => !r.ok && r.by_id === uid).map(who), blocked })
