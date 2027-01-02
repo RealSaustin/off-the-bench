@@ -139,9 +139,9 @@ function flagsAt(g, i) {
     for (const s of tx.replace(/(declined|offsetting),? (?=[A-Z&]{2,6} [A-Z][a-z])/g, '$1 PENALTY ').split(/(?=PENALTY |Penalty on )/)) { if (!/^penalty /i.test(s) || /declined|offset|superseded/i.test(s)) continue;
       const m = s.match(/^penalty (?:on )?([A-Z&]{2,6})(?:-([^,]+))?,? ?([A-Za-z][\w \/'&-]*?)(?:,| \(| \d|\.|$)/i); if (!m) continue;
       const x = spotOf(g, m[1].toUpperCase(), 1); if (x == null) continue;
-      const y = s.match(/(\d+) yards?,? (?:enforced|from)[^.,]*/), key = m[1] + m[3] + (m[2] || s.match(/\(([^)]+)\)/)?.[1] || ''), at = key + (y?.[0] || ''); if (here.includes(key) || was.includes(at)) continue; const gr = /Grounding/i.test(m[3]); if (g.lg === 'nfl' ? gr : !y && !gr && !/Out of Bounds/i.test(m[3])) continue; here.push(key); now.push(at);
-      // Grounding goes down as a sack: the NFL leaves the flag out, college counts it with no yards
-      out.push({ q, w: x < 60 ? 0 : 1, t: m[3].trim(), n: (m[2] || s.match(/\((?:#\d+ )?([^)]+)\)/)?.[1] || '').trim(), y: y && !gr ? +y[1] : 0 }); } was = now; }
+      const y = s.match(/(\d+) yards?,? (?:enforced|from)[^.,]*/), key = m[1] + m[3] + (m[2] || s.match(/\(([^)]+)\)/)?.[1] || ''), at = key + (y?.[0] || ''); if (here.includes(key) || was.includes(at)) continue; const gr = /Grounding/i.test(m[3]); if (g.lg === 'nfl' ? gr && /Sack/.test(g.plays[q][10]) : !y && !/Grounding|Out of Bounds|Touch/i.test(m[3])) continue; here.push(key); now.push(at);
+      // Grounding on a sack: the NFL leaves the flag out, college counts it with no yards
+      out.push({ q, w: x < 60 ? 0 : 1, t: m[3].trim(), n: (m[2] || s.match(/\((?:#\d+ )?([^)]+)\)/)?.[1] || '').trim(), y: y && !(gr && g.lg === 'cfb') ? +y[1] : 0 }); } was = now; }
   return out;
 }
 
