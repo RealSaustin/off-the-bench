@@ -1,0 +1,10 @@
+<!doctype html><title>probe</title><body style="background:#fff;color:#000;font:12px monospace;white-space:pre-wrap"><script>
+const L=s=>document.body.append(s+'\n'),B='https://site.api.espn.com/apis/site/v2/sports/basketball/',lg=new URLSearchParams(location.search).get('l')||'nba';
+(async()=>{const s=await(await fetch(B+lg+'/scoreboard?_='+Date.now())).json();for(const e of s.events){const st=e.status;L(e.id+' '+e.shortName+' '+st.type.state+' '+st.displayClock+' p'+st.period);if(st.type.state==='pre')continue;const j=await(await fetch(B+lg+'/summary?event='+e.id)).json();
+for(const t of j.boxscore.players||[]){const A=t.statistics[0].athletes;const row=A.map(a=>a.athlete.shortName+(a.starter?'*':'')+(a.active?'[A]':'')+(a.didNotPlay?'(dnp)':''));
+// subs
+const id=String(t.team.id),on=new Set(A.filter(a=>a.starter).map(a=>a.athlete.displayName));let n=0,bad=[];for(const p of j.plays||[]){const m=(p.text||'').match(/^(.+?) enters the game for (.+?)\.?$/);if(!m||String(p.team?.id)!==id)continue;n++;if(!on.has(m[2]))bad.push(m[2]+'@'+p.period.number+' '+p.clock.displayValue);on.delete(m[2]);on.add(m[1])}
+L('  '+t.team.abbreviation+': '+row.join(', '));L('    subs '+n+' on now('+on.size+'): '+[...on].join(', ')+' | odd '+bad.slice(0,5).join('; '))}
+const sub=(j.plays||[]).filter(p=>/enters|subb|substit/i.test((p.text||'')+(p.type?.text||'')));L('  sample '+JSON.stringify(sub.slice(-2).map(p=>[p.type,p.text,p.period.number,p.clock.displayValue,p.team,p.participants])));
+L('  keys '+Object.keys(j.boxscore.players?.[0]?.statistics[0].athletes[0]||{}).join()+' | '+Object.keys(j).join());if(j.onCourt||j.lineups)L(JSON.stringify(j.onCourt||j.lineups).slice(0,500))}document.title='DONE';L('END')})().catch(e=>L('ERR '+e))
+</script>
