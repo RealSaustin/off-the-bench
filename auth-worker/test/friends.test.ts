@@ -1,0 +1,109 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import worker, { type Env } from '../src/index'
+import { memoryD1 } from './d1shim'
+
+const ORIGIN = 'https://realsaustin.github.io'
+let env: Env
+async function call(method: string, path: string, body?: unknown, token?: string, origin = ORIGIN) {
+  const r = await worker.fetch(new Request(`https://otb-auth.test${path}`, {
+    method, headers: { Origin: origin, 'CF-Connecting-IP': '1.1.1.1', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined,
+  }), env)
+  return { status: r.status, body: await r.json() as any, headers: r.headers }
+}
+const join = async (handle: string) => (await call('POST', '/auth/signup', { email: `${handle}@example.com`, password: 'hunter22!', handle })).body.token as string
+const pick = (k: string, o: object = {}) => ({ k, pid: '1', n: 'Jalen Green', tm: 'PHX', lg: 'nba', st: 'pts', line: 22.5, over: true, md: 'live', ...o })
+beforeEach(() => { env = { DB: memoryD1(new URL('../schema.sql', import.meta.url).pathname), ALLOWED_ORIGINS: `https://lilac-cipher-r42e.here.now,${ORIGIN}`, APP_URL: `${ORIGIN}/`, PBKDF2_ITER: '1000' } })
+
+describe('usernames', () => {
+  it('signs up with one, keeps them unique and hides emails', async () => {
+    const t = await join('austin')
+    const me = (await call('GET', '/auth/me', undefined, t)).body.user
+    expect(me.handle).toBe('austin'); expect(me.share).toBe(true)
+    const dup = await call('POST', '/auth/signup', { email: 'x@example.com', password: 'hunter22!', handle: 'AUSTIN' })
+    expect(dup.status).toBe(409); expect(dup.body.error).toBe('handle_taken')
+    // the failed try must not leave an account behind
+    expect((await call('POST', '/auth/login', { email: 'x@example.com', password: 'hunter22!' })).status).toBe(401)
+    expect((await call('POST', '/auth/signup', { email: 'y@example.com', password: 'hunter22!', handle: 'admin' })).status).toBe(409)
+    expect((await call('POST', '/auth/signup', { email: 'z@example.com', password: 'hunter22!', handle: 'no spaces' })).status).toBe(400)
+  })
+  it('lets an older account add and change one', async () => {
+    const t = (await call('POST', '/auth/signup', { email: 'old@example.com', password: 'hunter22!' })).body.token
+    expect((await call('GET', '/auth/me', undefined, t)).body.user.handle).toBe('')
+    expect((await call('PUT', '/me/profile', { share: false }, t)).status).toBe(400)
+    expect((await call('PUT', '/me/profile', { handle: '@Old_Head', share: false }, t)).body).toMatchObject({ handle: 'old_head', share: false })
+    await join('taken1')
+    expect((await call('PUT', '/me/profile', { handle: 'taken1' }, t)).status).toBe(409)
+  })
+})
+describe('friends', () => {
+  it('asks, accepts, shares picks, then unfriends', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    await call('PUT', '/me/app', { state: { picks: [pick('p1', { res: 'W', v: 30 })] } }, b)
+    expect((await call('POST', '/friends/request', { handle: 'nobody1' }, a)).status).toBe(404)
+    expect((await call('POST', '/friends/request', { handle: 'austin' }, a)).status).toBe(404)
+    expect((await call('POST', '/friends/request', { handle: '@Bobby' }, a)).body.status).toBe('sent')
+    // nothing is shared before it is accepted
+    let f = (await call('GET', '/friends', undefined, a)).body
+    expect(f.friends).toEqual([]); expect(f.outgoing).toEqual([{ handle: 'bobby', name: '' }]); expect(JSON.stringify(f)).not.toContain('Jalen')
+    // you cannot accept your own request
+    expect((await call('POST', '/friends/respond', { handle: 'bobby', accept: true }, a)).status).toBe(404)
+    expect((await call('GET', '/friends', undefined, b)).body.incoming[0].handle).toBe('austin')
+    expect((await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)).status).toBe(200)
+    f = (await call('GET', '/friends', undefined, a)).body
+    expect(f.friends[0]).toMatchObject({ handle: 'bobby', share: true }); expect(f.friends[0].picks[0]).toMatchObject({ n: 'Jalen Green', res: 'W', v: 30 })
+    expect(JSON.stringify(f)).not.toContain('@example.com')
+    await call('PUT', '/me/profile', { share: false }, b)
+    f = (await call('GET', '/friends', undefined, a)).body
+    expect(f.friends[0]).toMatchObject({ share: false, picks: [] })
+    await call('POST', '/friends/remove', { handle: 'austin' }, b)
+    expect((await call('GET', '/friends', undefined, a)).body.friends).toEqual([])
+  })
+  it('two people asking each other become friends', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    await call('POST', '/friends/request', { handle: 'bobby' }, a)
+    expect((await call('POST', '/friends/request', { handle: 'austin' }, b)).body.status).toBe('friends')
+  })
+  it('block ends the friendship and stays quiet about it', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
+    await call('POST', '/friends/block', { handle: 'austin' }, b)
+    expect((await call('GET', '/friends', undefined, a)).body.friends).toEqual([])
+    expect((await call('POST', '/friends/request', { handle: 'bobby' }, a)).body.status).toBe('sent')
+    const f = (await call('GET', '/friends', undefined, b)).body
+    expect(f.incoming).toEqual([]); expect(f.blocked).toEqual(['austin'])
+    expect((await call('POST', '/friends/request', { handle: 'austin' }, b)).status).toBe(409)
+    await call('POST', '/friends/unblock', { handle: 'austin' }, b)
+    expect((await call('GET', '/friends', undefined, b)).body.blocked).toEqual([])
+  })
+})
+describe('sync and safety', () => {
+  it('keeps teams, saved games and picks, and drops junk', async () => {
+    const t = await join('austin')
+    expect((await call('GET', '/me/app', undefined, t)).body).toMatchObject({ v: 0, state: null })
+    const r = await call('PUT', '/me/app', { state: { stars: [{ ab: 'UTAH', lg: 'nba', evil: 1 }, { ab: 'X', lg: 'zzz' }], saved: ['401910240', 'bad id!'], svt: { '401910240': 1798862630859, nope: 4 }, picks: [pick('a'), pick('a'), pick('b', { line: 'x' }), pick('c', { n: '<img src=x onerror=1>', extra: 'z' }), null], other: 5 } }, t)
+    expect(r.body.v).toBe(1)
+    const s = (await call('GET', '/me/app', undefined, t)).body.state
+    expect(s.stars).toEqual([{ ab: 'UTAH', lg: 'nba' }]); expect(s.saved).toEqual(['401910240']); expect(s.svt).toEqual({ '401910240': 1798862630859 })
+    expect(s.picks.map((p: any) => p.k)).toEqual(['a', 'c']); expect(JSON.stringify(s)).not.toMatch(/[<>]|extra|other/)
+    expect((await call('PUT', '/me/app', { state: s }, t)).body.v).toBe(2)
+  })
+  it('needs a session and allows the new site only', async () => {
+    for (const [m, p] of [['GET', '/friends'], ['GET', '/me/app'], ['PUT', '/me/profile'], ['POST', '/friends/request']]) expect((await call(m, p, m === 'GET' ? undefined : {})).status).toBe(401)
+    expect((await call('GET', '/health')).headers.get('Access-Control-Allow-Origin')).toBe(ORIGIN)
+    expect((await call('GET', '/health', undefined, undefined, 'https://evil.example')).headers.get('Access-Control-Allow-Origin')).toBe(null)
+    expect((await call('GET', '/auth/config')).body.friends).toBe(true)
+  })
+  it('deleting an account clears everything and frees the username', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('PUT', '/me/app', { state: { picks: [pick('a')] } }, a)
+    await call('POST', '/friends/block', { handle: 'austin' }, b)
+    expect((await call('DELETE', '/me', { confirm: 'DELETE' }, a)).status).toBe(200)
+    expect((await call('GET', '/friends', undefined, b)).body).toMatchObject({ friends: [], incoming: [], blocked: [] })
+    expect((await call('GET', '/auth/me', undefined, a)).status).toBe(401)
+    expect(await join('austin')).toBeTruthy()
+  })
+  it('schema can run twice on a live database', async () => {
+    const { readFileSync } = await import('node:fs'); const { DatabaseSync } = await import('node:sqlite')
+    const db = new DatabaseSync(':memory:'), q = readFileSync(new URL('../schema.sql', import.meta.url).pathname, 'utf8'); db.exec(q); db.exec(q)
+  })
+})

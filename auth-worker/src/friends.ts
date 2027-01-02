@@ -1,0 +1,160 @@
+/**
+ * Friends and sync for the Perks app. Every route needs a session.
+ *  PUT    /me/profile        { handle?, name?, share? }       -> { user }
+ *  GET    /me/app            -> { v, state }                  followed teams, saved games, picks
+ *  PUT    /me/app            { state }                        -> { v }
+ *  GET    /friends           -> { friends, incoming, outgoing, blocked }
+ *  POST   /friends/request   { handle }                       -> { status: 'sent' | 'friends' }
+ *  POST   /friends/respond   { handle, accept }
+ *  POST   /friends/remove    { handle }                       unfriend, or take back a request
+ *  POST   /friends/block     { handle }   |  /friends/unblock { handle }
+ * People are only ever found by their exact username. Emails and ids never leave the Worker.
+ */
+import type { Env } from './index'
+
+export interface Tools {
+  env: Env; uid: string; path: string; method: string
+  body: (max?: number) => Promise<any>
+  json: (b: unknown, s?: number) => Response
+  fail: (status: number, code: string, msg: string) => never
+  limit: (action: string, max: number, win: number) => Promise<void>
+}
+export const HANDLE_RE = /^[a-z0-9_]{3,20}$/
+export const TAKEN = new Set(['admin', 'administrator', 'support', 'help', 'perks', 'offthebench', 'off_the_bench', 'official', 'staff', 'mod', 'moderator', 'root', 'system', 'null', 'undefined', 'me', 'you'])
+export const cleanHandle = (v: unknown) => typeof v === 'string' ? v.trim().replace(/^@/, '').toLowerCase() : ''
+const MAX_FRIENDS = 200
+const pair = (x: string, y: string) => x < y ? [x, y] : [y, x]
+const str = (v: unknown, n: number) => typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').slice(0, n) : ''
+const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 1e5 ? v : null
+const LG = /^(nba|nfl|cbb|cfb)$/
+
+export interface Pick { k: string; pid: string; n: string; tm: string; lg: string; st: string; line: number; over: boolean; md: 'live'; gid?: string; bk?: string; hit?: number; res?: 'W' | 'L' | 'V'; v?: number }
+/** Only known fields, only sane values, so nobody can store junk that lands on a friend's screen */
+export function cleanState(s: any) {
+  const o = s && typeof s === 'object' && !Array.isArray(s) ? s : {}
+  const arr = (v: unknown, n: number): any[] => Array.isArray(v) ? v.slice(0, n) : []
+  const picks: Pick[] = []; const seen = new Set<string>()
+  for (const p of arr(o.picks, 400)) {
+    if (!p || typeof p !== 'object') continue
+    const k = str(p.k, 40), line = num(p.line), lg = str(p.lg, 3)
+    if (!k || seen.has(k) || line === null || !LG.test(lg) || !str(p.n, 60) || !str(p.st, 12)) continue
+    seen.add(k)
+    const q: Pick = { k, pid: str(String(p.pid ?? ''), 20), n: str(p.n, 60), tm: str(p.tm, 8), lg, st: str(p.st, 12), line, over: !!p.over, md: 'live' }
+    if (/^\w{1,24}$/.test(String(p.gid ?? ''))) q.gid = String(p.gid)
+    if (/^[A-Z0-9]{1,5}$/.test(String(p.bk ?? ''))) q.bk = p.bk
+    const hit = num(p.hit), v = num(p.v)
+    if (hit !== null && hit >= 0 && hit <= 1) q.hit = hit
+    if (p.res === 'W' || p.res === 'L' || p.res === 'V') q.res = p.res
+    if (v !== null) q.v = v
+    picks.push(q)
+  }
+  const stars = arr(o.stars, 200).filter(t => t && LG.test(String(t.lg)) && str(t.ab, 8)).map(t => ({ ab: str(t.ab, 8), lg: t.lg }))
+  const saved = arr(o.saved, 100).map(String).filter(x => /^\w{1,24}$/.test(x))
+  const svt: Record<string, number> = {}
+  for (const id of saved) { const t = num2(o.svt?.[id]); if (t) svt[id] = t }
+  return { stars, saved, svt, picks }
+}
+const num2 = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1e14 ? v : 0
+
+export async function profileOf(env: Env, uid: string) {
+  const p = await env.DB.prepare('SELECT handle, share_picks FROM profiles WHERE user_id = ?').bind(uid).first<{ handle: string; share_picks: number }>()
+  return { handle: p?.handle ?? '', share: p ? !!p.share_picks : true }
+}
+
+export async function friends(t: Tools): Promise<Response | null> {
+  const { env, uid, path: p, method: M, json, fail } = t
+  const idOf = async (h: string) => HANDLE_RE.test(h) ? (await env.DB.prepare('SELECT user_id FROM profiles WHERE handle = ?').bind(h).first<{ user_id: string }>())?.user_id ?? '' : ''
+  const needHandle = async () => { const h = cleanHandle((await t.body(1024)).handle); const id = await idOf(h); if (!id || id === uid) fail(404, 'no_user', 'No one has that username.'); return id }
+
+  if (p === '/me/profile' && M === 'PUT') {
+    await t.limit('profile-user', 30, 3600)
+    const b = await t.body(2048), now = Date.now(), cur = await profileOf(env, uid)
+    let handle = cur.handle
+    if (b.handle !== undefined) {
+      handle = cleanHandle(b.handle)
+      if (!HANDLE_RE.test(handle)) fail(400, 'bad_handle', 'Use 3 to 20 letters, numbers or underscores.')
+      if (TAKEN.has(handle)) fail(409, 'handle_taken', 'That username is taken.')
+    }
+    if (!handle) fail(400, 'bad_handle', 'Pick a username first.')
+    const share = typeof b.share === 'boolean' ? b.share : cur.share
+    const owner = await idOf(handle)
+    if (owner && owner !== uid) fail(409, 'handle_taken', 'That username is taken.')
+    try {
+      await env.DB.prepare('INSERT INTO profiles (user_id, handle, share_picks, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET handle = excluded.handle, share_picks = excluded.share_picks, updated_at = excluded.updated_at')
+        .bind(uid, handle, share ? 1 : 0, now).run()
+    } catch { fail(409, 'handle_taken', 'That username is taken.') }
+    if (typeof b.name === 'string') await env.DB.prepare('UPDATE users SET name = ?, updated_at = ? WHERE id = ?').bind(str(b.name, 40).trim() || null, now, uid).run()
+    return json({ ok: true, handle, share })
+  }
+
+  if (p === '/me/app' && M === 'GET') {
+    const r = await env.DB.prepare('SELECT json, v FROM app_state WHERE user_id = ?').bind(uid).first<{ json: string; v: number }>()
+    return json({ ok: true, v: r?.v ?? 0, state: r ? JSON.parse(r.json) : null })
+  }
+  if (p === '/me/app' && M === 'PUT') {
+    await t.limit('app-user', 600, 3600)
+    const s = JSON.stringify(cleanState((await t.body(200_000)).state))
+    const r = await env.DB.prepare('INSERT INTO app_state (user_id, json, v, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(user_id) DO UPDATE SET json = excluded.json, v = v + 1, updated_at = excluded.updated_at RETURNING v').bind(uid, s, Date.now()).first<{ v: number }>()
+    return json({ ok: true, v: r?.v ?? 1 })
+  }
+
+  if (p === '/friends' && M === 'GET') {
+    const rows = ((await env.DB.prepare(
+      `SELECT f.ok, f.by_id, f.created_at AS since, p.handle, p.share_picks AS share, u.name, CASE WHEN f.ok = 1 AND p.share_picks = 1 THEN s.json END AS json
+       FROM friendships f JOIN users u ON u.id = CASE WHEN f.a = ?1 THEN f.b ELSE f.a END
+       JOIN profiles p ON p.user_id = u.id LEFT JOIN app_state s ON s.user_id = u.id
+       WHERE f.a = ?1 OR f.b = ?1 ORDER BY p.handle`).bind(uid).all<any>()).results ?? [])
+    const who = (r: any) => ({ handle: r.handle, name: r.name ?? '' })
+    const list = rows.filter(r => r.ok).map(r => {
+      let picks: Pick[] = []
+      if (r.json) try { picks = JSON.parse(r.json).picks ?? [] } catch { /* skip */ }
+      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60) }
+    })
+    const blocked = ((await env.DB.prepare('SELECT p.handle FROM blocks b JOIN profiles p ON p.user_id = b.blocked_id WHERE b.user_id = ? ORDER BY p.handle').bind(uid).all<{ handle: string }>()).results ?? []).map(r => r.handle)
+    return json({ ok: true, friends: list, incoming: rows.filter(r => !r.ok && r.by_id !== uid).map(who), outgoing: rows.filter(r => !r.ok && r.by_id === uid).map(who), blocked })
+  }
+
+  if (p === '/friends/request' && M === 'POST') {
+    await t.limit('friend-req', 40, 3600)
+    if (!(await profileOf(env, uid)).handle) fail(400, 'no_handle', 'Pick a username first.')
+    const id = await needHandle(), [a, b] = pair(uid, id)
+    const mine = await env.DB.prepare('SELECT 1 AS x FROM blocks WHERE user_id = ? AND blocked_id = ?').bind(uid, id).first()
+    if (mine) fail(409, 'blocked', 'You blocked them. Unblock them first.')
+    // Someone who blocked you is never told apart from someone who has not answered yet
+    if (await env.DB.prepare('SELECT 1 AS x FROM blocks WHERE user_id = ? AND blocked_id = ?').bind(id, uid).first()) return json({ ok: true, status: 'sent' })
+    const cur = await env.DB.prepare('SELECT ok, by_id FROM friendships WHERE a = ? AND b = ?').bind(a, b).first<{ ok: number; by_id: string }>()
+    if (cur?.ok) return json({ ok: true, status: 'friends' })
+    if (cur && cur.by_id !== uid) { await env.DB.prepare('UPDATE friendships SET ok = 1, created_at = ? WHERE a = ? AND b = ?').bind(Date.now(), a, b).run(); return json({ ok: true, status: 'friends' }) }
+    if (!cur) {
+      const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM friendships WHERE a = ?1 OR b = ?1').bind(uid).first<{ n: number }>()
+      if ((n?.n ?? 0) >= MAX_FRIENDS) fail(409, 'full', `You can have up to ${MAX_FRIENDS} friends.`)
+      await env.DB.prepare('INSERT INTO friendships (a, b, by_id, ok, created_at) VALUES (?, ?, ?, 0, ?) ON CONFLICT(a, b) DO NOTHING').bind(a, b, uid, Date.now()).run()
+    }
+    return json({ ok: true, status: 'sent' })
+  }
+  if (p === '/friends/respond' && M === 'POST') {
+    const body = await t.body(1024), id = await idOf(cleanHandle(body.handle)), [a, b] = pair(uid, id)
+    const cur = id ? await env.DB.prepare('SELECT ok, by_id FROM friendships WHERE a = ? AND b = ?').bind(a, b).first<{ ok: number; by_id: string }>() : null
+    if (!cur || cur.ok || cur.by_id === uid) fail(404, 'no_request', 'That request is gone.')
+    await env.DB.prepare(body.accept === true ? 'UPDATE friendships SET ok = 1 WHERE a = ? AND b = ?' : 'DELETE FROM friendships WHERE a = ? AND b = ?').bind(a, b).run()
+    return json({ ok: true })
+  }
+  if (p === '/friends/remove' && M === 'POST') {
+    const [a, b] = pair(uid, await needHandle())
+    await env.DB.prepare('DELETE FROM friendships WHERE a = ? AND b = ?').bind(a, b).run()
+    return json({ ok: true })
+  }
+  if (p === '/friends/block' && M === 'POST') {
+    const id = await needHandle(), [a, b] = pair(uid, id)
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM friendships WHERE a = ? AND b = ?').bind(a, b),
+      env.DB.prepare('INSERT INTO blocks (user_id, blocked_id, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(uid, id, Date.now()),
+    ])
+    return json({ ok: true })
+  }
+  if (p === '/friends/unblock' && M === 'POST') {
+    await env.DB.prepare('DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?').bind(uid, await needHandle()).run()
+    return json({ ok: true })
+  }
+  return null
+}

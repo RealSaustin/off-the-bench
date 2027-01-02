@@ -107,11 +107,159 @@ ${link}
 
 If this was not you, ignore this email. Your password stays the same.`;
   const html = `<div style="font-family:system-ui,sans-serif;background:#0b0b0b;color:#eee;padding:28px;border-radius:14px;max-width:480px">
-<div style="font-size:20px;font-weight:800;color:#FF6700;margin-bottom:12px">Off the Bench</div>
+<div style="font-size:20px;font-weight:800;color:#0090e8;margin-bottom:12px">Off the Bench</div>
 <p>Someone asked to reset the password for your account.</p>
-<p><a href="${link}" style="display:inline-block;background:#FF6700;color:#111;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none">Set a new password</a></p>
+<p><a href="${link}" style="display:inline-block;background:#0090e8;color:#111;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none">Set a new password</a></p>
 <p style="color:#999;font-size:13px">The link works for 30 minutes, once. If this was not you, ignore this email.</p></div>`;
   return { subject: "Reset your Off the Bench password", text, html };
+}
+
+// src/friends.ts
+var HANDLE_RE = /^[a-z0-9_]{3,20}$/;
+var TAKEN = /* @__PURE__ */ new Set(["admin", "administrator", "support", "help", "perks", "offthebench", "off_the_bench", "official", "staff", "mod", "moderator", "root", "system", "null", "undefined", "me", "you"]);
+var cleanHandle = (v) => typeof v === "string" ? v.trim().replace(/^@/, "").toLowerCase() : "";
+var MAX_FRIENDS = 200;
+var pair = (x, y) => x < y ? [x, y] : [y, x];
+var str = (v, n) => typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, "").slice(0, n) : "";
+var num = (v) => typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e5 ? v : null;
+var LG = /^(nba|nfl|cbb|cfb)$/;
+function cleanState(s) {
+  const o = s && typeof s === "object" && !Array.isArray(s) ? s : {};
+  const arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
+  const picks = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const p of arr(o.picks, 400)) {
+    if (!p || typeof p !== "object") continue;
+    const k = str(p.k, 40), line = num(p.line), lg = str(p.lg, 3);
+    if (!k || seen.has(k) || line === null || !LG.test(lg) || !str(p.n, 60) || !str(p.st, 12)) continue;
+    seen.add(k);
+    const q = { k, pid: str(String(p.pid ?? ""), 20), n: str(p.n, 60), tm: str(p.tm, 8), lg, st: str(p.st, 12), line, over: !!p.over, md: "live" };
+    if (/^\w{1,24}$/.test(String(p.gid ?? ""))) q.gid = String(p.gid);
+    if (/^[A-Z0-9]{1,5}$/.test(String(p.bk ?? ""))) q.bk = p.bk;
+    const hit = num(p.hit), v = num(p.v);
+    if (hit !== null && hit >= 0 && hit <= 1) q.hit = hit;
+    if (p.res === "W" || p.res === "L" || p.res === "V") q.res = p.res;
+    if (v !== null) q.v = v;
+    picks.push(q);
+  }
+  const stars = arr(o.stars, 200).filter((t) => t && LG.test(String(t.lg)) && str(t.ab, 8)).map((t) => ({ ab: str(t.ab, 8), lg: t.lg }));
+  const saved = arr(o.saved, 100).map(String).filter((x) => /^\w{1,24}$/.test(x));
+  const svt = {};
+  for (const id of saved) {
+    const t = num2(o.svt?.[id]);
+    if (t) svt[id] = t;
+  }
+  return { stars, saved, svt, picks };
+}
+var num2 = (v) => typeof v === "number" && Number.isFinite(v) && v > 0 && v < 1e14 ? v : 0;
+async function profileOf(env, uid) {
+  const p = await env.DB.prepare("SELECT handle, share_picks FROM profiles WHERE user_id = ?").bind(uid).first();
+  return { handle: p?.handle ?? "", share: p ? !!p.share_picks : true };
+}
+async function friends(t) {
+  const { env, uid, path: p, method: M, json, fail: fail2 } = t;
+  const idOf = async (h) => HANDLE_RE.test(h) ? (await env.DB.prepare("SELECT user_id FROM profiles WHERE handle = ?").bind(h).first())?.user_id ?? "" : "";
+  const needHandle = async () => {
+    const h = cleanHandle((await t.body(1024)).handle);
+    const id = await idOf(h);
+    if (!id || id === uid) fail2(404, "no_user", "No one has that username.");
+    return id;
+  };
+  if (p === "/me/profile" && M === "PUT") {
+    await t.limit("profile-user", 30, 3600);
+    const b = await t.body(2048), now = Date.now(), cur = await profileOf(env, uid);
+    let handle2 = cur.handle;
+    if (b.handle !== void 0) {
+      handle2 = cleanHandle(b.handle);
+      if (!HANDLE_RE.test(handle2)) fail2(400, "bad_handle", "Use 3 to 20 letters, numbers or underscores.");
+      if (TAKEN.has(handle2)) fail2(409, "handle_taken", "That username is taken.");
+    }
+    if (!handle2) fail2(400, "bad_handle", "Pick a username first.");
+    const share = typeof b.share === "boolean" ? b.share : cur.share;
+    const owner = await idOf(handle2);
+    if (owner && owner !== uid) fail2(409, "handle_taken", "That username is taken.");
+    try {
+      await env.DB.prepare("INSERT INTO profiles (user_id, handle, share_picks, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET handle = excluded.handle, share_picks = excluded.share_picks, updated_at = excluded.updated_at").bind(uid, handle2, share ? 1 : 0, now).run();
+    } catch {
+      fail2(409, "handle_taken", "That username is taken.");
+    }
+    if (typeof b.name === "string") await env.DB.prepare("UPDATE users SET name = ?, updated_at = ? WHERE id = ?").bind(str(b.name, 40).trim() || null, now, uid).run();
+    return json({ ok: true, handle: handle2, share });
+  }
+  if (p === "/me/app" && M === "GET") {
+    const r = await env.DB.prepare("SELECT json, v FROM app_state WHERE user_id = ?").bind(uid).first();
+    return json({ ok: true, v: r?.v ?? 0, state: r ? JSON.parse(r.json) : null });
+  }
+  if (p === "/me/app" && M === "PUT") {
+    await t.limit("app-user", 600, 3600);
+    const s = JSON.stringify(cleanState((await t.body(2e5)).state));
+    const r = await env.DB.prepare("INSERT INTO app_state (user_id, json, v, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(user_id) DO UPDATE SET json = excluded.json, v = v + 1, updated_at = excluded.updated_at RETURNING v").bind(uid, s, Date.now()).first();
+    return json({ ok: true, v: r?.v ?? 1 });
+  }
+  if (p === "/friends" && M === "GET") {
+    const rows = (await env.DB.prepare(
+      `SELECT f.ok, f.by_id, f.created_at AS since, p.handle, p.share_picks AS share, u.name, CASE WHEN f.ok = 1 AND p.share_picks = 1 THEN s.json END AS json
+       FROM friendships f JOIN users u ON u.id = CASE WHEN f.a = ?1 THEN f.b ELSE f.a END
+       JOIN profiles p ON p.user_id = u.id LEFT JOIN app_state s ON s.user_id = u.id
+       WHERE f.a = ?1 OR f.b = ?1 ORDER BY p.handle`
+    ).bind(uid).all()).results ?? [];
+    const who = (r) => ({ handle: r.handle, name: r.name ?? "" });
+    const list = rows.filter((r) => r.ok).map((r) => {
+      let picks = [];
+      if (r.json) try {
+        picks = JSON.parse(r.json).picks ?? [];
+      } catch {
+      }
+      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60) };
+    });
+    const blocked = ((await env.DB.prepare("SELECT p.handle FROM blocks b JOIN profiles p ON p.user_id = b.blocked_id WHERE b.user_id = ? ORDER BY p.handle").bind(uid).all()).results ?? []).map((r) => r.handle);
+    return json({ ok: true, friends: list, incoming: rows.filter((r) => !r.ok && r.by_id !== uid).map(who), outgoing: rows.filter((r) => !r.ok && r.by_id === uid).map(who), blocked });
+  }
+  if (p === "/friends/request" && M === "POST") {
+    await t.limit("friend-req", 40, 3600);
+    if (!(await profileOf(env, uid)).handle) fail2(400, "no_handle", "Pick a username first.");
+    const id = await needHandle(), [a, b] = pair(uid, id);
+    const mine = await env.DB.prepare("SELECT 1 AS x FROM blocks WHERE user_id = ? AND blocked_id = ?").bind(uid, id).first();
+    if (mine) fail2(409, "blocked", "You blocked them. Unblock them first.");
+    if (await env.DB.prepare("SELECT 1 AS x FROM blocks WHERE user_id = ? AND blocked_id = ?").bind(id, uid).first()) return json({ ok: true, status: "sent" });
+    const cur = await env.DB.prepare("SELECT ok, by_id FROM friendships WHERE a = ? AND b = ?").bind(a, b).first();
+    if (cur?.ok) return json({ ok: true, status: "friends" });
+    if (cur && cur.by_id !== uid) {
+      await env.DB.prepare("UPDATE friendships SET ok = 1, created_at = ? WHERE a = ? AND b = ?").bind(Date.now(), a, b).run();
+      return json({ ok: true, status: "friends" });
+    }
+    if (!cur) {
+      const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM friendships WHERE a = ?1 OR b = ?1").bind(uid).first();
+      if ((n?.n ?? 0) >= MAX_FRIENDS) fail2(409, "full", `You can have up to ${MAX_FRIENDS} friends.`);
+      await env.DB.prepare("INSERT INTO friendships (a, b, by_id, ok, created_at) VALUES (?, ?, ?, 0, ?) ON CONFLICT(a, b) DO NOTHING").bind(a, b, uid, Date.now()).run();
+    }
+    return json({ ok: true, status: "sent" });
+  }
+  if (p === "/friends/respond" && M === "POST") {
+    const body2 = await t.body(1024), id = await idOf(cleanHandle(body2.handle)), [a, b] = pair(uid, id);
+    const cur = id ? await env.DB.prepare("SELECT ok, by_id FROM friendships WHERE a = ? AND b = ?").bind(a, b).first() : null;
+    if (!cur || cur.ok || cur.by_id === uid) fail2(404, "no_request", "That request is gone.");
+    await env.DB.prepare(body2.accept === true ? "UPDATE friendships SET ok = 1 WHERE a = ? AND b = ?" : "DELETE FROM friendships WHERE a = ? AND b = ?").bind(a, b).run();
+    return json({ ok: true });
+  }
+  if (p === "/friends/remove" && M === "POST") {
+    const [a, b] = pair(uid, await needHandle());
+    await env.DB.prepare("DELETE FROM friendships WHERE a = ? AND b = ?").bind(a, b).run();
+    return json({ ok: true });
+  }
+  if (p === "/friends/block" && M === "POST") {
+    const id = await needHandle(), [a, b] = pair(uid, id);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM friendships WHERE a = ? AND b = ?").bind(a, b),
+      env.DB.prepare("INSERT INTO blocks (user_id, blocked_id, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING").bind(uid, id, Date.now())
+    ]);
+    return json({ ok: true });
+  }
+  if (p === "/friends/unblock" && M === "POST") {
+    await env.DB.prepare("DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?").bind(uid, await needHandle()).run();
+    return json({ ok: true });
+  }
+  return null;
 }
 
 // src/index.ts
@@ -201,8 +349,8 @@ function cleanTeams(v) {
 async function handle(req, env, url) {
   const p = url.pathname, M = req.method;
   const j = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
-  if (p === "/health") return j({ ok: true });
-  if (p === "/auth/config" && M === "GET") return j({ ok: true, email: true, google: !!env.GOOGLE_CLIENT_ID, googleClientId: env.GOOGLE_CLIENT_ID || "", reset: mailReady(env) });
+  if (p === "/health") return j({ ok: true, friends: true });
+  if (p === "/auth/config" && M === "GET") return j({ ok: true, email: true, google: !!env.GOOGLE_CLIENT_ID, googleClientId: env.GOOGLE_CLIENT_ID || "", reset: mailReady(env), friends: true });
   if (p === "/auth/signup" && M === "POST") {
     const b = await body(req, 4096);
     const email = normEmail(b.email);
@@ -210,11 +358,17 @@ async function handle(req, env, url) {
     const pw = checkPassword(b.password, email);
     await limit(env, "signup-ip", ip(req), 10, 3600);
     const name = typeof b.name === "string" ? b.name.trim().slice(0, 60) : "";
+    const handle2 = b.handle === void 0 ? "" : cleanHandle(b.handle);
+    if (b.handle !== void 0) {
+      if (!HANDLE_RE.test(handle2)) fail(400, "bad_handle", "Use 3 to 20 letters, numbers or underscores.");
+      if (TAKEN.has(handle2) || await env.DB.prepare("SELECT 1 AS x FROM profiles WHERE handle = ?").bind(handle2).first()) fail(409, "handle_taken", "That username is taken.");
+    }
     const ex = await userBy(env, "email", email);
     if (ex) fail(409, "exists", ex.pw_hash ? "That email already has an account. Sign in instead." : "That email signed up with Google. Use Continue with Google.");
     const now = Date.now(), id = crypto.randomUUID();
     await env.DB.prepare("INSERT INTO users (id, email, email_verified, name, pw_hash, created_at, updated_at) VALUES (?, ?, 0, ?, ?, ?, ?)").bind(id, email, name || null, await hashPassword(pw, iter(env)), now, now).run();
     const u2 = await userBy(env, "id", id);
+    if (handle2) await env.DB.prepare("INSERT INTO profiles (user_id, handle, share_picks, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT DO NOTHING").bind(id, handle2, now).run();
     return j({ ok: true, token: await newSession(env, req, id), user: pubUser(u2) }, 201);
   }
   if (p === "/auth/login" && M === "POST") {
@@ -286,7 +440,11 @@ async function handle(req, env, url) {
     return j({ ok: true, token: await newSession(env, req, u2.id), user: pubUser(await userBy(env, "id", u2.id)) });
   }
   const u = await authed(env, req);
-  if (p === "/auth/me" && M === "GET") return j({ ok: true, user: pubUser(u) });
+  if (p === "/auth/me" && M === "GET") return j({ ok: true, user: { ...pubUser(u), ...await profileOf(env, u.id) } });
+  if (p === "/me/profile" || p === "/me/app" || p.startsWith("/friends")) {
+    const r = await friends({ env, uid: u.id, path: p, method: M, json: j, fail, body: (max) => body(req, max), limit: (a, max, win) => limit(env, a, u.id, max, win) });
+    if (r) return r;
+  }
   if (p === "/auth/logout" && M === "POST") {
     await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(u.th).run();
     return j({ ok: true });
@@ -334,7 +492,9 @@ async function handle(req, env, url) {
   if (p === "/me" && M === "DELETE") {
     const b = await body(req, 1024);
     if (b.confirm !== "DELETE") fail(400, "confirm", "Type DELETE to confirm.");
-    await env.DB.batch(["saved_teams", "saved_slips", "alert_prefs", "reset_tokens", "sessions"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)).concat(env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id)));
+    await env.DB.prepare("DELETE FROM friendships WHERE a = ?1 OR b = ?1").bind(u.id).run();
+    await env.DB.prepare("DELETE FROM blocks WHERE user_id = ?1 OR blocked_id = ?1").bind(u.id).run();
+    await env.DB.batch(["saved_teams", "saved_slips", "alert_prefs", "reset_tokens", "sessions", "profiles", "app_state"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)).concat(env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id)));
     return j({ ok: true });
   }
   return fail(404, "not_found", "Not found.");

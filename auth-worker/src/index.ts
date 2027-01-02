@@ -13,11 +13,13 @@
  *  GET    /me/data                     Bearer -> { teams, slip, alerts }
  *  PUT    /me/teams | /me/slip | /me/alerts   Bearer, replace that set
  *  DELETE /me                          Bearer { confirm: "DELETE" }  deletes the account and everything saved
+ *  Friends, usernames and app sync: see friends.ts
  *  GET    /health
  */
 import { DUMMY_HASH, hashPassword, randomToken, sha256, verifyPassword } from './crypto'
 import { verifyGoogleIdToken, type KeyFetch } from './google'
 import { mailReady, resetMail, sendMail } from './mail'
+import { HANDLE_RE, TAKEN, cleanHandle, friends, profileOf } from './friends'
 
 export interface Env {
   DB: D1Database
@@ -117,8 +119,8 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   const p = url.pathname, M = req.method
   const j = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
 
-  if (p === '/health') return j({ ok: true })
-  if (p === '/auth/config' && M === 'GET') return j({ ok: true, email: true, google: !!env.GOOGLE_CLIENT_ID, googleClientId: env.GOOGLE_CLIENT_ID || '', reset: mailReady(env) })
+  if (p === '/health') return j({ ok: true, friends: true })
+  if (p === '/auth/config' && M === 'GET') return j({ ok: true, email: true, google: !!env.GOOGLE_CLIENT_ID, googleClientId: env.GOOGLE_CLIENT_ID || '', reset: mailReady(env), friends: true })
 
   if (p === '/auth/signup' && M === 'POST') {
     const b = await body(req, 4096)
@@ -127,12 +129,18 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     const pw = checkPassword(b.password, email)
     await limit(env, 'signup-ip', ip(req), 10, 3600)
     const name = typeof b.name === 'string' ? b.name.trim().slice(0, 60) : ''
+    const handle = b.handle === undefined ? '' : cleanHandle(b.handle)
+    if (b.handle !== undefined) {
+      if (!HANDLE_RE.test(handle)) fail(400, 'bad_handle', 'Use 3 to 20 letters, numbers or underscores.')
+      if (TAKEN.has(handle) || await env.DB.prepare('SELECT 1 AS x FROM profiles WHERE handle = ?').bind(handle).first()) fail(409, 'handle_taken', 'That username is taken.')
+    }
     const ex = await userBy(env, 'email', email)
     if (ex) fail(409, 'exists', ex.pw_hash ? 'That email already has an account. Sign in instead.' : 'That email signed up with Google. Use Continue with Google.')
     const now = Date.now(), id = crypto.randomUUID()
     await env.DB.prepare('INSERT INTO users (id, email, email_verified, name, pw_hash, created_at, updated_at) VALUES (?, ?, 0, ?, ?, ?, ?)')
       .bind(id, email, name || null, await hashPassword(pw, iter(env)), now, now).run()
     const u = (await userBy(env, 'id', id))!
+    if (handle) await env.DB.prepare('INSERT INTO profiles (user_id, handle, share_picks, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT DO NOTHING').bind(id, handle, now).run()
     return j({ ok: true, token: await newSession(env, req, id), user: pubUser(u) }, 201)
   }
 
@@ -208,7 +216,11 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
 
   // Everything below needs a session
   const u = await authed(env, req)
-  if (p === '/auth/me' && M === 'GET') return j({ ok: true, user: pubUser(u) })
+  if (p === '/auth/me' && M === 'GET') return j({ ok: true, user: { ...pubUser(u), ...(await profileOf(env, u.id)) } })
+  if (p === '/me/profile' || p === '/me/app' || p.startsWith('/friends')) {
+    const r = await friends({ env, uid: u.id, path: p, method: M, json: j, fail, body: max => body(req, max), limit: (a, max, win) => limit(env, a, u.id, max, win) })
+    if (r) return r
+  }
   if (p === '/auth/logout' && M === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(u.th).run(); return j({ ok: true }) }
   if (p === '/auth/password' && M === 'POST') {
     const b = await body(req, 4096)
@@ -253,7 +265,9 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   if (p === '/me' && M === 'DELETE') {
     const b = await body(req, 1024)
     if (b.confirm !== 'DELETE') fail(400, 'confirm', 'Type DELETE to confirm.')
-    await env.DB.batch(['saved_teams', 'saved_slips', 'alert_prefs', 'reset_tokens', 'sessions'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)).concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)))
+    await env.DB.prepare('DELETE FROM friendships WHERE a = ?1 OR b = ?1').bind(u.id).run()
+    await env.DB.prepare('DELETE FROM blocks WHERE user_id = ?1 OR blocked_id = ?1').bind(u.id).run()
+    await env.DB.batch(['saved_teams', 'saved_slips', 'alert_prefs', 'reset_tokens', 'sessions', 'profiles', 'app_state'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)).concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)))
     return j({ ok: true })
   }
   return fail(404, 'not_found', 'Not found.')
