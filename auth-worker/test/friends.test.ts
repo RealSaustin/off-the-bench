@@ -115,14 +115,14 @@ describe('fan stuff', () => {
     await call('PUT', '/me/app', { state: { fan, stars: [{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }] } }, a)
     const s = (await call('GET', '/me/app', undefined, a)).body.state
     expect(s.stars).toEqual([{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }])
-    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, c: {}, m: {}, d: {}, y: null, v: 0, z: 0, f: 2, p: 14, x: 420 })
+    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, c: {}, m: {}, d: {}, y: null, s: {}, q: null, v: 0, z: 0, f: 2, p: 14, x: 420 })
   })
   it('shows friends the card, never the log, and nothing once sharing is off', async () => {
     const a = await join('austin'), b = await join('bobby')
     await call('PUT', '/me/app', { state: { fan } }, b)
     await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
     const f = (await call('GET', '/friends', undefined, a)).body.friends[0]
-    expect(f.fan).toEqual({ x: 420, n: 1, b: ['w1'], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } } })
+    expect(f.fan).toEqual({ x: 420, n: 1, b: ['w1'], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, r: [0, 0, 0, 0], s: {} })
     await call('PUT', '/me/profile', { share: false }, b)
     expect((await call('GET', '/friends', undefined, a)).body.friends[0].fan).toBeUndefined()
   })
@@ -156,5 +156,31 @@ describe('live calls and challenges', () => {
     await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
     const f = (await call('GET', '/friends', undefined, a)).body.friends[0]
     expect(f.fan.v).toBe(1390); expect(f.fan.c).toBeUndefined()
+  })
+})
+
+describe('bets, photos and teams', () => {
+  const leg = (o: object = {}) => ({ kd: 'sp', lg: 'nba', gid: '401', sd: 1, line: -3.5, od: 1.909, n: 'Cavaliers', tm: 'CLE', ti: '5', op: 'OKC', d: 1798900000000, ...o })
+  const befriend = async (a: string, b: string) => { await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b) }
+  it('keeps bets, and friends never see a real money one', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    const s = { x1: { t: 1798900000000, md: 'p', st: 50, od: 3.6, L: [leg(), leg({ kd: 'pp', pid: '9', st: 'pts', over: true, n: 'Jalen Green', line: 22.5, sd: undefined, res: 'W', evil: 1 })], r: null }, x2: { t: 1798900000001, md: 'r', st: 20.5, od: 7.5, bk: 'FD', co: 35, L: [leg(), { kd: 'tx', n: 'UFC <b>Jones' }], r: 1, mr: 1 }, 'bad id': { t: 1, md: 'p', st: 1, od: 2, L: [leg()], r: null }, x3: { t: 1, md: 'p', st: 9e9, od: 9e9, L: [], r: 1 } }
+    await call('PUT', '/me/app', { state: { fan: { s, q: [1, 2, 3, 4, 5, 6, 7], me: { t: 'nba|UTAH' } }, picks: [pick('a', { b: 'x1' }), pick('p', { b: 'x2', pv: 1 })], stars: [{ ab: 'UTAH', lg: 'nba' }] } }, b)
+    const f0 = (await call('GET', '/me/app', undefined, b)).body.state
+    expect(Object.keys(f0.fan.s)).toEqual(['x1', 'x2']); expect(f0.fan.s.x2).toMatchObject({ st: 20.5, od: 7.5, bk: 'FD', co: 35, r: 1, mr: 1 }); expect(f0.fan.s.x2.L[1].n).toBe('UFC bJones'); expect(f0.fan.s.x1.L[1].evil).toBeUndefined(); expect(f0.fan.q).toEqual([1, 2, 3, 4, 5, 6, 7]); expect(f0.picks.length).toBe(2)
+    await befriend(a, b); const f = (await call('GET', '/friends', undefined, a)).body.friends[0]
+    expect(Object.keys(f.fan.s)).toEqual(['x1']); expect(f.picks.map((p: any) => p.k)).toEqual(['a']); expect(f.teams).toEqual([{ ab: 'UTAH', lg: 'nba' }]); expect(f.fan.me).toEqual({ t: 'nba|UTAH' }); expect(f.fan.r).toEqual([0, 0, 0, 0]); expect(JSON.stringify(f).includes('UFC')).toBe(false)
+  })
+  it('photos go to friends only, and nothing but a jpeg gets in', async () => {
+    const a = await join('austin'), b = await join('bobby'), d = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
+    for (const x of ['data:image/svg+xml;base64,PHN2Zz4=', 'data:image/jpeg;base64,PHN2Zz4=', 'https://x.test/a.jpg', 5, d + '"onerror=']) expect((await call('PUT', '/me/pic', { d: x }, b)).status).toBe(400)
+    const v = (await call('PUT', '/me/pic', { d }, b)).body.v; expect(v > 0).toBe(true)
+    expect((await call('GET', '/pics?h=bobby', undefined, b)).body.pics).toEqual({ bobby: [v, d] })
+    expect((await call('GET', '/pics?h=bobby', undefined, a)).body.pics).toEqual({})
+    await call('POST', '/friends/request', { handle: 'bobby' }, a); expect((await call('GET', '/pics?h=bobby', undefined, a)).body.pics).toEqual({})
+    await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
+    expect((await call('GET', '/friends', undefined, a)).body.friends[0].pic).toBe(v); expect((await call('GET', '/pics?h=bobby,nobody', undefined, a)).body.pics).toEqual({ bobby: [v, d] })
+    await call('PUT', '/me/pic', { d: '' }, b); expect((await call('GET', '/pics?h=bobby', undefined, a)).body.pics).toEqual({})
+    await call('PUT', '/me/pic', { d }, b); expect((await call('DELETE', '/me', { confirm: 'DELETE' }, b)).status).toBe(200)
   })
 })

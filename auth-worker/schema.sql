@@ -89,3 +89,9 @@ CREATE TABLE IF NOT EXISTS calls (
   PRIMARY KEY (g, q, user_id)
 );
 CREATE INDEX IF NOT EXISTS calls_user ON calls(user_id);
+-- Profile photos (added Jan 2027): a small square JPEG the phone already shrank. Only accepted friends can load one.
+CREATE TABLE IF NOT EXISTS pics (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  d TEXT NOT NULL,
+  v INTEGER NOT NULL
+);

@@ -10,6 +10,8 @@
  *  POST   /friends/block     { handle }   |  /friends/unblock { handle }
  *  POST   /calls             { g, q, o }                      one answer to a live question, the first one stands
  *  GET    /calls?g=           -> { votes, friends }            vote counts, and what friends who share took
+ *  PUT    /me/pic            { d }                            profile photo, a small JPEG data url. Empty takes it down
+ *  GET    /pics?h=a,b        -> { pics: { handle: [v, d] } }  photos of yourself and accepted friends, nobody else
  * People are only ever found by their exact username. Emails and ids never leave the Worker.
  */
 import type { Env } from './index'
@@ -31,7 +33,7 @@ const str = (v: unknown, n: number) => typeof v === 'string' ? v.replace(/[\u000
 const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 1e5 ? v : null
 const LG = /^(nba|nfl|cbb|cfb)$/
 
-export interface Pick { k: string; pid: string; n: string; tm: string; lg: string; st: string; line: number; over: boolean; md: 'live'; gid?: string; bk?: string; hit?: number; res?: 'W' | 'L' | 'V'; v?: number }
+export interface Pick { k: string; pid: string; n: string; tm: string; lg: string; st: string; line: number; over: boolean; md: 'live'; gid?: string; bk?: string; hit?: number; res?: 'W' | 'L' | 'V'; v?: number; b?: string; pv?: 1 }
 /** Only known fields, only sane values, so nobody can store junk that lands on a friend's screen */
 export function cleanState(s: any) {
   const o = s && typeof s === 'object' && !Array.isArray(s) ? s : {}
@@ -49,6 +51,8 @@ export function cleanState(s: any) {
     if (hit !== null && hit >= 0 && hit <= 1) q.hit = hit
     if (p.res === 'W' || p.res === 'L' || p.res === 'V') q.res = p.res
     if (v !== null) q.v = v
+    if (/^\w{1,16}$/.test(String(p.b ?? ''))) q.b = String(p.b)
+    if (p.pv) q.pv = 1
     picks.push(q)
   }
   const stars = arr(o.stars, 200).filter(t => t && LG.test(String(t.lg)) && str(t.ab, 8)).map(t => ({ ab: str(t.ab, 8), lg: t.lg, ...(/^\d{1,9}$/.test(String(t.id ?? '')) ? { id: String(t.id), n: str(t.n, 40) } : {}) }))
@@ -88,13 +92,36 @@ export function cleanFan(f: any) {
   const d: Record<string, number> = {}
   for (const [day, v] of pairs(f.d, 420)) if (DAY.test(day)) d[day] = int(v, 350)
   const y = Array.isArray(f.y) ? [dec(f.y[0], -1e7, 1e7), num2(f.y[1]), int(f.y[2], 1e7), int(f.y[3], 1e6), int(f.y[4], 1e6)] : null
-  return { w, t, k, b, c, m, d, y, v: int(f.v, 1e8), z: int(f.z, 21000000), f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
+  const q = Array.isArray(f.q) && f.q.length === 7 ? f.q.map((v: unknown) => dec(v, -1e9, 1e14)) : null, me = f.me && typeof f.me === 'object' ? { t: str(f.me.t, 14) } : undefined
+  return { w, t, k, b, c, m, d, y, s: cleanBets(f.s), q, ...(me?.t ? { me } : {}), v: int(f.v, 1e8), z: int(f.z, 21000000), f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
+}
+/** Bets: with perks, or real ones somebody logged for themselves. Legs keep only what it takes to show and grade them. */
+export interface Bet { t: number; md: 'p' | 'r'; st: number; od: number; L: any[]; r: number | null; rt?: number; bk?: string; co?: number; mr?: 1 }
+export function cleanBets(v: unknown) {
+  const o: Record<string, Bet> = {}
+  for (const [id, b] of pairs(v, 320)) {
+    if (!/^\w{1,16}$/.test(id) || !b || typeof b !== 'object' || !num2(b.t) || !Array.isArray(b.L)) continue
+    const L: any[] = []
+    for (const l of b.L.slice(0, 12)) {
+      if (!l || typeof l !== 'object' || !/^(ml|sp|to|pp|tx)$/.test(String(l.kd)) || !str(l.n, 80)) continue
+      const line = num(l.line), od = num(l.od), v2 = num(l.v)
+      L.push({ kd: l.kd, lg: LG.test(String(l.lg)) ? l.lg : 'nba', gid: /^\w{1,24}$/.test(String(l.gid ?? '')) ? String(l.gid) : '', line, od, n: str(l.n, 80), tm: str(l.tm, 8), op: str(l.op, 8), ti: str(String(l.ti ?? ''), 10), d: num2(l.d),
+        ...(l.sd === 0 || l.sd === 1 ? { sd: l.sd } : {}), ...(typeof l.over === 'boolean' ? { over: l.over } : {}), ...(l.kd === 'pp' ? { pid: str(String(l.pid ?? ''), 20), st: str(l.st, 12), md: 'live' } : {}), ...(l.res === 'W' || l.res === 'L' || l.res === 'V' ? { res: l.res } : {}), ...(v2 !== null ? { v: v2 } : {}) })
+    }
+    if (!L.length) continue
+    const real = b.md === 'r', co = num(b.co)
+    o[id] = { t: b.t, md: real ? 'r' : 'p', st: real ? dec(b.st, 0, 1e6) : int(b.st, 500), od: dec(b.od, 1, real ? 1e5 : 100), L, r: b.r === 1 || b.r === 0 || b.r === -1 ? b.r : null, ...(num2(b.rt) ? { rt: b.rt } : {}), ...(real && /^[A-Z0-9]{1,5}$/.test(String(b.bk ?? '')) ? { bk: b.bk } : {}), ...(real && co !== null && co >= 0 ? { co } : {}), ...(b.mr ? { mr: 1 as const } : {}) }
+  }
+  return o
 }
 /** What a friend gets to see: level, badges, how many games, and trivia from the last few days. Never the watch log itself. */
 function fanCard(f: any) {
   if (!f) return undefined
   const days = Object.keys(f.t ?? {}).sort().slice(-3)
-  return { x: f.x ?? 0, ...(f.v ? { v: f.v } : {}), n: (f.w ?? []).length, b: Object.keys(f.b ?? {}).sort((x, y) => f.b[y] - f.b[x]), t: Object.fromEntries(days.map(d => [d, f.t[d]])) }
+  return { x: f.x ?? 0, ...(f.v ? { v: f.v } : {}), n: (f.w ?? []).length, b: Object.keys(f.b ?? {}).sort((x, y) => f.b[y] - f.b[x]), t: Object.fromEntries(days.map(d => [d, f.t[d]])), ...(f.me ? { me: f.me } : {}),
+    r: [7, 0].flatMap(n => { const B = (Object.values(f.s ?? {}) as Bet[]).filter(b => b.md === 'p' && (!n || b.t > Date.now() - n * 864e5)); return [B.filter(b => b.r === 1).length, B.filter(b => b.r === 0).length] }),
+    // Perks bets only. Real money ones never leave your own account.
+    s: Object.fromEntries(Object.entries((f.s ?? {}) as Record<string, Bet>).filter(([, b]) => b.md === 'p').sort((a, b) => b[1].t - a[1].t).slice(0, 12)) }
 }
 const num2 = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1e14 ? v : 0
 
@@ -135,11 +162,25 @@ export async function friends(t: Tools): Promise<Response | null> {
   }
   if (p === '/me/app' && M === 'PUT') {
     await t.limit('app-user', 600, 3600)
-    const s = JSON.stringify(cleanState((await t.body(200_000)).state))
+    const s = JSON.stringify(cleanState((await t.body(500_000)).state))
     const r = await env.DB.prepare('INSERT INTO app_state (user_id, json, v, updated_at) VALUES (?, ?, 1, ?) ON CONFLICT(user_id) DO UPDATE SET json = excluded.json, v = v + 1, updated_at = excluded.updated_at RETURNING v').bind(uid, s, Date.now()).first<{ v: number }>()
     return json({ ok: true, v: r?.v ?? 1 })
   }
 
+  if (p === '/me/pic' && M === 'PUT') {
+    await t.limit('pic-user', 30, 3600)
+    const d = (await t.body(70_000)).d
+    if (d === '') { await env.DB.prepare('DELETE FROM pics WHERE user_id = ?').bind(uid).run(); return json({ ok: true, v: 0 }) }
+    if (typeof d !== 'string' || d.length > 60_000 || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(d)) fail(400, 'bad_pic', 'That photo did not work. Try another one.')
+    const v = Date.now()
+    await env.DB.prepare('INSERT INTO pics (user_id, d, v) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET d = excluded.d, v = excluded.v').bind(uid, d, v).run()
+    return json({ ok: true, v })
+  }
+  if (p === '/pics' && M === 'GET') {
+    const h = [...new Set(t.query('h').split(',').filter(x => HANDLE_RE.test(x)))].slice(0, 20), pics: Record<string, [number, string]> = {}
+    if (h.length) for (const r of (await env.DB.prepare(`SELECT p.handle, i.v, i.d FROM pics i JOIN profiles p ON p.user_id = i.user_id WHERE p.handle IN (${h.map(() => '?').join(',')}) AND (i.user_id = ? OR i.user_id IN (SELECT CASE WHEN a = ? THEN b ELSE a END FROM friendships WHERE ok = 1 AND (a = ? OR b = ?)))`).bind(...h, uid, uid, uid, uid).all<any>()).results ?? []) pics[r.handle] = [r.v, r.d]
+    return json({ ok: true, pics })
+  }
   if (p === '/calls' && M === 'POST') {
     await t.limit('calls-user', 300, 3600)
     const b = await t.body(512), g = String(b.g ?? ''), q = String(b.q ?? ''), o = String(b.o ?? '')
@@ -159,15 +200,15 @@ export async function friends(t: Tools): Promise<Response | null> {
 
   if (p === '/friends' && M === 'GET') {
     const rows = ((await env.DB.prepare(
-      `SELECT f.ok, f.by_id, f.created_at AS since, p.handle, p.share_picks AS share, u.name, CASE WHEN f.ok = 1 AND p.share_picks = 1 THEN s.json END AS json
+      `SELECT f.ok, f.by_id, f.created_at AS since, p.handle, p.share_picks AS share, u.name, CASE WHEN f.ok = 1 AND p.share_picks = 1 THEN s.json END AS json, CASE WHEN f.ok = 1 THEN i.v END AS pic
        FROM friendships f JOIN users u ON u.id = CASE WHEN f.a = ?1 THEN f.b ELSE f.a END
-       JOIN profiles p ON p.user_id = u.id LEFT JOIN app_state s ON s.user_id = u.id
+       JOIN profiles p ON p.user_id = u.id LEFT JOIN app_state s ON s.user_id = u.id LEFT JOIN pics i ON i.user_id = u.id
        WHERE f.a = ?1 OR f.b = ?1 ORDER BY p.handle`).bind(uid).all<any>()).results ?? [])
     const who = (r: any) => ({ handle: r.handle, name: r.name ?? '' })
     const list = rows.filter(r => r.ok).map(r => {
-      let picks: Pick[] = [], fan: any
-      if (r.json) try { const s = JSON.parse(r.json); picks = s.picks ?? []; fan = fanCard(s.fan) } catch { /* skip */ }
-      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60), ...(fan ? { fan } : {}) }
+      let picks: Pick[] = [], fan: any, teams: any[] = []
+      if (r.json) try { const s = JSON.parse(r.json); picks = (s.picks ?? []).filter((q: Pick) => !q.pv); fan = fanCard(s.fan); teams = (s.stars ?? []).slice(0, 16) } catch { /* skip */ }
+      return { ...who(r), since: r.since, share: !!r.share, picks: picks.slice(0, 60), ...(fan ? { fan } : {}), ...(teams.length ? { teams } : {}), ...(r.pic ? { pic: r.pic } : {}) }
     })
     const blocked = ((await env.DB.prepare('SELECT p.handle FROM blocks b JOIN profiles p ON p.user_id = b.blocked_id WHERE b.user_id = ? ORDER BY p.handle').bind(uid).all<{ handle: string }>()).results ?? []).map(r => r.handle)
     return json({ ok: true, friends: list, incoming: rows.filter(r => !r.ok && r.by_id !== uid).map(who), outgoing: rows.filter(r => !r.ok && r.by_id === uid).map(who), blocked })

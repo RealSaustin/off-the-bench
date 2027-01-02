@@ -217,7 +217,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   // Everything below needs a session
   const u = await authed(env, req)
   if (p === '/auth/me' && M === 'GET') return j({ ok: true, user: { ...pubUser(u), ...(await profileOf(env, u.id)) } })
-  if (p === '/me/profile' || p === '/me/app' || p === '/calls' || p.startsWith('/friends')) {
+  if (p === '/me/profile' || p === '/me/app' || p === '/me/pic' || p === '/pics' || p === '/calls' || p.startsWith('/friends')) {
     const r = await friends({ env, uid: u.id, path: p, method: M, json: j, fail, query: k => new URL(req.url).searchParams.get(k) ?? '', body: max => body(req, max), limit: (a, max, win) => limit(env, a, u.id, max, win) })
     if (r) return r
   }
@@ -267,7 +267,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
     if (b.confirm !== 'DELETE') fail(400, 'confirm', 'Type DELETE to confirm.')
     await env.DB.prepare('DELETE FROM friendships WHERE a = ?1 OR b = ?1').bind(u.id).run()
     await env.DB.prepare('DELETE FROM blocks WHERE user_id = ?1 OR blocked_id = ?1').bind(u.id).run()
-    await env.DB.batch(['saved_teams', 'saved_slips', 'alert_prefs', 'reset_tokens', 'sessions', 'profiles', 'app_state', 'calls'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)).concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)))
+    await env.DB.batch(['saved_teams', 'saved_slips', 'alert_prefs', 'reset_tokens', 'sessions', 'profiles', 'app_state', 'calls', 'pics'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(u.id)).concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)))
     return j({ ok: true })
   }
   return fail(404, 'not_found', 'Not found.')
