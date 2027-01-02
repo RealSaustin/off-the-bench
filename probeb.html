@@ -1,5 +1,0 @@
-<!doctype html><title>probe</title><body style="background:#fff;color:#000;font:12px monospace;white-space:pre-wrap"><script>
-const L=s=>document.body.append(s+'\n');(async()=>{for(const l of ['nba','nfl','cbb','cfb']){try{const j=await(await fetch('https://otb-lines.offthebench.workers.dev/lines/'+l+'.json?_='+Date.now())).json();const c={},a={};for(const p of j.props)for(const b of p[4]){c[b[0]]=(c[b[0]]||0)+1;a[b[0]]=Math.min(a[b[0]]??1e9,b[4])}L(l+' props '+j.props.length+' fetched '+new Date(j.fetchedAt).toISOString()+' games '+Object.keys(j.games).length+' names '+JSON.stringify(j.books));L('   counts '+JSON.stringify(c));L('   freshest min '+JSON.stringify(a))}catch(e){L(l+' '+e)}}
-for(const u of ['https://otb-auth.offthebench.workers.dev/health','https://otb-auth.offthebench.workers.dev/auth/config'])try{const r=await fetch(u);L(u+' '+r.status+' '+await r.text())}catch(e){L(u+' blocked from here: '+e)}
-document.title='DONE';L('END')})()
-</script>
