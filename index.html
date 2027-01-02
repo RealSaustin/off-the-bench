@@ -163,11 +163,16 @@ function normSummary(j, lg) {
   const plays = [], seen = new Set(), pc = j.pickcenter?.[0]?.spread, edge0 = wp.size ? null : -(pc || 0);
   // At neutral sites ESPN sometimes writes the plays with the two sides swapped. The header score tells us.
   const lp = raw.at(-1), swap = !!lp && away.score !== home.score && +lp.awayScore === home.score && +lp.homeScore === away.score;
+  // College feeds shorten teams any way they like (Baylor32, MU25). The two names used most are the two teams, so one each.
+  const NMS = {}; if (lg === 'cfb') { const ct = {}; for (const p of raw) for (const m of (p.text || '').matchAll(/\b([A-Za-z&]{2,})\d{2}\b/g)) ct[m[1]] = (ct[m[1]] || 0) + 1;
+    const two = Object.keys(ct).sort((a, b) => ct[b] - ct[a]).slice(0, 2), side = n => { const x = spotOf({ away, home }, n.toUpperCase(), 1); return x == null ? -1 : +(x > 60); }, ex = two.map(n => [away, home].findIndex(t => t.ab === n.toUpperCase())), sd = two.map(side); let as = sd;
+    if (two.length === 2 && (sd[0] === sd[1] || sd.includes(-1))) as = ex[0] >= 0 ? [ex[0], 1 - ex[0]] : ex[1] >= 0 ? [1 - ex[1], ex[1]] : sd[0] >= 0 && sd[1] < 0 ? [sd[0], 1 - sd[0]] : sd[1] >= 0 && sd[0] < 0 ? [1 - sd[1], sd[1]] : sd;
+    two.forEach((n, k) => { if (as[k] >= 0 && (!/^[A-Z]{2,5}$/.test(n) || as[k] !== sd[k])) NMS[n] = (as[k] ? home : away).ab.replace(/[^A-Z]/g, '').slice(0, 5); }); }
   let pt = 0, pa = 0, ph = 0, w = null;
   for (const p of raw) {
     if (seen.has(p.id)) continue; seen.add(p.id);
     const kind = (p.type?.text || '').replace(/\s+/g, ' '); let tx = (p.text || '').replace(/\s+/g, ' ').trim();
-    if (lg === 'cfb') { const ab = n => { const x = spotOf({ away, home }, n.toUpperCase(), 1); return x == null ? n : (x < 60 ? away : home).ab; }; tx = tx.replace(/\b(?:UN[RS]|[A-Z]{3}): (?=[A-Z][a-z])/g, '').replace(/\b[A-Z][a-z]{2,}(?=\d{2}\b)/g, ab).replace(/(PENALTY )([A-Z][a-z]{2,})(?= [A-Z])/g, (_, a, n) => a + ab(n)); }
+    if (lg === 'cfb') tx = tx.replace(/\b(?:UN[RS]|[A-Z]{3}): (?=[A-Z][a-z])/g, '').replace(/\b([A-Za-z&]{2,})(?=\d{2}\b)/g, n => NMS[n] || n).replace(/(PENALTY |declined |offsetting )([A-Za-z&]{2,})(?= [A-Z])/g, (_, a, n) => a + (NMS[n] || n));
     const per = p.period?.number || 1, ck = clockSec(p.clock?.displayValue);
     if (wp.has(String(p.id))) { w = wp.get(String(p.id)); if (swap) w = 1 - w; }
     if (/substitution|enters the game|subbing/i.test(kind + tx)) continue;
@@ -251,12 +256,12 @@ function statsAt(g, i) {
 function flagsAt(g, i) {
   const out = []; if (LG[g.lg].hoops) return out; let was = [];
   for (let q = 0; q <= i && q < g.plays.length; q++) { const tx = g.plays[q][7]; if (!/penalty/i.test(tx)) continue; const here = [], now = [];
-    for (const s of tx.split(/(?=PENALTY |Penalty on )/)) { if (!/^penalty /i.test(s) || /declined|offset|Landing Zone/i.test(s)) continue;
+    for (const s of tx.replace(/(declined|offsetting),? (?=[A-Z&]{2,6} [A-Z][a-z])/g, '$1 PENALTY ').split(/(?=PENALTY |Penalty on )/)) { if (!/^penalty /i.test(s) || /declined|offset|superseded/i.test(s)) continue;
       const m = s.match(/^penalty (?:on )?([A-Z&]{2,6})(?:-([^,]+))?,? ?([A-Za-z][\w \/'&-]*?)(?:,| \(| \d|\.|$)/i); if (!m) continue;
       const x = spotOf(g, m[1].toUpperCase(), 1); if (x == null) continue;
-      const y = s.match(/(\d+) yards?,? (?:enforced|from)[^.,]*/), key = m[1] + m[3] + (m[2] || s.match(/\(([^)]+)\)/)?.[1] || ''), at = key + (y?.[0] || ''); if (here.includes(key) || was.includes(at)) continue; here.push(key); now.push(at);
-      // Grounding goes down as a sack, so the flag counts but the yards do not
-      out.push({ q, w: x < 60 ? 0 : 1, t: m[3].trim(), n: (m[2] || s.match(/\((?:#\d+ )?([^)]+)\)/)?.[1] || '').trim(), y: y && !(/Grounding/i.test(m[3]) && /Sack/.test(g.plays[q][10])) ? +y[1] : 0 }); } was = now; }
+      const y = s.match(/(\d+) yards?,? (?:enforced|from)[^.,]*/), key = m[1] + m[3] + (m[2] || s.match(/\(([^)]+)\)/)?.[1] || ''), at = key + (y?.[0] || ''); if (here.includes(key) || was.includes(at)) continue; const gr = /Grounding/i.test(m[3]); if (g.lg === 'nfl' ? gr : !y && !gr && !/Out of Bounds/i.test(m[3])) continue; here.push(key); now.push(at);
+      // Grounding goes down as a sack: the NFL leaves the flag out, college counts it with no yards
+      out.push({ q, w: x < 60 ? 0 : 1, t: m[3].trim(), n: (m[2] || s.match(/\((?:#\d+ )?([^)]+)\)/)?.[1] || '').trim(), y: y && !gr ? +y[1] : 0 }); } was = now; }
   return out;
 }
 
