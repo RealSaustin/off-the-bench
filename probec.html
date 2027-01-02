@@ -1,0 +1,14 @@
+<!doctype html><pre id=o>..</pre><script>
+const S='https://site.api.espn.com/apis/site/v2/sports/',C='https://sports.core.api.espn.com/v2/sports/';
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status+' '+u);return r.json()};const out=[];const P=(k,v)=>{out.push(k+': '+JSON.stringify(v).slice(0,900));o.textContent=out.join('\n')};
+const T=async(k,f)=>{try{P(k,await f())}catch(e){P(k,'ERR '+e.message)}};
+(async()=>{
+for(const [l,p,id] of [['nba','basketball/nba',26],['nfl','football/nfl',27],['cfb','football/college-football',252],['cbb','basketball/mens-college-basketball',252]]){
+await T(l+' roster',async()=>{const j=await J(S+p+'/teams/'+id+'/roster');let a=j.athletes||[];if(a[0]?.items)a=a.flatMap(x=>x.items);const x=a[3];return{n:a.length,keys:Object.keys(x),s:{id:x.id,n:x.displayName,j:x.jersey,pos:x.position?.abbreviation,col:x.college?.name,bp:x.birthPlace,ht:x.displayHeight,exp:x.experience,head:x.headshot?.href},heads:a.filter(x=>x.headshot).length,jer:a.filter(x=>x.jersey).length,col:a.filter(x=>x.college).length,bp:a.filter(x=>x.birthPlace?.state||x.birthPlace?.country).length}});
+await T(l+' sched',async()=>{const j=await J(S+p+'/teams/'+id+'/schedule');const e=(j.events||[]).filter(e=>e.competitions[0].status?.type?.completed);const x=e[e.length-1];return{n:j.events?.length,done:e.length,rec:j.team?.recordSummary,c:x&&x.competitions[0].competitors.map(c=>[c.team.id,c.team.displayName,c.score?.displayValue,c.winner,c.homeAway,c.leaders?.length]),d:x?.date}});
+const lg=p.split('/'),lp=lg[0]+'/leagues/'+lg[1];
+for(const y of [2010,2022])await T(l+' lead '+y,async()=>{const j=await J((C+lp+'/seasons/'+y+'/types/2/teams/'+id+'/leaders').replace('http:','https:'));const c=j.categories||[];const k=c.find(c=>/^(pointsPerGame|points|passingYards)$/.test(c.name))||c[0];const a=k&&k.leaders[0]?await J(k.leaders[0].athlete.$ref.replace('http:','https:')):null;return{cats:c.map(c=>c.name+':'+c.leaders.length),top:k&&[k.name,k.leaders[0]?.displayValue,a?.displayName]}});
+await T(l+' rec 2015',async()=>{const j=await J((C+lp+'/seasons/2015/types/2/teams/'+id+'/record'));return (j.items||[]).slice(0,2).map(i=>[i.name,i.summary])});
+}
+await T('sb',async()=>{const d=new Date(Date.now()-864e5),k=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');const j=await J(S+'basketball/nba/scoreboard?dates='+k);const e=j.events[0];return{n:j.events.length,l:e.competitions[0].competitors.map(c=>[c.team.displayName,c.score,(c.leaders||[]).slice(0,2).map(x=>[x.name,x.leaders[0]?.displayValue,x.leaders[0]?.athlete?.displayName])])}});
+out.push('DONE');o.textContent=out.join('\n')})()</script>
