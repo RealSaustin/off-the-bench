@@ -477,6 +477,7 @@ const mmss = s => s >= 60 ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)
 function when(g) {
   if (g.state === 'post') return 'Final' + (g.p > LG[g.lg].reg ? ' ' + otName(g.p - LG[g.lg].reg) : '');
   if (g.half) return 'Halftime';
+  if (!g.p) return 'Tipping off'.replace('Tipping', LG[g.lg].hoops ? 'Tipping' : 'Kicking');
   const ot = g.p - LG[g.lg].reg, per = ot > 0 ? otName(ot) : ord(g.p);
   return ot > 0 && g.lg === 'cfb' ? otName(ot) : g.ck <= 0 ? 'End ' + per : (g.ck < 60 ? '0:' + String(Math.ceil(g.ck)).padStart(2, '0') : mmss(g.ck)) + ' ' + per;
 }
