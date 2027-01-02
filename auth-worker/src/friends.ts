@@ -58,6 +58,7 @@ export function cleanState(s: any) {
   return { stars, saved, svt, picks, fan: cleanFan(o.fan) }
 }
 const DAY = /^20\d{6}$/, QUIZ = /^(d|(nba|nfl|cbb|cfb)\d{1,9})$/, KEY = /^\w{1,40}$/, CALL = /^(nba|nfl|cbb|cfb)\.\w{1,24}\.\w{1,12}$/, OPT = /^\w{1,20}$/
+const dec = (v: unknown, lo: number, hi: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : Math.max(lo, 0)
 const int = (v: unknown, hi: number) => typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(hi, Math.round(v))) : 0
 const pairs = (v: unknown, n: number) => v && typeof v === 'object' && !Array.isArray(v) ? Object.entries(v as Record<string, any>).slice(0, n) : []
 /** Games watched, trivia scores, settled picks and badges. Same rule: known fields and sane values only. */
@@ -81,15 +82,19 @@ export function cleanFan(f: any) {
   for (const [id, v] of pairs(f.b, 80)) if (/^\w{1,8}$/.test(id) && num2(v)) b[id] = v
   // Live calls: what was picked, how it came out, when. Challenges: which of the day's three are done.
   const c: Record<string, any[]> = {}, m: Record<string, Record<string, number>> = {}
-  for (const [id, v] of pairs(f.c, 500)) if (CALL.test(id) && Array.isArray(v) && OPT.test(String(v[0])) && num2(v[2])) c[id] = [String(v[0]), v[1] === 1 || v[1] === 0 || v[1] === -1 ? v[1] : null, v[2]]
+  for (const [id, v] of pairs(f.c, 500)) if (CALL.test(id) && Array.isArray(v) && OPT.test(String(v[0])) && num2(v[2])) c[id] = [String(v[0]), v[1] === 1 || v[1] === 0 || v[1] === -1 ? v[1] : null, v[2], ...(v.length > 3 ? [int(v[3], 500), dec(v[4], 1, 12), str(v[5], 90)] : [])]
   for (const [day, q] of pairs(f.m, 400)) { if (!DAY.test(day)) continue; const o = Object.fromEntries(pairs(q, 6).filter(([id]) => /^[a-z]{2,8}$/.test(id)).slice(0, 3).map(([id]) => [id, 1])); if (Object.keys(o).length) m[day] = o }
-  return { w, t, k, b, c, m, z: int(f.z, 21000000), f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
+  // Perks, the play money: what each day handed out, and the running total of calls too old to keep one by one
+  const d: Record<string, number> = {}
+  for (const [day, v] of pairs(f.d, 420)) if (DAY.test(day)) d[day] = int(v, 350)
+  const y = Array.isArray(f.y) ? [dec(f.y[0], -1e7, 1e7), num2(f.y[1]), int(f.y[2], 1e7), int(f.y[3], 1e6), int(f.y[4], 1e6)] : null
+  return { w, t, k, b, c, m, d, y, v: int(f.v, 1e8), z: int(f.z, 21000000), f: int(f.f, MAX_FRIENDS), p: int(f.p, 9999), x: int(f.x, 1e7) }
 }
 /** What a friend gets to see: level, badges, how many games, and trivia from the last few days. Never the watch log itself. */
 function fanCard(f: any) {
   if (!f) return undefined
   const days = Object.keys(f.t ?? {}).sort().slice(-3)
-  return { x: f.x ?? 0, n: (f.w ?? []).length, b: Object.keys(f.b ?? {}).sort((x, y) => f.b[y] - f.b[x]), t: Object.fromEntries(days.map(d => [d, f.t[d]])) }
+  return { x: f.x ?? 0, ...(f.v ? { v: f.v } : {}), n: (f.w ?? []).length, b: Object.keys(f.b ?? {}).sort((x, y) => f.b[y] - f.b[x]), t: Object.fromEntries(days.map(d => [d, f.t[d]])) }
 }
 const num2 = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1e14 ? v : 0
 

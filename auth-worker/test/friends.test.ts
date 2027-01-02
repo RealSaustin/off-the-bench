@@ -115,7 +115,7 @@ describe('fan stuff', () => {
     await call('PUT', '/me/app', { state: { fan, stars: [{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }] } }, a)
     const s = (await call('GET', '/me/app', undefined, a)).body.state
     expect(s.stars).toEqual([{ ab: 'BYU', lg: 'cfb', id: '252', n: 'BYU' }, { ab: 'UTAH', lg: 'nba' }])
-    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, c: {}, m: {}, z: 0, f: 2, p: 14, x: 420 })
+    expect(s.fan).toEqual({ w: [{ g: '401', l: 'nba', a: 'BOS', h: 'UTAH', d: 1798900000000, s: [121, 107] }], t: { 20270102: { d: [430, 5, '11111'], nba26: [500, 5, '11011'] } }, k: { abc: 1 }, b: { w1: 1798900000000 }, c: {}, m: {}, d: {}, y: null, v: 0, z: 0, f: 2, p: 14, x: 420 })
   })
   it('shows friends the card, never the log, and nothing once sharing is off', async () => {
     const a = await join('austin'), b = await join('bobby')
@@ -147,5 +147,14 @@ describe('live calls and challenges', () => {
     const a = await join('austin')
     await call('PUT', '/me/app', { state: { fan: { c: { 'nba.401.ns3': ['h', 1, 1798900000000], 'nba.401.qw2': ['a', null, 1798900000000], 'nba.401.x': ['<b>', 1, 1], 'mlb.1.x': ['h', 1, 1] }, m: { 20270102: { who: 1, play: 1, '<b>': 1 }, bad: { who: 1 } }, z: 20270102 } } }, a)
     expect((await call('GET', '/me/app', undefined, a)).body.state.fan).toMatchObject({ c: { 'nba.401.ns3': ['h', 1, 1798900000000], 'nba.401.qw2': ['a', null, 1798900000000] }, m: { 20270102: { who: 1, play: 1 } }, z: 20270102 })
+  })
+  it('keeps the perks balance and shows friends the total only', async () => {
+    const a = await join('austin'), b = await join('bobby')
+    const fan = { c: { 'nba.401.ot3_57': ['o', 1, 1798900000000, 100, 1.9, 'Total points in the 3rd quarter: Over 57.5'], 'nba.401.du': ['a', 0, 1798900000000, 9e9, 99, '<b>x'] }, d: { 20270102: 100, 20270103: 9999, x: 5 }, y: [-240.5, 1798000000000, 90, 4, 6], v: 1390 }
+    await call('PUT', '/me/app', { state: { fan } }, b)
+    expect((await call('GET', '/me/app', undefined, b)).body.state.fan).toMatchObject({ c: { 'nba.401.ot3_57': fan.c['nba.401.ot3_57'], 'nba.401.du': ['a', 0, 1798900000000, 500, 12, 'bx'] }, d: { 20270102: 100, 20270103: 350 }, y: fan.y, v: 1390 })
+    await call('POST', '/friends/request', { handle: 'bobby' }, a); await call('POST', '/friends/respond', { handle: 'austin', accept: true }, b)
+    const f = (await call('GET', '/friends', undefined, a)).body.friends[0]
+    expect(f.fan.v).toBe(1390); expect(f.fan.c).toBeUndefined()
   })
 })
