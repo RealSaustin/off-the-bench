@@ -1,7 +1,0 @@
-<!doctype html><title>probe</title><body style="margin:0;background:#fff;font:11px monospace"><iframe id=f style="width:390px;height:844px;border:0;float:left"></iframe><pre id=o style="margin:0 0 0 400px"></pre><script>
-const id=new URLSearchParams(location.search).get('g'),t0=Date.now(),o=document.getElementById('o'),L=s=>{o.textContent+=((Date.now()-t0)/1000).toFixed(1)+' '+s+'\n'};f.src='index.html?q='+Math.random()+'#game-'+id;
-const iv=setInterval(()=>{const D=f.contentDocument,m=D?.querySelector('#mn');if(!m||D.querySelector('#mini').hidden)return;clearInterval(iv);const c=m.querySelector('canvas');const st=()=>['ds','lo','bl','fd'].map(k=>{const e=m.querySelector('.'+k);return k+':'+e.style.opacity+'@'+(e.style.left||'').slice(0,24)+(k==='ds'?'w'+e.style.width.slice(0,5):'')}).join(' ')+' | '+D.querySelector('#mt').innerText.replace(/\n/g,' ')+' | '+D.querySelector('#sbi .c').innerText.replace(/\n/g,' ');let last=st();L('start '+last);
-let n={};new f.contentWindow.MutationObserver(q=>{for(const r of q){const k=(r.target.id||r.target.className||r.target.tagName)+'.'+(r.attributeName||r.type);n[k]=(n[k]||0)+1;if(r.target===c||r.target.id==='mini')L('!! '+k+' '+c.width)}const s=st();if(s!==last){last=s;L(s)}}).observe(D.querySelector('#mini'),{subtree:true,attributes:true,childList:true});
-new f.contentWindow.MutationObserver(()=>{const s=st();if(s!==last){last=s;L('hdr '+s)}}).observe(D.querySelector('#sbi'),{subtree:true,childList:true,characterData:true});
-setInterval(()=>{L('counts '+JSON.stringify(n));n={}},15000)},200);
-</script>
