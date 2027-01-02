@@ -4,16 +4,19 @@
  * per-game rate limit) and coalesce a tick's events into one short notification.
  */
 import { isFootball, type CorePlay, type Snap, type Sport } from './espn'
+import type { PickPref } from './perks'
 
 export type ScoreMode = 'all' | 'close' | 'off'
 export interface Prefs {
   v: 1
-  alerts: { start: boolean; score: ScoreMode; big: boolean; final: boolean; breaks: boolean; news: boolean }
+  alerts: { start: boolean; score: ScoreMode; big: boolean; final: boolean; breaks: boolean; news: boolean; /** Perks only */ picks?: boolean; trivia?: boolean }
   quiet: { on: boolean; from: string; to: string }
   tz: string
   teams: { sport: Sport; id: string; abbr: string }[]
   games: { sport: Sport; id: string; start: number; away: string; home: string }[]
   sports: Sport[]
+  /** Set by the Perks app. Saved games get the same alerts as followed teams, plus picks and trivia. */
+  app?: 'perks'; picks?: PickPref[]; /** last day trivia was played, and the run it was part of */ tq?: string; run?: number
 }
 export const DEFAULT_PREFS: Prefs = { v: 1, alerts: { start: true, score: 'close', big: true, final: true, breaks: true, news: true }, quiet: { on: false, from: '23:00', to: '08:00' }, tz: 'America/Los_Angeles', teams: [], games: [], sports: [] }
 

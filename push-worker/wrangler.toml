@@ -7,7 +7,7 @@ workers_dev = true
 [vars]
 VAPID_PUBLIC = "BGOH6m_d8rCbazTl0ZdG_QKhoc25gRjjpoGXXYqo9127DWjtKes8R9VKeY9ouP55cL4Zn-gpoRREUpoxNiLuEFA"
 VAPID_SUBJECT = "https://lilac-cipher-r42e.here.now"
-ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now"
+ALLOWED_ORIGINS = "https://lilac-cipher-r42e.here.now,https://realsaustin.github.io"
 # VAPID_PRIVATE is a secret: wrangler secret put VAPID_PRIVATE
 
 [triggers]

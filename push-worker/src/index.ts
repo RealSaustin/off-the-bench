@@ -12,6 +12,7 @@ import { compose, diffSnap, inQuiet, playEvents, rateLimit, wanted, type Ev, typ
 import { eventUrl, gameKey, isFootball, lastPlayOf, parseEvent, parseSchedule, parseSummaryPlays, scheduleUrl, summaryUrl, type SchedGame, type Snap, type Sport } from './espn'
 import { cleanPrefs } from './prefs'
 import { injuriesUrl, injuryChanges, isBreaking, newsItem, newsUrl, parseInjuries, parseNews, planNews, seedInjuries, NEWS_RATE, type InjMemo, type NewsItem, type NewsLog } from './news'
+import { perksTick, plain, type PerksReport } from './perks'
 import { sendPush, type PushSubscriptionJSON, type Vapid } from './webpush'
 
 export interface Env {
@@ -83,11 +84,11 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return json({ ok: true }, 200, h)
     }
     case '/test': {
-      const d = await env.DB.prepare('SELECT endpoint, p256dh, auth, test_at FROM devices WHERE id = ?').bind(id).first<any>()
+      const d = await env.DB.prepare('SELECT endpoint, p256dh, auth, prefs, test_at FROM devices WHERE id = ?').bind(id).first<any>()
       if (!d) return json({ error: 'not subscribed' }, 404, h)
       if (now - d.test_at < 30_000) return json({ error: 'slow down' }, 429, h)
       await env.DB.prepare('UPDATE devices SET test_at = ? WHERE id = ?').bind(now, id).run()
-      const r = await sendPush({ endpoint: d.endpoint, keys: { p256dh: d.p256dh, auth: d.auth } }, { title: 'Alerts are on ✅', body: 'Off the Bench will ping you for your teams and reminders.', tag: 'otb-test', url: './#/more' }, vapidOf(env), { ttl: 600 })
+      const r = await sendPush({ endpoint: d.endpoint, keys: { p256dh: d.p256dh, auth: d.auth } }, parse<any>(d.prefs, {}).app === 'perks' ? { title: 'Alerts are on', body: 'This is what one looks like.', tag: 'perks-test', url: './#alerts' } : { title: 'Alerts are on ✅', body: 'Off the Bench will ping you for your teams and reminders.', tag: 'otb-test', url: './#/more' }, vapidOf(env), { ttl: 600 })
       if (r.gone) await env.DB.prepare('DELETE FROM devices WHERE id = ?').bind(id).run()
       if (!r.ok) console.log(JSON.stringify({ test: r.status, host: new URL(d.endpoint).host, detail: r.detail }))
       return json({ ok: r.ok, status: r.status }, r.ok ? 200 : 502, h)
@@ -100,7 +101,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
 export const LIMITS = { polls: 15, playFetches: 4, schedules: 1, pushes: 12, schedTtlMs: 12 * 3600e3, soonMs: 10.5 * 60e3, windowMs: 6 * 3600e3 }
 interface Device { id: string; sub: PushSubscriptionJSON; prefs: Prefs }
 interface GameRef { sport: Sport; id: string; key: string; start: number; away: string; home: string; teamKeys: Set<string>; reminders: Set<string> }
-export interface TickReport { devices: number; games: number; polled: string[]; events: Record<string, Ev[]>; sent: { device: string; game: string; title: string; body: string; status: number }[]; removed: string[]; schedules: string[]; errors: string[]; news?: { team: string; seeded: boolean; fresh: number; items: string[]; sent: number } }
+export interface TickReport { devices: number; games: number; polled: string[]; events: Record<string, Ev[]>; sent: { device: string; game: string; title: string; body: string; status: number }[]; removed: string[]; schedules: string[]; errors: string[]; news?: { team: string; seeded: boolean; fresh: number; items: string[]; sent: number }; perks?: PerksReport }
 
 const parse = <T>(s: string | null | undefined, d: T): T => { try { return s ? JSON.parse(s) as T : d } catch { return d } }
 async function getJson(url: string, fetcher: typeof fetch): Promise<any> {
@@ -142,6 +143,7 @@ export async function tick(env: Env, now = Date.now(), fetcher: typeof fetch = f
     } catch (e) { rep.errors.push(`schedule ${k}: ${(e as Error).message}`) }
   }
   await newsTick(env, devs, now, fetcher, rep, writes)
+  await perksTick(env.DB, devs, now, fetcher, vapidOf(env), rep, writes).catch(e => { rep.errors.push(`perks: ${(e as Error).message}`) })
   for (const [k] of teamFans) for (const g of sched.get(k)?.games ?? []) ref(k.split(':')[0] as Sport, g.id, g.start, g.away, g.home).teamKeys.add(k)
   // Only games in their window: from 11 minutes before the start to 6 hours after
   const active = [...games.values()].filter(g => now >= g.start - 11 * 60e3 && now <= g.start + LIMITS.windowMs)
@@ -155,7 +157,7 @@ export async function tick(env: Env, now = Date.now(), fetcher: typeof fetch = f
   for (const r of (await env.DB.prepare(`SELECT device_id, game_key, last_at, count, kinds, last_update FROM alert_log WHERE game_key IN (${keys.map(() => '?').join(',')})`).bind(...keys).all<any>()).results ?? [])
     logs.set(`${r.device_id}|${r.game_key}`, { lastAt: r.last_at, count: r.count, kinds: parse(r.kinds, []), lastUpdate: r.last_update })
 
-  const fansOf = (g: GameRef) => { const s = new Set<string>(); for (const k of g.teamKeys) for (const d of teamFans.get(k) ?? []) s.add(d); return s }
+  const fansOf = (g: GameRef) => { const s = new Set<string>(); for (const k of g.teamKeys) for (const d of teamFans.get(k) ?? []) s.add(d); for (const d of g.reminders) if (byId.get(d)?.prefs.app) s.add(d); return s }
   const wantsPlays = (g: GameRef) => [...fansOf(g)].some(id => { const a = byId.get(id)!.prefs.alerts; return a.big || a.score === 'all' })
   const gameEvents = new Map<string, { g: GameRef; snap: Snap; evs: Ev[] }>()
   let polls = 0, playFetches = 0
@@ -227,7 +229,7 @@ export async function tick(env: Env, now = Date.now(), fetcher: typeof fetch = f
   const send = async ({ d, g, note, log }: typeof plan[number]) => {
     const id = d.id
     try {
-      const r = await sendPush(d.sub, { title: note.title, body: note.body, tag: note.tag, url: note.url, ts: now, ...(note.silent ? { silent: true } : {}) }, vapid,
+      const r = await sendPush(d.sub, { title: d.prefs.app ? plain(note.title) : note.title, body: d.prefs.app ? plain(note.body) : note.body, tag: note.tag, url: note.url, ts: now, ...(note.silent ? { silent: true } : {}) }, vapid,
         { ttl: note.kinds.includes('final') ? 6 * 3600 : note.kinds.includes('soon') ? 900 : 1800, topic: `g${g.id}`, fetcher })
       rep.sent.push({ device: id.slice(0, 8), game: g.key, title: note.title, body: note.body, status: r.status })
       if (r.gone) { rep.removed.push(id.slice(0, 8)); writes.push(env.DB.prepare('DELETE FROM devices WHERE id = ?').bind(id), env.DB.prepare('DELETE FROM alert_log WHERE device_id = ?').bind(id)); return }
@@ -243,7 +245,7 @@ export async function tick(env: Env, now = Date.now(), fetcher: typeof fetch = f
   // Housekeeping once an hour: old finished games and their logs
   if (new Date(now).getUTCMinutes() === 7) {
     const cut = now - 2 * 86400e3
-    writes.push(env.DB.prepare('DELETE FROM alert_log WHERE game_key IN (SELECT game_key FROM games WHERE updated_at < ?)').bind(cut), env.DB.prepare('DELETE FROM games WHERE updated_at < ?').bind(cut),
+    writes.push(env.DB.prepare("DELETE FROM alert_log WHERE game_key = 'picks' AND last_at < ?").bind(cut), env.DB.prepare('DELETE FROM alert_log WHERE game_key IN (SELECT game_key FROM games WHERE updated_at < ?)').bind(cut), env.DB.prepare('DELETE FROM games WHERE updated_at < ?').bind(cut),
       env.DB.prepare('DELETE FROM news_log WHERE device_id NOT IN (SELECT id FROM devices)'), env.DB.prepare('DELETE FROM team_news WHERE fetched_at < ?').bind(now - 7 * 86400e3))
   }
   if (writes.length) await env.DB.batch(writes)
@@ -311,7 +313,7 @@ async function newsTick(env: Env, devs: Device[], now: number, fetcher: typeof f
       if (note && pushes < NEWS_LIMITS.pushes) {
         pushes++
         try {
-          const r = await sendPush(d.sub, { title: note.title, body: note.body, tag: `otb-news-${k}`, url: `./#/team/${sport}/${tid}`, ...(note.link ? { link: note.link } : {}), ts: now }, vapid, { ttl: 6 * 3600, topic: `n${sport}${tid}`, urgency: 'normal', fetcher })
+          const r = await sendPush(d.sub, { title: d.prefs.app ? plain(note.title) : note.title, body: d.prefs.app ? plain(note.body) : note.body, tag: `otb-news-${k}`, url: `./#/team/${sport}/${tid}`, ...(note.link ? { link: note.link } : {}), ts: now }, vapid, { ttl: 6 * 3600, topic: `n${sport}${tid}`, urgency: 'normal', fetcher })
           rep.sent.push({ device: d.id.slice(0, 8), game: `news:${k}`, title: note.title, body: note.body, status: r.status })
           if (r.gone) { rep.removed.push(d.id.slice(0, 8)); writes.push(env.DB.prepare('DELETE FROM devices WHERE id = ?').bind(d.id), env.DB.prepare('DELETE FROM alert_log WHERE device_id = ?').bind(d.id), env.DB.prepare('DELETE FROM news_log WHERE device_id = ?').bind(d.id)); continue }
           if (!r.ok) { rep.errors.push(`news push ${r.status} ${new URL(d.sub.endpoint).host}: ${r.detail ?? ''}`); continue }
@@ -327,6 +329,6 @@ const placeholder = (g: GameRef): Snap => ({ key: g.key, sport: g.sport, id: g.i
 export default {
   fetch: (req: Request, env: Env) => handle(req, env).catch(e => json({ error: 'server', detail: String((e as Error).message).slice(0, 120) }, 500)),
   async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(tick(env).then(r => { if (r.sent.length || r.errors.length) console.log(JSON.stringify({ sent: r.sent.length, polled: r.polled.length, removed: r.removed.length, errors: r.errors, ...(r.news?.items.length || r.news?.sent ? { news: r.news } : {}) })) }))
+    ctx.waitUntil(tick(env).then(r => { if (r.sent.length || r.errors.length || r.perks?.notes.length) console.log(JSON.stringify({ sent: r.sent.length, polled: r.polled.length, removed: r.removed.length, errors: r.errors, ...(r.news?.items.length || r.news?.sent ? { news: r.news } : {}), ...(r.perks?.notes.length ? { perks: r.perks.notes.map(n => n.status) } : {}) })) }))
   },
 } satisfies ExportedHandler<Env>
